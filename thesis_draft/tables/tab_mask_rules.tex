@@ -1,4 +1,4 @@
-% Zdroj: thesis_draft/tables/measurements.json (mask_scores).
+% Zdroj: thesis_draft/tables/measurements.json (mask_scores, surový model).
 \begin{table}[htbp]
 \centering
 \small
@@ -6,14 +6,14 @@
 \toprule
 Pravidlo & Zachované body & Odstránené body & Podiel \\
 \midrule
-Bez filtra & 99\,550 & 0 & 100,0\,\% \\
-Aspoň raz v maske (aktuálne) & 99\,550 & 0 & 100,0\,\% \\
-Väčšina projekcií v maske & 94\,982 & 4\,568 & 95,4\,\% \\
-Vo všetkých pozorovaniach & 80\,074 & 19\,476 & 80,4\,\% \\
+Bez filtra & 171\,065 & 0 & 100,0\,\% \\
+Aspoň raz v maske (aktuálne) & 99\,550 & 71\,515 & 58,2\,\% \\
+Väčšina projekcií v maske & 94\,982 & 76\,083 & 55,5\,\% \\
+Vo všetkých pozorovaniach & 80\,074 & 90\,991 & 46,8\,\% \\
 \bottomrule
 \end{tabular}
 \caption{Počet 3D bodov, ktoré zostanú pri rôznych pravidlách
-príslušnosti k maske, na modeli \texttt{coffee\_mask} s 99\,550 bodmi.
-Aktuálne pravidlo je na tejto sade totožné s vynechaním filtra.}
+príslušnosti k maske. Východiskom je surový model so 171\,065 bodmi;
+podiel je vzťahnutý na tento počet.}
 \label{tab:mask-rules}
 \end{table}

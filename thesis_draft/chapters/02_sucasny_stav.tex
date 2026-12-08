@@ -252,8 +252,11 @@ pixlov a z normalizácie priemerom a smerodajnou odchýlkou ImageNet.
 DINOv2 je v práci použitý ako lacný nástroj na predvýber párov. Nejde teda
 o náhradu lokálnych príznakov, ale o krok, ktorý rozhodne, ktoré dvojice
 snímok sa vôbec budú lokálnymi príznakmi porovnávať. Tento vzor zodpovedá
-hierarchickej lokalizácii \cite{sarlin2019coarse}. Obmedzenia plynúce z
-povahy globálneho deskriptora sú rozobrané v kapitole~\ref{chap:diskusia}.
+hierarchickej lokalizácii \cite{sarlin2019coarse}. Voľba DINOv2 bola
+experimentálna, pretože v maskovej vetve neboli známe polohy kamier; pri
+sekvenčnom videu sa ako lacnejšia alternatíva ponúka pevné okno
+niekoľkých susedných snímok. Obmedzenia plynúce z povahy globálneho
+deskriptora sú rozobrané v kapitole~\ref{chap:diskusia}.
 
 \section{Segmentácia objektov}
 

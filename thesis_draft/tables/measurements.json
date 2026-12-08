@@ -49,6 +49,32 @@
     "camera_radial_min": -0.025916827600663484,
     "camera_radial_max": 0.04697193150067944
   },
+  "reconstruction_raw": {
+    "images": 858,
+    "cameras": 858,
+    "points3D": 171065,
+    "observations": 1408164,
+    "mean_track_length": 8.23174816590185,
+    "median_track_length": 4.0,
+    "max_track_length": 444,
+    "points_with_track_2": 6524,
+    "mean_observations_per_image": 1641.2167832167831,
+    "camera_models": {
+      "SIMPLE_RADIAL": 858
+    },
+    "camera_size": [
+      [
+        1440,
+        1920
+      ]
+    ],
+    "camera_focal_median": 1552.7609414671044,
+    "camera_focal_min": 1520.3419443352277,
+    "camera_focal_max": 1608.7926550428165,
+    "camera_radial_median": 0.005856339368048368,
+    "camera_radial_min": -0.025916827600663484,
+    "camera_radial_max": 0.04697193150067944
+  },
   "masks": {
     "files": 858,
     "mean_area_fraction": 0.09901465956641738,
@@ -59,14 +85,17 @@
     "max_frame": "857.png"
   },
   "mask_scores": {
-    "points": 99550,
+    "points": 171065,
     "ever_inside": 99550,
     "majority_inside": 94982,
     "all_inside": 80074,
-    "median_fraction": 1.0,
-    "mean_fraction": 0.9361509610738968,
+    "deleted_ever": 71515,
+    "deleted_majority": 76083,
+    "deleted_all": 90991,
+    "median_fraction": 0.8,
+    "mean_fraction": 0.5447860647993829,
     "frac_ge_25pct": 99143,
-    "points_outside_all_masks_to_delete": 0
+    "points_outside_all_masks_to_delete": 71515
   },
   "log_lines": 112,
   "log_first": "2026-08-18 16:10:45",

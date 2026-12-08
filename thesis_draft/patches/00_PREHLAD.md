@@ -13,7 +13,7 @@ Súbor `main.txt` je pôvodná verzia; nové kapitoly sú v
    (`06_diskusia.tex`);
 3. nahradiť kapitolu `Plán ďalšej práce` kapitolou `Záver a ďalšia
    práca` (`07_zaver.tex`);
-4. doplniť nové kapitoly `Cieľ práce a metodika` a
+4. doplniť nové kapitoly `Rozsah práce a metodika` a
    `Návrh a implementácia riešenia`;
 5. v kapitole `Prehľad problematiky` doplniť nové podkapitoly z
    `02_sucasny_stav.tex` (OnePose++, DINOv2, hloc, ArUco);
@@ -44,12 +44,13 @@ ho uviesť.
 
 **Pôvodne:** tri všeobecné ciele (prehľad, výber metód, vyhodnotenie).
 
-**Nahradiť:** päť konkrétnych cieľov z `chapters/03_ciel_metodika.tex`
-(prostredie, ArUco zber, DINOv2 výber párov, masky, vyhodnotenie).
+**Nahradiť:** kapitolou `Rozsah práce a metodika`, ktorá namiesto
+formálnych cieľov vymenúva experimenty: port prostredia, ArUco zberač,
+DINOv2 výber párov, maskovú vetvu a vyhodnotenie.
 
-**Dôvod:** Pôvodné ciele neopisujú skutočnú prácu a nedajú sa jednoznačne
-vyhodnotiť. Nové ciele priznávajú, že masková vetva je prototyp a XFeat
-nebol implementovaný.
+**Dôvod:** Pôvodné ciele neopisujú skutočnú prácu a nedajú sa
+jednoznačne vyhodnotiť. Nová kapitola priznáva, že ide o rozpracovanú
+správu a že masková vetva je prototyp.
 
 ---
 
@@ -64,13 +65,11 @@ nebol implementovaný.
 
 > ... aplikovať masky pomocou knižnice pycolmap a odstrániť body, ktoré
 > sa ani raz nepremietli do masky objektu. Toto pravidlo je overené v
-> kóde, ale na dátovej sade `coffee_mask` neodstráni žiadny bod, pretože
-> všetky body sú aspoň raz v maske. Podrobnosti sú v kapitole 4, v časti
-> o filtrovaní 3D bodov.
+> kóde; na dátovej sade `coffee_mask` odstránilo 71 515 zo 171 065
+> bodov (41,8 %). Podrobnosti sú v kapitole 5.
 
-**Dôvod:** Pôvodná formulácia je v zásade správna, ale zamlčuje, že
-pravidlo je veľmi mierne a jeho účinok nebol preukázaný. Presné znenie
-pravidla je dôležité pre reprodukciu.
+**Dôvod:** Pôvodná formulácia je v zásade správna, ale neuvádza presné
+znenie pravidla. To je dôležité pre reprodukciu.
 
 ---
 
@@ -106,13 +105,13 @@ nahrádzajú iba jednu časť (filtrovanie), nie zber ani mierku.
 
 **Nahradiť:**
 
-> Masky sú vizuálne presné, ale na dátovej sade `coffee_mask` aktuálne
-> pravidlo neodstránilo žiadny bod. Prísnejšie pravidlá by odstránili
-> 4,5 až 19,5 % bodov, ich vplyv na presnosť však nebol zmeraný. Tvrdenie
-> o rovnakej presnosti pred a po maskovaní sa preto neuvádza.
+> Masky sú vizuálne presné a na dátovej sade `coffee_mask` aktuálne
+> pravidlo odstránilo 41,8 % bodov. Prísnejšie pravidlá by odstránili
+> 44,5 až 53,2 % bodov, ich vplyv na presnosť však nebol zmeraný.
+> Tvrdenie o rovnakej presnosti pred a po maskovaní sa preto neuvádza.
 
-**Dôvod:** Pôvodné tvrdenie je neoverené. Na získanom modeli filter
-nemaže nič, takže „zachováva len tie body, ktoré potrebujeme“ neplatí.
+**Dôvod:** Pôvodné tvrdenie o „rovnakom výsledku“ je neoverené. Filter
+body odstraňuje, ale jeho vplyv na presnosť nebol zmeraný.
 
 ---
 
@@ -152,9 +151,9 @@ COLMAP, čo je nejednoznačné. Nová štruktúra číslovanie zjednocuje.
 
 **Pôvodne:** štyri body (XFeat, náhrada ARKit, tréning, evaluácia).
 
-**Nahradiť:** sedem konkrétnych krokov z `chapters/07_zaver.tex`
-(anotácie, mierka, pravidlá filtrovania, symetria párov, evaluácia
-vlastných dát, XFeat/LightGlue, uzamknutie prostredia).
+**Nahradiť:** šiestimi konkrétnymi krokmi z `chapters/07_zaver.tex`
+(anotácie a mierka, overenie filtrovania, porovnanie DINOv2 s oknom,
+vyhodnotenie vlastných dát, XFeat/LightGlue, uzamknutie prostredia).
 
 **Dôvod:** Pôvodný plán neodráža, čo je hotové a čo chýba. Nový zoznam
 vychádza z auditu a je prioritizovaný.
@@ -170,7 +169,7 @@ Pôvodné názvy `Realizované experimenty`, `Výsledky a zistenia` a `Plán
 - `Diskusia: kedy metóda funguje a kedy nie`,
 - `Záver a ďalšia práca`.
 
-Pribudnú `Cieľ práce a metodika` a `Návrh a implementácia riešenia`.
+Pribudnú `Rozsah práce a metodika` a `Návrh a implementácia riešenia`.
 Celý zoznam je v `CHAPTER_LIST.md`.
 
 ---

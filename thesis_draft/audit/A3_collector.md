@@ -1,7 +1,16 @@
 # Audit A3 — custom capture (OnePoseDatasetCollector)
 
-Based on `siatheindochinese/OnePoseDatasetCollector` (2023). The new file is
-`detect_arucoboard_video.py` (648 lines, untracked at `5f0422a`).
+Purpose: experimental replacement for the iOS capture path after the
+OnePose iOS app servers became unavailable. It was used to test the
+original OnePose pipeline in Python 3.12/PyTorch, not as part of the
+current mask branch. The captured object in `my_object2` is a small mug
+placed in the centre of the ArUco board.
+
+Based on `siatheindochinese/OnePoseDatasetCollector` (2023). The
+original supports live webcam/RealSense capture with spacebar saving.
+The new file is `detect_arucoboard_video.py` (648 lines, untracked at
+`5f0422a`), which adds video-file input, frame stepping, headless
+`--auto` saving and ARKit-style export.
 
 ## Calibration
 

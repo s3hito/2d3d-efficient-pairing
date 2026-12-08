@@ -1,13 +1,15 @@
 # Zoznam kapitol / Chapter list
 
-Návrh finálnej štruktúry práce. Slovenské názvy sú záväzné pre text;
-anglické sú pracovné pre abstrakt a komunikáciu so školiteľom.
+Návrh štruktúry semestrálnej správy. Slovenské názvy sú záväzné pre
+text; anglické sú pracovné pre abstrakt a komunikáciu so školiteľom.
+Text je správa o rozpracovanom riešení, nie finálna verzia diplomovej
+práce.
 
 | # | Slovenský názov | English title | Súbor | Stav |
 |---|---|---|---|---|
 | 1 | Úvod | Introduction | `chapters/01_uvod.tex` | nové |
 | 2 | Súčasný stav problematiky | State of the Art | `chapters/02_sucasny_stav.tex` | pôvodné + doplnené |
-| 3 | Cieľ práce a metodika | Goals and Methodology | `chapters/03_ciel_metodika.tex` | nové |
+| 3 | Rozsah práce a metodika | Scope and Methodology | `chapters/03_ciel_metodika.tex` | nové |
 | 4 | Návrh a implementácia riešenia | Design and Implementation | `chapters/04_navrh_implementacia.tex` | nové, jadrová kapitola |
 | 5 | Experimenty a výsledky | Experiments and Results | `chapters/05_experimenty_vysledky.tex` | nové, výskumná kapitola |
 | 6 | Diskusia: kedy metóda funguje a kedy nie | Discussion: When the Method Works and When It Does Not | `chapters/06_diskusia.tex` | nové |
@@ -20,9 +22,13 @@ anglické sú pracovné pre abstrakt a komunikáciu so školiteľom.
 - Kapitola 2 preberá pôvodné kapitoly `Prehľad problematiky` a
   `Použité nástroje a metódy`. Nové sú podkapitoly o OnePose++,
   DINOv2, hloc a ArUco.
-- Kapitola 4 je jadrová implementačná kapitola; jej cieľom je
-  ≥15 strán. Obsahuje matematické odvodenie transformácií, pseudokód
-  výberu párov a filtrovania a opis reťazca spracovania.
+- Kapitola 3 nevymedzuje formálne ciele, ale rozsah semestrálnej práce:
+  čo sa skúšalo, na akých dátach a s akými metrikami. Zdôrazňuje, že
+  ide o experimenty, nie o hotový systém.
+- Kapitola 4 je jadrová implementačná kapitola. Opisuje pôvodný
+  reťazec, modernizáciu prostredia, ArUco zberač, masky SAM3, DINOv2,
+  pycolmap a filtrovanie. Zámerne neuvádza všetky implementačné
+  detaily; tie sú v audite a v kóde.
 - Kapitola 5 nesie označenie „výskumná“ podľa dohody so školiteľom.
   Obsahuje predbežné experimenty, referenčný beh, vlastné dáta a
   merania efektívnosti.

@@ -71,29 +71,37 @@ result["pairs"] = {
 # 2. reconstruction statistics
 # --------------------------------------------------------------------------
 rec = pycolmap.Reconstruction(str(ONEPOSE / "data/demo/coffee_mask/sfm_model/0"))
-track = np.array([p.track.length() for p in rec.points3D.values()])
-ns_obs = np.array([sum(1 for q in im.points2D if q.has_point3D()) for im in rec.images.values()])
-focal = np.array([c.params[0] for c in rec.cameras.values()])
-radial = np.array([c.params[3] for c in rec.cameras.values()])
-result["reconstruction"] = {
-    "images": rec.num_images(),
-    "cameras": rec.num_cameras(),
-    "points3D": rec.num_points3D(),
-    "observations": int(ns_obs.sum()),
-    "mean_track_length": float(track.mean()),
-    "median_track_length": float(np.median(track)),
-    "max_track_length": int(track.max()),
-    "points_with_track_2": int((track == 2).sum()),
-    "mean_observations_per_image": float(ns_obs.mean()),
-    "camera_models": dict(Counter(c.model_name for c in rec.cameras.values())),
-    "camera_size": sorted({(c.width, c.height) for c in rec.cameras.values()}),
-    "camera_focal_median": float(np.median(focal)),
-    "camera_focal_min": float(focal.min()),
-    "camera_focal_max": float(focal.max()),
-    "camera_radial_median": float(np.median(radial)),
-    "camera_radial_min": float(radial.min()),
-    "camera_radial_max": float(radial.max()),
-}
+raw = pycolmap.Reconstruction(str(ONEPOSE / "data/demo/coffee_mask/sfm_model/raw"))
+
+
+def reconstruction_stats(r):
+    track = np.array([p.track.length() for p in r.points3D.values()])
+    ns_obs = np.array([sum(1 for q in im.points2D if q.has_point3D()) for im in r.images.values()])
+    focal = np.array([c.params[0] for c in r.cameras.values()])
+    radial = np.array([c.params[3] for c in r.cameras.values()])
+    return {
+        "images": r.num_images(),
+        "cameras": r.num_cameras(),
+        "points3D": r.num_points3D(),
+        "observations": int(ns_obs.sum()),
+        "mean_track_length": float(track.mean()),
+        "median_track_length": float(np.median(track)),
+        "max_track_length": int(track.max()),
+        "points_with_track_2": int((track == 2).sum()),
+        "mean_observations_per_image": float(ns_obs.mean()),
+        "camera_models": dict(Counter(c.model_name for c in r.cameras.values())),
+        "camera_size": sorted({(c.width, c.height) for c in r.cameras.values()}),
+        "camera_focal_median": float(np.median(focal)),
+        "camera_focal_min": float(focal.min()),
+        "camera_focal_max": float(focal.max()),
+        "camera_radial_median": float(np.median(radial)),
+        "camera_radial_min": float(radial.min()),
+        "camera_radial_max": float(radial.max()),
+    }
+
+
+result["reconstruction"] = reconstruction_stats(rec)
+result["reconstruction_raw"] = reconstruction_stats(raw)
 
 # --------------------------------------------------------------------------
 # 3. mask statistics and per-point inside-mask scores
@@ -113,7 +121,7 @@ result["masks"] = {
 
 inside = defaultdict(int)
 total = defaultdict(int)
-for image_id, im in rec.images.items():
+for image_id, im in raw.images.items():
     m = cv2.imread(str(mdir / im.name.lower()), cv2.IMREAD_GRAYSCALE)
     h, w = m.shape
     for p in im.points2D:
@@ -131,10 +139,13 @@ result["mask_scores"] = {
     "ever_inside": int((frac > 0).sum()),
     "majority_inside": int((frac > 0.5).sum()),
     "all_inside": int((np.array([inside[k] for k in pids]) == np.array([total[k] for k in pids])).sum()),
+    "deleted_ever": int((frac == 0).sum()),
+    "deleted_majority": int((frac <= 0.5).sum()),
+    "deleted_all": int((np.array([inside[k] for k in pids]) != np.array([total[k] for k in pids])).sum()),
     "median_fraction": float(np.median(frac)),
     "mean_fraction": float(frac.mean()),
     "frac_ge_25pct": int((frac >= 0.25).sum()),
-    # points that the run.py / tmp.ipynb rule would DELETE (never inside):
+    # points that the run.py / tmp.ipynb rule deletes (never inside):
     "points_outside_all_masks_to_delete": int((frac == 0).sum()),
 }
 

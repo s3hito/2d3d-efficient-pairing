@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.7)  8 DEC 2026 00:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.7)  8 DEC 2026 01:51
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -603,37 +603,7 @@ File: pgflibraryarrows.meta.code.tex 2026-08-01 v3.1.12 (3.1.12)
 /libraries\tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )
-(C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithm.sty
-Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
-nment
-(C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
-Package: ifthen 2026-06-01 v1.1e Standard LaTeX ifthen package (DPC)
-)
-\@float@every@algorithm=\toks42
-\c@algorithm=\count336
-)
-(C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algpseudoco
-de.sty
-Package: algpseudocode 
-
-(C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algorithmic
-x.sty
-Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
-
-Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
-\c@ALG@line=\count337
-\c@ALG@rem=\count338
-\c@ALG@nested=\count339
-\ALG@tlm=\skip57
-\ALG@thistlm=\skip58
-\c@ALG@Lnr=\count340
-\c@ALG@blocknr=\count341
-\c@ALG@storecount=\count342
-\c@ALG@tmpcounter=\count343
-\ALG@tmplength=\skip59
-)
-Document Style - pseudocode environments for use with the `algorithmicx' style
-) (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+(C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2026-12-01 v7.01u Hypertext links for LaTeX
 
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
@@ -676,7 +646,7 @@ Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
 ))
-\c@section@level=\count344
+\c@section@level=\count336
 )
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.st
 y
@@ -684,8 +654,8 @@ Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
 \@linkdim=\dimen296
-\Hy@linkcounter=\count345
-\Hy@pagecounter=\count346
+\Hy@linkcounter=\count337
+\Hy@pagecounter=\count338
  (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2026-12-01 v7.01u Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
@@ -694,7 +664,7 @@ Now handling font encoding PD1 ...
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count347
+\Hy@SavedSpaceFactor=\count339
 
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2026-12-01 v7.01u Hyperref: PDF Unicode definition (HO)
@@ -708,7 +678,7 @@ Package hyperref Info: Plain pages OFF on input line 4213.
 Package hyperref Info: Backreferencing OFF on input line 4218.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4465.
-\c@Hy@tempcnt=\count348
+\c@Hy@tempcnt=\count340
 
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
@@ -725,7 +695,7 @@ sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count349
+\Fld@menulength=\count341
 \Field@Width=\dimen298
 \Fld@charsize=\dimen299
 Package hyperref Info: Hyper figures OFF on input line 6093.
@@ -735,16 +705,16 @@ Package hyperref Info: backreferencing OFF on input line 6108.
 Package hyperref Info: Link coloring OFF on input line 6113.
 Package hyperref Info: Link coloring with OCG OFF on input line 6118.
 Package hyperref Info: PDF/A mode OFF on input line 6123.
-\Hy@abspage=\count350
-\c@Item=\count351
-\c@Hfootnote=\count352
+\Hy@abspage=\count342
+\c@Item=\count343
+\c@Hfootnote=\count344
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
 
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
 File: hpdftex.def 2026-12-01 v7.01u Hyperref driver for pdfTeX
-\Fld@listcount=\count353
-\c@bookmark@seq@number=\count354
+\Fld@listcount=\count345
+\c@bookmark@seq@number=\count346
 
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfile
 check.sty
@@ -757,75 +727,78 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 84.
 )
-\Hy@SectionHShift=\skip60
+\Hy@SectionHShift=\skip57
 )
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.sty
 Package: biblatex 2026/11/29 v3.23 programmable bibliographies (PK/MW)
 
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/logreq\logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
-\lrq@indent=\count355
+\lrq@indent=\count347
 
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/logreq\logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
 ))
-\c@tabx@nest=\count356
-\c@listtotal=\count357
-\c@listcount=\count358
-\c@liststart=\count359
-\c@liststop=\count360
-\c@citecount=\count361
-\c@citetotal=\count362
-\c@multicitecount=\count363
-\c@multicitetotal=\count364
-\c@instcount=\count365
-\c@maxnames=\count366
-\c@minnames=\count367
-\c@maxitems=\count368
-\c@minitems=\count369
-\c@citecounter=\count370
-\c@maxcitecounter=\count371
-\c@savedcitecounter=\count372
-\c@uniquelist=\count373
-\c@uniquename=\count374
-\c@refsection=\count375
-\c@refsegment=\count376
-\c@maxextratitle=\count377
-\c@maxextratitleyear=\count378
-\c@maxextraname=\count379
-\c@maxextradate=\count380
-\c@maxextraalpha=\count381
-\c@abbrvpenalty=\count382
-\c@highnamepenalty=\count383
-\c@lownamepenalty=\count384
-\c@maxparens=\count385
-\c@parenlevel=\count386
-\blx@tempcnta=\count387
-\blx@tempcntb=\count388
-\blx@tempcntc=\count389
-\c@blx@maxsection=\count390
-\blx@maxsegment@0=\count391
-\blx@notetype=\count392
-\blx@parenlevel@text=\count393
-\blx@parenlevel@foot=\count394
-\blx@sectionciteorder@0=\count395
-\blx@sectionciteorderinternal@0=\count396
-\blx@entrysetcounter=\count397
-\blx@biblioinstance=\count398
-\labelnumberwidth=\skip61
-\labelalphawidth=\skip62
-\biblabelsep=\skip63
-\bibitemsep=\skip64
-\bibnamesep=\skip65
-\bibinitsep=\skip66
-\bibparsep=\skip67
-\bibhang=\skip68
+(C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2026-06-01 v1.1e Standard LaTeX ifthen package (DPC)
+)
+\c@tabx@nest=\count348
+\c@listtotal=\count349
+\c@listcount=\count350
+\c@liststart=\count351
+\c@liststop=\count352
+\c@citecount=\count353
+\c@citetotal=\count354
+\c@multicitecount=\count355
+\c@multicitetotal=\count356
+\c@instcount=\count357
+\c@maxnames=\count358
+\c@minnames=\count359
+\c@maxitems=\count360
+\c@minitems=\count361
+\c@citecounter=\count362
+\c@maxcitecounter=\count363
+\c@savedcitecounter=\count364
+\c@uniquelist=\count365
+\c@uniquename=\count366
+\c@refsection=\count367
+\c@refsegment=\count368
+\c@maxextratitle=\count369
+\c@maxextratitleyear=\count370
+\c@maxextraname=\count371
+\c@maxextradate=\count372
+\c@maxextraalpha=\count373
+\c@abbrvpenalty=\count374
+\c@highnamepenalty=\count375
+\c@lownamepenalty=\count376
+\c@maxparens=\count377
+\c@parenlevel=\count378
+\blx@tempcnta=\count379
+\blx@tempcntb=\count380
+\blx@tempcntc=\count381
+\c@blx@maxsection=\count382
+\blx@maxsegment@0=\count383
+\blx@notetype=\count384
+\blx@parenlevel@text=\count385
+\blx@parenlevel@foot=\count386
+\blx@sectionciteorder@0=\count387
+\blx@sectionciteorderinternal@0=\count388
+\blx@entrysetcounter=\count389
+\blx@biblioinstance=\count390
+\labelnumberwidth=\skip58
+\labelalphawidth=\skip59
+\biblabelsep=\skip60
+\bibitemsep=\skip61
+\bibnamesep=\skip62
+\bibinitsep=\skip63
+\bibparsep=\skip64
+\bibhang=\skip65
 \blx@bcfin=\read4
 \blx@bcfout=\write4
 \blx@langwohyphens=\language80
-\c@mincomprange=\count399
-\c@maxcomprange=\count400
-\c@mincompwidth=\count401
+\c@mincomprange=\count391
+\c@maxcomprange=\count392
+\c@mincompwidth=\count393
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
 
@@ -836,88 +809,88 @@ Package biblatex Info: Trying to load biblatex style data model...
 Package biblatex Info: ... file 'numeric.dbx' not found.
 Package biblatex Info: Trying to load biblatex custom data model...
 Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
-\c@afterword=\count402
-\c@savedafterword=\count403
-\c@annotator=\count404
-\c@savedannotator=\count405
-\c@author=\count406
-\c@savedauthor=\count407
-\c@bookauthor=\count408
-\c@savedbookauthor=\count409
-\c@commentator=\count410
-\c@savedcommentator=\count411
-\c@editor=\count412
-\c@savededitor=\count413
-\c@editora=\count414
-\c@savededitora=\count415
-\c@editorb=\count416
-\c@savededitorb=\count417
-\c@editorc=\count418
-\c@savededitorc=\count419
-\c@foreword=\count420
-\c@savedforeword=\count421
-\c@holder=\count422
-\c@savedholder=\count423
-\c@introduction=\count424
-\c@savedintroduction=\count425
-\c@namea=\count426
-\c@savednamea=\count427
-\c@nameb=\count428
-\c@savednameb=\count429
-\c@namec=\count430
-\c@savednamec=\count431
-\c@translator=\count432
-\c@savedtranslator=\count433
-\c@shortauthor=\count434
-\c@savedshortauthor=\count435
-\c@shorteditor=\count436
-\c@savedshorteditor=\count437
-\c@labelname=\count438
-\c@savedlabelname=\count439
-\c@institution=\count440
-\c@savedinstitution=\count441
-\c@lista=\count442
-\c@savedlista=\count443
-\c@listb=\count444
-\c@savedlistb=\count445
-\c@listc=\count446
-\c@savedlistc=\count447
-\c@listd=\count448
-\c@savedlistd=\count449
-\c@liste=\count450
-\c@savedliste=\count451
-\c@listf=\count452
-\c@savedlistf=\count453
-\c@location=\count454
-\c@savedlocation=\count455
-\c@organization=\count456
-\c@savedorganization=\count457
-\c@origlocation=\count458
-\c@savedoriglocation=\count459
-\c@origpublisher=\count460
-\c@savedorigpublisher=\count461
-\c@publisher=\count462
-\c@savedpublisher=\count463
-\c@language=\count464
-\c@savedlanguage=\count465
-\c@origlanguage=\count466
-\c@savedoriglanguage=\count467
-\c@pageref=\count468
-\c@savedpageref=\count469
-\shorthandwidth=\skip69
-\shortjournalwidth=\skip70
-\shortserieswidth=\skip71
-\shorttitlewidth=\skip72
-\shortauthorwidth=\skip73
-\shorteditorwidth=\skip74
-\locallabelnumberwidth=\skip75
-\locallabelalphawidth=\skip76
-\localshorthandwidth=\skip77
-\localshortjournalwidth=\skip78
-\localshortserieswidth=\skip79
-\localshorttitlewidth=\skip80
-\localshortauthorwidth=\skip81
-\localshorteditorwidth=\skip82
+\c@afterword=\count394
+\c@savedafterword=\count395
+\c@annotator=\count396
+\c@savedannotator=\count397
+\c@author=\count398
+\c@savedauthor=\count399
+\c@bookauthor=\count400
+\c@savedbookauthor=\count401
+\c@commentator=\count402
+\c@savedcommentator=\count403
+\c@editor=\count404
+\c@savededitor=\count405
+\c@editora=\count406
+\c@savededitora=\count407
+\c@editorb=\count408
+\c@savededitorb=\count409
+\c@editorc=\count410
+\c@savededitorc=\count411
+\c@foreword=\count412
+\c@savedforeword=\count413
+\c@holder=\count414
+\c@savedholder=\count415
+\c@introduction=\count416
+\c@savedintroduction=\count417
+\c@namea=\count418
+\c@savednamea=\count419
+\c@nameb=\count420
+\c@savednameb=\count421
+\c@namec=\count422
+\c@savednamec=\count423
+\c@translator=\count424
+\c@savedtranslator=\count425
+\c@shortauthor=\count426
+\c@savedshortauthor=\count427
+\c@shorteditor=\count428
+\c@savedshorteditor=\count429
+\c@labelname=\count430
+\c@savedlabelname=\count431
+\c@institution=\count432
+\c@savedinstitution=\count433
+\c@lista=\count434
+\c@savedlista=\count435
+\c@listb=\count436
+\c@savedlistb=\count437
+\c@listc=\count438
+\c@savedlistc=\count439
+\c@listd=\count440
+\c@savedlistd=\count441
+\c@liste=\count442
+\c@savedliste=\count443
+\c@listf=\count444
+\c@savedlistf=\count445
+\c@location=\count446
+\c@savedlocation=\count447
+\c@organization=\count448
+\c@savedorganization=\count449
+\c@origlocation=\count450
+\c@savedoriglocation=\count451
+\c@origpublisher=\count452
+\c@savedorigpublisher=\count453
+\c@publisher=\count454
+\c@savedpublisher=\count455
+\c@language=\count456
+\c@savedlanguage=\count457
+\c@origlanguage=\count458
+\c@savedoriglanguage=\count459
+\c@pageref=\count460
+\c@savedpageref=\count461
+\shorthandwidth=\skip66
+\shortjournalwidth=\skip67
+\shortserieswidth=\skip68
+\shorttitlewidth=\skip69
+\shortauthorwidth=\skip70
+\shorteditorwidth=\skip71
+\locallabelnumberwidth=\skip72
+\locallabelalphawidth=\skip73
+\localshorthandwidth=\skip74
+\localshortjournalwidth=\skip75
+\localshortserieswidth=\skip76
+\localshorttitlewidth=\skip77
+\localshortauthorwidth=\skip78
+\localshorteditorwidth=\skip79
 Package biblatex Info: Trying to load compatibility code...
 Package biblatex Info: ... file 'blx-compat.def' found.
 
@@ -928,19 +901,19 @@ Package biblatex Info: Trying to load generic definitions...
 Package biblatex Info: ... file 'biblatex.def' found.
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.def
 File: biblatex.def 2026/11/29 v3.23 biblatex compatibility (PK/MW)
-\c@textcitecount=\count470
-\c@textcitetotal=\count471
-\c@textcitemaxnames=\count472
-\c@biburlbigbreakpenalty=\count473
-\c@biburlbreakpenalty=\count474
-\c@biburlnumpenalty=\count475
-\c@biburlucpenalty=\count476
-\c@biburllcpenalty=\count477
+\c@textcitecount=\count462
+\c@textcitetotal=\count463
+\c@textcitemaxnames=\count464
+\c@biburlbigbreakpenalty=\count465
+\c@biburlbreakpenalty=\count466
+\c@biburlnumpenalty=\count467
+\c@biburlucpenalty=\count468
+\c@biburllcpenalty=\count469
 \biburlbigskip=\muskip19
 \biburlnumskip=\muskip20
 \biburlucskip=\muskip21
 \biburllcskip=\muskip22
-\c@smartand=\count478
+\c@smartand=\count470
 )
 Package biblatex Info: Trying to load bibliography style 'numeric'...
 Package biblatex Info: ... file 'numeric.bbx' found.
@@ -953,8 +926,8 @@ Package biblatex Info: ... file 'standard.bbx' found.
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/bbx\standard.bb
 x
 File: standard.bbx 2026/11/29 v3.23 biblatex bibliography style (PK/MW)
-\c@bbx:relatedcount=\count479
-\c@bbx:relatedtotal=\count480
+\c@bbx:relatedcount=\count471
+\c@bbx:relatedtotal=\count472
 ))
 Package biblatex Info: Trying to load citation style 'numeric'...
 Package biblatex Info: ... file 'numeric.cbx' found.
@@ -986,7 +959,7 @@ Package: expl3 2026-11-26 L3 programming layer (loader)
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\l3backend-pdfte
 x.def
 File: l3backend-pdftex.def 2026-11-26 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count481
+\l__color_backend_stack_int=\count473
 ))
 Package biblatex Info: ... and expl3
 (biblatex)             2026-11-26 L3 programming layer (loader) 
@@ -1004,21 +977,21 @@ Package: blx-case-expl3 2026/11/29 v3.23 expl3 case changing code for biblatex
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 
-\f@nch@headwidth=\skip83
-\f@nch@offset@elh=\skip84
-\f@nch@offset@erh=\skip85
-\f@nch@offset@olh=\skip86
-\f@nch@offset@orh=\skip87
-\f@nch@offset@elf=\skip88
-\f@nch@offset@erf=\skip89
-\f@nch@offset@olf=\skip90
-\f@nch@offset@orf=\skip91
-\f@nch@height=\skip92
-\f@nch@footalignment=\skip93
-\f@nch@widthL=\skip94
-\f@nch@widthC=\skip95
-\f@nch@widthR=\skip96
-\@temptokenb=\toks43
+\f@nch@headwidth=\skip80
+\f@nch@offset@elh=\skip81
+\f@nch@offset@erh=\skip82
+\f@nch@offset@olh=\skip83
+\f@nch@offset@orh=\skip84
+\f@nch@offset@elf=\skip85
+\f@nch@offset@erf=\skip86
+\f@nch@offset@olf=\skip87
+\f@nch@offset@orf=\skip88
+\f@nch@height=\skip89
+\f@nch@footalignment=\skip90
+\f@nch@widthL=\skip91
+\f@nch@widthC=\skip92
+\f@nch@widthR=\skip93
+\@temptokenb=\toks42
 )
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
@@ -1031,24 +1004,24 @@ Package babel Info: 'slovak' activates 'slovak' shorthands.
 )
 \openout1 = `main_draft.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 68.
-LaTeX Font Info:    ... okay on input line 68.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 68.
-LaTeX Font Info:    ... okay on input line 68.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 68.
-LaTeX Font Info:    ... okay on input line 68.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 68.
-LaTeX Font Info:    ... okay on input line 68.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 68.
-LaTeX Font Info:    ... okay on input line 68.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 68.
-LaTeX Font Info:    ... okay on input line 68.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 68.
-LaTeX Font Info:    ... okay on input line 68.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 68.
-LaTeX Font Info:    ... okay on input line 68.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 68.
-LaTeX Font Info:    ... okay on input line 68.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1088,17 +1061,17 @@ LaTeX Font Info:    ... okay on input line 68.
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mki
 i
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count482
+\scratchcounter=\count474
 \scratchdimen=\dimen300
 \scratchbox=\box70
-\nofMPsegments=\count483
-\nofMParguments=\count484
-\everyMPshowfont=\toks44
-\MPscratchCnt=\count485
+\nofMPsegments=\count475
+\nofMParguments=\count476
+\everyMPshowfont=\toks43
+\MPscratchCnt=\count477
 \MPscratchDim=\dimen301
-\MPnumerator=\count486
-\makeMPintoPDFobject=\count487
-\everyMPtoPDFconversion=\toks45
+\MPnumerator=\count478
+\makeMPintoPDFobject=\count479
+\everyMPtoPDFconversion=\toks44
 )
 (C:\Users\hiro\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-ba
 se.sty
@@ -1110,7 +1083,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 g
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 68.
+Package hyperref Info: Link coloring OFF on input line 66.
  (main_draft.out) (main_draft.out)
 \@outlinefile=\write5
 \openout5 = `main_draft.out'.
@@ -1129,8 +1102,8 @@ Package biblatex Info: Automatic encoding selection.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main_draft.bbl' found.
 (main_draft.bbl)
-Package biblatex Info: Reference section=0 on input line 68.
-Package biblatex Info: Reference segment=0 on input line 68.
+Package biblatex Info: Reference section=0 on input line 66.
+Package biblatex Info: Reference segment=0 on input line 66.
 Package babel Info: Main language set to 'slovak'.
  [1
 
@@ -1161,614 +1134,226 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 [5
 
-]
-Package babel Info: 'slovak' activates 'slovak' shorthands.
-(babel)             Reported on input line 72.
- [6] [7])
+])
 \tf@toc=\write6
 \openout6 = `main_draft.toc'.
 
- [8] (chapters/01_uvod.tex
+Package babel Info: 'slovak' activates 'slovak' shorthands.
+(babel)             Reported on input line 151.
+ [6] (chapters/01_uvod.tex
 Kapitola 1.
+[7
+
+]) (chapters/02_sucasny_stav.tex [8]
+Kapitola 2.
 [9
 
-]) (chapters/02_sucasny_stav.tex [10]
-Kapitola 2.
-[11
-
 ]
-<images/Superpoin_comparison.png, id=621, 835.923pt x 496.254pt>
+<images/Superpoin_comparison.png, id=363, 835.923pt x 496.254pt>
 File: images/Superpoin_comparison.png Graphic file (type png)
 <use images/Superpoin_comparison.png>
 Package pdftex.def Info: images/Superpoin_comparison.png  used on input line 58
 .
 (pdftex.def)             Requested size: 234.73654pt x 139.35149pt.
-<images/Lightglue_performace.png, id=626, 622.7265pt x 460.119pt>
+<images/Lightglue_performace.png, id=368, 622.7265pt x 460.119pt>
 File: images/Lightglue_performace.png Graphic file (type png)
 <use images/Lightglue_performace.png>
 Package pdftex.def Info: images/Lightglue_performace.png  used on input line 77
 .
 (pdftex.def)             Requested size: 234.73654pt x 173.44286pt.
-<images/xfeat_performace_comparison.png, id=628, 602.25pt x 403.5075pt>
+<images/xfeat_performace_comparison.png, id=370, 602.25pt x 403.5075pt>
 File: images/xfeat_performace_comparison.png Graphic file (type png)
 <use images/xfeat_performace_comparison.png>
 Package pdftex.def Info: images/xfeat_performace_comparison.png  used on input 
 line 94.
 (pdftex.def)             Requested size: 213.39568pt x 142.97833pt.
- [12 <./images/Superpoin_comparison.png>] [13 <./images/Lightglue_performace.pn
+ [10 <./images/Superpoin_comparison.png>] [11 <./images/Lightglue_performace.pn
 g> <./images/xfeat_performace_comparison.png>]
-<images/xfeat_quality_comparison.png, id=651, 950.95274pt x 314.3745pt>
+<images/xfeat_quality_comparison.png, id=392, 950.95274pt x 314.3745pt>
 File: images/xfeat_quality_comparison.png Graphic file (type png)
 <use images/xfeat_quality_comparison.png>
 Package pdftex.def Info: images/xfeat_quality_comparison.png  used on input lin
 e 120.
 (pdftex.def)             Requested size: 170.71393pt x 56.43625pt.
-<images/colmap_reconstruction.png, id=654, 790.75426pt x 284.262pt>
+<images/colmap_reconstruction.png, id=395, 790.75426pt x 284.262pt>
 File: images/colmap_reconstruction.png Graphic file (type png)
 <use images/colmap_reconstruction.png>
 Package pdftex.def Info: images/colmap_reconstruction.png  used on input line 1
 37.
 (pdftex.def)             Requested size: 213.39568pt x 76.70837pt.
- [14 <./images/xfeat_quality_comparison.png> <./images/colmap_reconstruction.pn
+ [12 <./images/xfeat_quality_comparison.png> <./images/colmap_reconstruction.pn
 g>]
-<images/onepose_pipeline.png, id=670, 393.2145pt x 209.583pt>
+<images/onepose_pipeline.png, id=412, 393.2145pt x 209.583pt>
 File: images/onepose_pipeline.png Graphic file (type png)
 <use images/onepose_pipeline.png>
 Package pdftex.def Info: images/onepose_pipeline.png  used on input line 195.
 (pdftex.def)             Requested size: 426.79135pt x 227.49432pt.
- [15] [16 <./images/onepose_pipeline.png>]
-<images/cats_segmented.jpg, id=690, 424.58624pt x 258.9675pt>
+ [13] [14 <./images/onepose_pipeline.png>]
+<images/cats_segmented.jpg, id=432, 424.58624pt x 258.9675pt>
 File: images/cats_segmented.jpg Graphic file (type jpg)
 <use images/cats_segmented.jpg>
-Package pdftex.def Info: images/cats_segmented.jpg  used on input line 271.
+Package pdftex.def Info: images/cats_segmented.jpg  used on input line 274.
 (pdftex.def)             Requested size: 298.75264pt x 182.22435pt.
- [17]
-<images/sam_demo.png, id=701, 411.78844pt x 207.77625pt>
+ [15]
+<images/sam_demo.png, id=443, 411.78844pt x 207.77625pt>
 File: images/sam_demo.png Graphic file (type png)
 <use images/sam_demo.png>
-Package pdftex.def Info: images/sam_demo.png  used on input line 289.
+Package pdftex.def Info: images/sam_demo.png  used on input line 292.
 (pdftex.def)             Requested size: 341.43437pt x 172.27985pt.
- [18 <./images/cats_segmented.jpg> <./images/sam_demo.png>]) (chapters/03_ciel_
-metodika.tex [19]
+ [16 <./images/cats_segmented.jpg> <./images/sam_demo.png>]) (chapters/03_ciel_
+metodika.tex [17]
 Kapitola 3.
-[20
+[18
 
 ]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 81.
- [21] (tables/tab_datasets.tex) (tables/tab_environment.tex) [22])
-(chapters/04_navrh_implementacia.tex [23]
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 63.
+ (tables/tab_datasets.tex) [19] (tables/tab_environment.tex))
+(chapters/04_navrh_implementacia.tex [20]
 Kapitola 4.
+[21
 
-Overfull \hbox (18.09633pt too wide) in paragraph at lines 37--37
- []\T1/cmtt/m/n/8 parse_scanned_data.py 
- []
-
-
-Overfull \hbox (39.34114pt too wide) in paragraph at lines 44--44
- []\T1/cmtt/m/n/8 detect_arucoboard_video.py 
- []
-
-
-Overfull \hbox (26.92624pt too wide) in paragraph at lines 53--56
- [][] 
- []
-
-
-Overfull \hbox (15.259pt too wide) in paragraph at lines 61--74
-\T1/cmtt/m/n/12 color_full/\T1/cmr/m/n/12 , sú-hr-nné in-trin-sics \T1/cmtt/m/n
-/12 intrinsics.txt \T1/cmr/m/n/12 a rohy 3D boxu \T1/cmtt/m/n/12 box3d_corners.
-txt\T1/cmr/m/n/12 .
- []
-
-[24
-
-]
-Overfull \hbox (37.9279pt too wide) in paragraph at lines 76--86
-\T1/cmr/m/n/12 od-ha-duje ich znova. Na-miesto toho ex-tra-huje prí-znaky Su-pe
-r-Po-int (\T1/cmtt/m/n/12 extract_features.py\T1/cmr/m/n/12 ),
- []
-
-
-Overfull \hbox (81.82733pt too wide) in paragraph at lines 76--86
-\T1/cmr/m/n/12 perG-lue (\T1/cmtt/m/n/12 match_features.py\T1/cmr/m/n/12 ), vy-
-tvorí prázdny mo-del so zná-mymi ka-me-rami (\T1/cmtt/m/n/12 generate_empty.py\
-T1/cmr/m/n/12 )
- []
-
-
-Overfull \hbox (53.56224pt too wide) in paragraph at lines 76--86
-\T1/cmr/m/n/12 a trian-gu-luje body (\T1/cmtt/m/n/12 triangulation.py\T1/cmr/m/
-n/12 ). Vý-stu-pom je sú-bor prí-zna-kov \T1/cmtt/m/n/12 feats-superpoint.h5\T1
-/cmr/m/n/12 ,
- []
-
-
-Overfull \hbox (38.18343pt too wide) in paragraph at lines 88--95
-\T1/cmr/m/n/12 dzia 3D bo-xom (\T1/cmtt/m/n/12 filter_points.py\T1/cmr/m/n/12 )
- a blízke body sa zlú-£ia. Na-po-kon \T1/cmtt/m/n/12 feature_process.py
- []
-
-
-Overfull \hbox (7.46729pt too wide) in paragraph at lines 122--128
-\T1/cmr/m/n/12 pí-sal do \T1/cmtt/m/n/12 pyproject.toml\T1/cmr/m/n/12 . Ná-sled
-ne sa vy-ge-ne-ro-val sú-bor \T1/cmtt/m/n/12 requirements_locked.txt\T1/cmr/m/n
-/12 ,
- []
-
-[25]
-Overfull \hbox (89.42542pt too wide) in paragraph at lines 129--148
-\T1/cmr/m/n/12 vo-lalo Qt a to pa-dalo v he-ad-less pro-stredí; rie-²e-ním bolo
- najprv na-sta-vi´ \T1/cmtt/m/n/12 QT_QPA_PLATFORM=offscreen
- []
-
-(tables/tab_compatibility.tex
-Underfull \hbox (badness 10000) in paragraph at lines 9--9
-[]|\T1/cmtt/m/n/10 src/utils/
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 10--10
-[]|\T1/cmtt/m/n/10 matplotlib.cm.get_cmap
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 11--12
-[]|\T1/cmtt/m/n/10 matplotlib.
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 12--12
-[]|\T1/cmtt/m/n/10 src/utils/colmap/
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 13--13
-[]|\T1/cmtt/m/n/10 ndarray.tostring() \T1/cmr/m/n/10 od-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 15--15
-[]|\T1/cmtt/m/n/10 src/models/
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 15--15
-\T1/cmtt/m/n/10 extractors/
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 16--16
-[]|\T1/cmtt/m/n/10 grid_sample \T1/cmr/m/n/10 vy-ºa-duje
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 18--18
-[]|\T1/cmtt/m/n/10 inference.py\T1/cmr/m/n/10 ,
- []
-
-
-Underfull \hbox (badness 2173) in paragraph at lines 19--19
-[]|\T1/cmr/m/n/10 checkpoint na ne-správ-nom
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 20--21
-[]|\T1/cmtt/m/n/10 map_location="cuda:0"\T1/cmr/m/n/10 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 21--21
-[]|\T1/cmtt/m/n/10 src/sfm/
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 21--21
-\T1/cmtt/m/n/10 postprocess/
- []
-
-
-Underfull \hbox (badness 1014) in paragraph at lines 23--24
-[]|\T1/cmtt/m/n/10 redo: True \T1/cmr/m/n/10 na-miesto pro-vi-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 26--27
-[]|\T1/cmtt/m/n/10 opencv-python-headless\T1/cmr/m/n/10 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 26--27
-\T1/cmtt/m/n/10 QT_QPA_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 29--30
-[]|\T1/cmr/m/n/10 PEP 621 pro-jekt,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 29--30
-\T1/cmtt/m/n/10 requires-python
- []
-
-) [26]
-Overfull \hbox (43.35715pt too wide) in paragraph at lines 191--199
-\T1/cmr/m/n/12 ktoré mali za-kry´ roz-diel me-dzi náz-vami \T1/cmtt/m/n/12 pose
-s \T1/cmr/m/n/12 a \T1/cmtt/m/n/12 poses_ba\T1/cmr/m/n/12 . Dnes \T1/cmtt/m/n/1
-2 src/utils/path_utils.py
- []
-
-[27] (tables/tab_configs.tex
-Underfull \hbox (badness 10000) in paragraph at lines 10--10
-[]|\T1/cmtt/m/n/10 sfm_spp_spg_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 11--11
-[]|\T1/cmr/m/n/10 beºná vetva pre
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 12--14
-[]|\T1/cmtt/m/n/10 down_ratio=5\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 covis_num=10\T1
-/cmr/m/n/10 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 12--14
-\T1/cmtt/m/n/10 rotation_thresh=50\T1/cmr/m/n/10 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 14--14
-[]|\T1/cmtt/m/n/10 sfm_spp_spg_
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 16--18
-[]|\T1/cmtt/m/n/10 obj_name=coffee_mask\T1/cmr/m/n/10 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 16--18
-\T1/cmtt/m/n/10 use_sam3_masks=True\T1/cmr/m/n/10 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 18--18
-[]|\T1/cmtt/m/n/10 experiment/
- []
-
-
-Underfull \hbox (badness 6825) in paragraph at lines 19--19
-[]|\T1/cmr/m/n/10 inferencia s re-fe-ren£-nými
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 20--21
-[]|\T1/cmtt/m/n/10 GT_present=True\T1/cmr/m/n/10 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 21--21
-[]|\T1/cmtt/m/n/10 experiment/
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 23--24
-[]|\T1/cmtt/m/n/10 GT_present=False\T1/cmr/m/n/10 ,
- []
-
-)
-Overfull \hbox (97.7556pt too wide) in paragraph at lines 241--249
-\T1/cmtt/m/n/12 --scanned_object_path\T1/cmr/m/n/12 , ktorý \T1/cmtt/m/n/12 par
-se_scanned_data.py \T1/cmr/m/n/12 uº ne-pri-jíma. Skript \T1/cmtt/m/n/12 2d3dma
-tching_solo.sh
- []
-
-[28]
-Overfull \hbox (68.07169pt too wide) in paragraph at lines 265--272
-\T1/cmr/m/n/12 ciu ro-hov \T1/cmtt/m/n/12 cv2.findChessboardCorners\T1/cmr/m/n/
-12 , sub-pi-xe-lové spres-ne-nie a fun-kciu \T1/cmtt/m/n/12 cv2.calibrateCamera
-\T1/cmr/m/n/12 .
- []
-
-
-Overfull \hbox (79.50868pt too wide) in paragraph at lines 276--282
-\T1/cmr/m/n/12 v pi-xloch. Hod-noty sú ulo-ºené v \T1/cmtt/m/n/12 calib/intrin.
-txt \T1/cmr/m/n/12 a sko-pí-ro-vané do \T1/cmtt/m/n/12 configs/intrin/intrin.tx
-t\T1/cmr/m/n/12 .
- []
-
-[29]
-Overfull \hbox (78.076pt too wide) in paragraph at lines 329--336
-\T1/cmr/m/n/12 Z $\OML/cmm/m/it/12 R[]$ \T1/cmr/m/n/12 sa vy-po-£íta kva-ter-ni
-on, ktorý sa za-pí²e do \T1/cmtt/m/n/12 ARposes.txt\T1/cmr/m/n/12 . Pri £í-taní
- \T1/cmtt/m/n/12 parse_scanned_data.py
- []
-
-[30]
-Overfull \hbox (1.04175pt too wide) in paragraph at lines 363--370
-[]\T1/cmr/m/n/12 Oproti pô-vod-nému pro-jektu bolo opra-ve-ných nie-ko©ko chýb.
- Pa-ra-me-ter \T1/cmtt/m/n/12 --intrin
- []
-
-
-Overfull \hbox (68.82361pt too wide) in paragraph at lines 373--387
-\T1/cmr/m/n/12 Par-ser \T1/cmtt/m/n/12 parse_scanned_data.py \T1/cmr/m/n/12 v²a
-k pri £í-taní vi-dea o£a-káva \T1/cmtt/m/n/12 reproj_box/<index_snimky>.txt\T1/
-cmr/m/n/12 .
- []
-
-[31]
-<figures/mask_quality.png, id=814, 939.51pt x 505.89pt>
-File: figures/mask_quality.png Graphic file (type png)
-<use figures/mask_quality.png>
-Package pdftex.def Info: figures/mask_quality.png  used on input line 439.
-(pdftex.def)             Requested size: 320.0935pt x 172.3554pt.
-<figures/mask_area_hist.png, id=815, 433.62pt x 216.81pt>
-File: figures/mask_area_hist.png Graphic file (type png)
-<use figures/mask_area_hist.png>
-Package pdftex.def Info: figures/mask_area_hist.png  used on input line 449.
-(pdftex.def)             Requested size: 298.75264pt x 149.38402pt.
- [32] [33 <./figures/mask_quality.png> <./figures/mask_area_hist.png>]
-Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 500.
-
-[34]
-Overfull \hbox (70.23444pt too wide) in paragraph at lines 533--542
-\T1/cmr/m/n/12 Model sa na-£í-tava cez \T1/cmtt/m/n/12 torch.hub.load("facebook
-research/dinov2", "dinov2_vitb14_reg")\T1/cmr/m/n/12 .
- []
-
-[35]
-<figures/pair_gap_hist.png, id=842, 469.755pt x 231.264pt>
-File: figures/pair_gap_hist.png Graphic file (type png)
-<use figures/pair_gap_hist.png>
-Package pdftex.def Info: figures/pair_gap_hist.png  used on input line 569.
-(pdftex.def)             Requested size: 320.0935pt x 157.5856pt.
-<figures/dino_retrieval.png, id=843, 1084.05pt x 650.43pt>
-File: figures/dino_retrieval.png Graphic file (type png)
-<use figures/dino_retrieval.png>
-Package pdftex.def Info: figures/dino_retrieval.png  used on input line 587.
-(pdftex.def)             Requested size: 341.43437pt x 204.85675pt.
- [36 <./figures/pair_gap_hist.png>] [37 <./figures/dino_retrieval.png>]
-Overfull \hbox (120.95535pt too wide) in paragraph at lines 647--649
-[]\T1/cmr/m/n/12 naimportuje páry zo sú-boru \T1/cmtt/m/n/12 sfm_model/pairs.tx
-t \T1/cmr/m/n/12 cez \T1/cmtt/m/n/12 ImportedPairingOptions.match_list_path\T1/
-cmr/m/n/12 ; 
- []
-
-(tables/tab_reconstruction.tex) [38] [39] [40] (tables/tab_mask_rules.tex)
-<figures/mask_rule_counts.png, id=885, 469.755pt x 231.264pt>
-File: figures/mask_rule_counts.png Graphic file (type png)
-<use figures/mask_rule_counts.png>
-Package pdftex.def Info: figures/mask_rule_counts.png  used on input line 767.
-(pdftex.def)             Requested size: 320.0935pt x 157.5856pt.
-<figures/pointcloud_mask.png, id=887, 650.43pt x 578.16pt>
-File: figures/pointcloud_mask.png Graphic file (type png)
-<use figures/pointcloud_mask.png>
-Package pdftex.def Info: figures/pointcloud_mask.png  used on input line 786.
-(pdftex.def)             Requested size: 341.43437pt x 303.50325pt.
-
-[41 <./figures/mask_rule_counts.png>] [42 <./figures/pointcloud_mask.png>]
-Overfull \hbox (103.35286pt too wide) in paragraph at lines 827--839
-\T1/cmr/m/n/12 na ho-tové a chý-ba-júce. K©ú-£o-vým chý-ba-jú-cim £lán-kom je v
-o-la-nie \T1/cmtt/m/n/12 feature_process.get_kpt_ann(...)\T1/cmr/m/n/12 .
- []
-
-
-Overfull \hbox (27.3407pt too wide) in paragraph at lines 827--839
-\T1/cmr/m/n/12 del. Bez týchto sú-bo-rov \T1/cmtt/m/n/12 inference.py \T1/cmr/m
-/n/12 nemá £o na-£í-ta´: po-tre-buje \T1/cmtt/m/n/12 anno_3d_average.npz\T1/cmr
-/m/n/12 ,
- []
-
-
-Overfull \hbox (18.70822pt too wide) in paragraph at lines 827--839
-\T1/cmtt/m/n/12 anno_3d_collect.npz \T1/cmr/m/n/12 a \T1/cmtt/m/n/12 idxs.npy \
-T1/cmr/m/n/12 v ad-re-sári \T1/cmtt/m/n/12 outputs_superpoint_superglue/anno/\T
-1/cmr/m/n/12 .
- []
-
-(tables/tab_integration.tex
-Underfull \hbox (badness 1584) in paragraph at lines 13--13
-[]|\T1/cmr/m/n/10 Extrakcia Su-per-Po-int pre mas-
- []
-
-) [43]) (chapters/05_experimenty_vysledky.tex [44]
+] [22] [23]) (chapters/05_experimenty_vysledky.tex [24] [25]
 Kapitola 5.
-[45
-
-]
-<images/colmap_building_mask_1.png, id=919, 487.8225pt x 179.16937pt>
+<images/colmap_building_mask_1.png, id=514, 487.8225pt x 179.16937pt>
 File: images/colmap_building_mask_1.png Graphic file (type png)
 <use images/colmap_building_mask_1.png>
 Package pdftex.def Info: images/colmap_building_mask_1.png  used on input line 
-54.
+46.
 (pdftex.def)             Requested size: 192.0548pt x 70.53737pt.
-<images/colmap_building_mask_2.png, id=920, 490.83376pt x 179.92218pt>
+<images/colmap_building_mask_2.png, id=515, 490.83376pt x 179.92218pt>
 File: images/colmap_building_mask_2.png Graphic file (type png)
 <use images/colmap_building_mask_2.png>
 Package pdftex.def Info: images/colmap_building_mask_2.png  used on input line 
-55.
+47.
 (pdftex.def)             Requested size: 192.0548pt x 70.39998pt.
-<images/colmap_building_reconstruction_mask_1.png, id=922, 775.698pt x 430.0065
+[26
+
+]
+<images/colmap_building_reconstruction_mask_1.png, id=522, 775.698pt x 430.0065
 pt>
 File: images/colmap_building_reconstruction_mask_1.png Graphic file (type png)
 <use images/colmap_building_reconstruction_mask_1.png>
 Package pdftex.def Info: images/colmap_building_reconstruction_mask_1.png  used
- on input line 76.
+ on input line 62.
 (pdftex.def)             Requested size: 153.64514pt x 85.17303pt.
-<images/colmap_building_reconstruction_mask_2.png, id=923, 952.7595pt x 546.240
+<images/colmap_building_reconstruction_mask_2.png, id=523, 952.7595pt x 546.240
 75pt>
 File: images/colmap_building_reconstruction_mask_2.png Graphic file (type png)
 <use images/colmap_building_reconstruction_mask_2.png>
 Package pdftex.def Info: images/colmap_building_reconstruction_mask_2.png  used
- on input line 77.
+ on input line 63.
 (pdftex.def)             Requested size: 128.0387pt x 73.40591pt.
- [46 <./images/colmap_building_mask_1.png> <./images/colmap_building_mask_2.png
-> <./images/colmap_building_reconstruction_mask_1.png> <./images/colmap_buildin
-g_reconstruction_mask_2.png>]
-<images/bowl.jpg, id=938, 214.5105pt x 126.4725pt>
+<images/bowl.jpg, id=525, 214.5105pt x 126.4725pt>
 File: images/bowl.jpg Graphic file (type jpg)
 <use images/bowl.jpg>
-Package pdftex.def Info: images/bowl.jpg  used on input line 97.
+Package pdftex.def Info: images/bowl.jpg  used on input line 79.
 (pdftex.def)             Requested size: 192.0548pt x 113.23752pt.
-<images/bowl_mask.png, id=939, 207.77625pt x 127.97812pt>
+<images/bowl_mask.png, id=526, 207.77625pt x 127.97812pt>
 File: images/bowl_mask.png Graphic file (type png)
 <use images/bowl_mask.png>
-Package pdftex.def Info: images/bowl_mask.png  used on input line 98.
+Package pdftex.def Info: images/bowl_mask.png  used on input line 80.
 (pdftex.def)             Requested size: 192.0548pt x 118.29979pt.
-<images/colmap_bowl_reconstruction_1.png, id=940, 238.491pt x 164.5785pt>
-File: images/colmap_bowl_reconstruction_1.png Graphic file (type png)
-<use images/colmap_bowl_reconstruction_1.png>
-Package pdftex.def Info: images/colmap_bowl_reconstruction_1.png  used on input
- line 106.
-(pdftex.def)             Requested size: 132.30428pt x 91.30196pt.
-<images/colmap_bowl_reconstruction_2.png, id=941, 246.7035pt x 156.6945pt>
-File: images/colmap_bowl_reconstruction_2.png Graphic file (type png)
-<use images/colmap_bowl_reconstruction_2.png>
-Package pdftex.def Info: images/colmap_bowl_reconstruction_2.png  used on input
- line 107.
-(pdftex.def)             Requested size: 132.30428pt x 84.03754pt.
-<images/colmap_bowl_reconstruction_3.png, id=942, 236.52pt x 135.6705pt>
-File: images/colmap_bowl_reconstruction_3.png Graphic file (type png)
-<use images/colmap_bowl_reconstruction_3.png>
-Package pdftex.def Info: images/colmap_bowl_reconstruction_3.png  used on input
- line 108.
-(pdftex.def)             Requested size: 132.30428pt x 75.89214pt.
- (tables/tab_cmd.tex) [47 <./images/bowl.jpg> <./images/bowl_mask.png> <./image
-s/colmap_bowl_reconstruction_1.png> <./images/colmap_bowl_reconstruction_2.png>
- <./images/colmap_bowl_reconstruction_3.png>]
+ [27 <./images/colmap_building_mask_1.png> <./images/colmap_building_mask_2.png
+> <./images/colmap_building_reconstruction_mask_1.png> <./images/colmap_buildin
+g_reconstruction_mask_2.png> <./images/bowl.jpg> <./images/bowl_mask.png>]
+(tables/tab_cmd.tex)
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <17.28> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 134.
-
-(tables/tab_artefacts.tex
-Underfull \hbox (badness 3838) in paragraph at lines 23--23
-[]\T1/cmr/m/n/12 Tabu©ka 5.2: []Artefakty beº-nej vetvy pre \T1/cmtt/m/n/12 tes
-t_coffee\T1/cmr/m/n/12 . Sú-bory v \T1/cmtt/m/n/12 anno/
- []
-
-
-Underfull \hbox (badness 4582) in paragraph at lines 23--23
-\T1/cmr/m/n/12 sú vý-stu-pom po-stp-ro-ces-singu; \T1/cmtt/m/n/12 inference.py 
-\T1/cmr/m/n/12 na-£íta \T1/cmtt/m/n/12 anno_3d_average.npz\T1/cmr/m/n/12 ,
- []
-
-)
-Overfull \hbox (8.21707pt too wide) in paragraph at lines 159--175
-\T1/cmr/m/n/12 hraní vstu-pov a bola ove-rená na-sle-du-jú-cim re-´az-com. Kon-
-fi-gu-rá-cia \T1/cmtt/m/n/12 test_coffee.yaml
- []
-
-
-Overfull \hbox (11.46454pt too wide) in paragraph at lines 159--175
-\T1/cmtt/m/n/12 pred_vis/\T1/cmr/m/n/12 , \T1/cmtt/m/n/12 Depth/\T1/cmr/m/n/12 
-, \T1/cmtt/m/n/12 Confidence/ \T1/cmr/m/n/12 a nie-ko©ko po-moc-ných sú-bo-rov,
- ale ad-re-sáre \T1/cmtt/m/n/12 color/\T1/cmr/m/n/12 ,
- []
-
-[48]
-Overfull \hbox (53.74345pt too wide) in paragraph at lines 176--184
-\T1/cmr/m/n/12 ra-nie pres-nosti. Na vlastnú sek-ven-ciu bez re-fe-ren£-ných po
--lôh sa má po-u-ºi´ \T1/cmtt/m/n/12 inference_demo.py\T1/cmr/m/n/12 ,
- []
-
-
-Overfull \hbox (21.52747pt too wide) in paragraph at lines 176--184
-\T1/cmr/m/n/12 £ený na vy-hod-no-te-nie, ke¤ exis-tujú re-fe-ren£né po-lohy a v
-ý-rezy, kým \T1/cmtt/m/n/12 inference_demo.py
- []
-
-(tables/tab_pairs.tex) [49]
-<figures/pair_counts.png, id=975, 469.755pt x 245.718pt>
-File: figures/pair_counts.png Graphic file (type png)
-<use figures/pair_counts.png>
-Package pdftex.def Info: figures/pair_counts.png  used on input line 252.
-(pdftex.def)             Requested size: 320.0935pt x 167.43471pt.
- [50] [51 <./figures/pair_counts.png>]
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 103.
+ [28]
+<figures/pair_gap_hist.png, id=547, 469.755pt x 231.264pt>
+File: figures/pair_gap_hist.png Graphic file (type png)
+<use figures/pair_gap_hist.png>
+Package pdftex.def Info: figures/pair_gap_hist.png  used on input line 135.
+(pdftex.def)             Requested size: 307.29028pt x 151.27965pt.
+ (tables/tab_reconstruction.tex)
+<figures/mask_quality.png, id=550, 939.51pt x 505.89pt>
+File: figures/mask_quality.png Graphic file (type png)
+<use figures/mask_quality.png>
+Package pdftex.def Info: figures/mask_quality.png  used on input line 160.
+(pdftex.def)             Requested size: 307.29028pt x 165.46211pt.
+ [29 <./figures/pair_gap_hist.png>] (tables/tab_mask_rules.tex)
+<figures/mask_rule_counts.png, id=561, 469.755pt x 231.264pt>
+File: figures/mask_rule_counts.png Graphic file (type png)
+<use figures/mask_rule_counts.png>
+Package pdftex.def Info: figures/mask_rule_counts.png  used on input line 181.
+(pdftex.def)             Requested size: 307.29028pt x 151.27965pt.
+<figures/pointcloud_mask.png, id=563, 650.43pt x 578.16pt>
+File: figures/pointcloud_mask.png Graphic file (type png)
+<use figures/pointcloud_mask.png>
+Package pdftex.def Info: figures/pointcloud_mask.png  used on input line 197.
+(pdftex.def)             Requested size: 332.89673pt x 295.91634pt.
+ [30 <./figures/mask_quality.png>]
+[31 <./figures/mask_rule_counts.png> <./figures/pointcloud_mask.png>]
 (tables/tab_status.tex
 Underfull \hbox (badness 5105) in paragraph at lines 9--10
 []|\T1/cmr/m/n/10 prevzaté, ne-
  []
 
-)) (chapters/06_diskusia.tex [52]
+)) (chapters/06_diskusia.tex [32]
 Kapitola 6.
-[53
+[33
 
-] [54] [55] [56]
-Overfull \hbox (4.5375pt too wide) in paragraph at lines 203--207
+]
+Overfull \hbox (6.5082pt too wide) in paragraph at lines 84--90
+\T1/cmr/m/n/12 One-Pose pri-tom pred-po-kla-dajú met-rickú mierku: PnP po-u-ºív
+a pa-ra-me-ter \T1/cmtt/m/n/12 scale=1000
+ []
+
+[34]
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <14.4> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 97.
+ [35]
+Overfull \hbox (4.5375pt too wide) in paragraph at lines 135--139
 []\T1/cmr/m/n/12 Druhou hroz-bou je chý-ba-júca re-fe-ren£ná pravda pre vlastné
  ob-jekty. \T1/cmtt/m/n/12 test_coffee
  []
 
-) (chapters/07_zaver.tex [57] [58]
+) (chapters/07_zaver.tex [36]
 Kapitola 7.
-[59
+[37
 
-] [60]) (chapters/A_navod.tex [61]
+]) (chapters/A_navod.tex [38]
 Dodatok A.
+[39
 
-Overfull \hbox (91.7163pt too wide) in paragraph at lines 18--21
-\T1/cmr/m/n/12 Checkpointy pat-ria do \T1/cmtt/m/n/12 data/models/\T1/cmr/m/n/1
-2 : \T1/cmtt/m/n/12 GATsSPG.ckpt\T1/cmr/m/n/12 , \T1/cmtt/m/n/12 superpoint_v1.
-pth\T1/cmr/m/n/12 , \T1/cmtt/m/n/12 superglue_outdoor.pth\T1/cmr/m/n/12 .
- []
-
-
-Overfull \hbox (60.26181pt too wide) in paragraph at lines 23--29
- []\T1/cmr/bx/n/12 Dátová ²truk-túra.[] \T1/cmr/m/n/12 Pre kaºdý ob-jekt sa o£a
--káva \T1/cmtt/m/n/12 data/demo/<objekt>/<objekt>-annotate/
- []
-
-
-Overfull \hbox (2.84908pt too wide) in paragraph at lines 37--43
-\T1/cmr/m/n/12 tvorí \T1/cmtt/m/n/12 feats-superpoint.h5\T1/cmr/m/n/12 , \T1/cm
-tt/m/n/12 matches-superglue.h5\T1/cmr/m/n/12 , \T1/cmtt/m/n/12 pairs-covis10.tx
-t \T1/cmr/m/n/12 a \T1/cmtt/m/n/12 anno/\T1/cmr/m/n/12 .
- []
-
-[62
-
-]) (chapters/B_ai_nastroje.tex [63]
+]) (chapters/B_ai_nastroje.tex [40]
 Dodatok B.
-[64
+[41
 
-]) [65] [66
+]) [42] [43
 
 ]
-Overfull \hbox (1.45393pt too wide) in paragraph at lines 164--164
+Overfull \hbox (1.45393pt too wide) in paragraph at lines 165--165
 \T1/cmr/m/it/12 IEEE Trans-ac-ti-ons on Pat-tern Ana-ly-sis and Ma-chine In-tel
 -li-gence \T1/cmr/m/n/12 22.11 (2000),
  []
 
-[67] (main_draft.aux)
+[44] (main_draft.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-26>
  ***********
 Package rerunfilecheck Info: File `main_draft.out' has not changed.
-(rerunfilecheck)             Checksum: 7384F6C5B290E3E9527B7C6E2023EFF3;18629.
+(rerunfilecheck)             Checksum: DA03ED91D07CF59C5B36F50072F25029;10246.
 Package logreq Info: Writing requests to 'main_draft.run.xml'.
 \openout1 = `main_draft.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 32924 strings out of 467230
- 632271 string characters out of 5401300
- 1458808 words of memory out of 5000000
- 61642 multiletter control sequences out of 15000+600000
- 650429 words of font info for 94 fonts, out of 8000000 for 9000
+ 32110 strings out of 467230
+ 617969 string characters out of 5401300
+ 1448030 words of memory out of 5000000
+ 60963 multiletter control sequences out of 15000+600000
+ 649663 words of font info for 93 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 92i,12n,94p,701b,3565s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1
-728.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
-eccc1200.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
+ 92i,11n,94p,701b,2174s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1
+200.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
+ectt1440.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
 i600\ectt1000.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
 ec/dpi600\ecrm1000.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jkna
-ppen/ec/dpi600\ectt0800.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour
+ppen/ec/dpi600\ectt1728.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour
 /jknappen/ec/dpi600\ecrm0800.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/l
 jfour/jknappen/ec/dpi600\ectt1095.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts
 /pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\hiro\AppData\Local\MiKTeX\
@@ -1788,14 +1373,10 @@ ublic/amsfonts/cm/cmmi10.pfb><C:/Users/hiro/AppData/Local/Programs/MiKTeX/fonts
 /type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/hiro/AppData/Local/Programs/MiKT
 eX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/hiro/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/hiro/AppData/Local
-/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/hiro/AppData
-/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/hiro
-/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Use
-rs/hiro/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm1
-0.pfb>
-Output written on main_draft.pdf (68 pages, 14434563 bytes).
+/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
+Output written on main_draft.pdf (45 pages, 11328991 bytes).
 PDF statistics:
- 2166 PDF objects out of 2487 (max. 8388607)
- 269 named destinations out of 1000 (max. 500000)
- 997 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1556 PDF objects out of 1728 (max. 8388607)
+ 161 named destinations out of 1000 (max. 500000)
+ 567 words of extra memory for PDF output out of 10000 (max. 10000000)
 

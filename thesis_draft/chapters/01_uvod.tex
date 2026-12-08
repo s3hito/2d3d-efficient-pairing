@@ -7,62 +7,61 @@
 \label{chap:uvod}
 
 Odhad \emph{6D polohy} objektu je úloha, v ktorej sa zo vstupnej snímky
-určuje poloha a orientácia objektu v priestore. Polohu tvorí šesť stupňov
-voľnosti: tri zložky translácie a tri zložky rotácie. Presná a spoľahlivá
-lokalizácia objektu je predpokladom pre mnohé aplikácie, napríklad pre
-rozšírenú realitu, robotickú manipuláciu, autonómne vozidlá alebo
-priemyselnú kontrolu. V praxi sa pritom často nekladie dôraz len na
-presnosť, ale aj na výpočtovú a pamäťovú náročnosť, pretože výsledný systém
-má bežať na mobilnom zariadení alebo na spotrebiteľskej grafickej karte.
+určuje poloha a orientácia objektu v priestore. Polohu tvorí šesť
+stupňov voľnosti: tri zložky translácie a tri zložky rotácie. Presná a
+spoľahlivá lokalizácia je predpokladom pre rozšírenú realitu,
+robotickú manipuláciu, autonómne vozidlá alebo priemyselnú kontrolu.
+V praxi sa pritom nekladie dôraz len na presnosť, ale aj na výpočtovú a
+pamäťovú náročnosť, pretože systém má bežať na mobilnom zariadení
+alebo na spotrebiteľskej grafickej karte.
 
-Klasické prístupy k odhadu polohy objektu zvyčajne predpokladajú existenciu
-CAD modelu alebo dostatočne veľkú trénovaciu množinu snímok daného objektu.
-To je v mnohých situáciách obmedzujúce: CAD model nemusí byť dostupný a
-zhromaždiť tisíce anotovaných snímok pre každý nový objekt je nepraktické.
-Práca sa preto venuje prístupu \emph{one-shot}, ktorý si vystačí s krátkou
-video sekvenciou zachytávajúcou objekt z viacerých pohľadov. Z takejto
-sekvencie sa vytvorí riedky 3D model a následne sa hľadajú korešpondencie
-medzi lokálnymi príznakmi dotazovacej snímky a bodmi tohto modelu. Z nich sa
-pomocou riešiča PnP a robustného odhadu (RANSAC) vypočíta 6D poloha.
+Klasické prístupy zvyčajne predpokladajú CAD model alebo veľkú
+trénovaciu množinu snímok daného objektu. Práca sa preto venuje
+prístupu \emph{one-shot}, ktorý si vystačí s krátkou video sekvenciou
+zachytávajúcou objekt z viacerých pohľadov. Z takejto sekvencie sa
+vytvorí riedky 3D model a pri inferencii sa hľadajú korešpondencie
+medzi lokálnymi príznakmi dotazovacej snímky a bodmi tohto modelu. Z
+nich sa pomocou riešiča PnP a robustného odhadu RANSAC vypočíta 6D
+poloha.
 
-Východiskovým systémom je \emph{OnePose} \cite{sun2022onepose}, ktorý uvedený
-postup realizuje bez CAD modelu. OnePose však vznikol v prostredí, ktoré je
-dnes zastarané, a jeho pôvodný reťazec spracovania je tesne previazaný s
-ekosystémom Apple. Pri zachytávaní dát sa používa aplikácia pre iOS a polohy
-kamier dodáva knižnica ARKit. Táto závislosť komplikuje nasadenie na iných
-platformách a obmedzuje prácu na zariadenia, ktoré sú vybavené potrebným
-hardvérom a softvérom. Ďalším obmedzením je spôsob výberu párov snímok a
-spracovanie celého pozadia, ktoré sa do 3D modelu dostáva spolu s objektom.
+Východiskovým systémom je \emph{OnePose} \cite{sun2022onepose}, ktorý
+uvedený postup realizuje bez CAD modelu. OnePose však vznikol v
+prostredí, ktoré je dnes zastarané, a jeho reťazec je tesne previazaný
+s ekosystémom Apple. Pri zachytávaní dát sa používa aplikácia pre iOS
+a polohy kamier dodáva ARKit. Táto závislosť komplikuje nasadenie na
+iných platformách a obmedzuje prácu na zariadenia s potrebným
+hardvérom. Ďalším obmedzením je spôsob výberu párov snímok a
+spracovanie celého pozadia, ktoré sa do 3D modelu dostáva spolu s
+objektom.
 
-Cieľom práce je preto overiť, do akej miery možno jednotlivé časti systému
-OnePose nahradiť modernými a dostupnejšími komponentmi, a to bez toho, aby
-sa zmenil základný princíp 2D--3D párovania. Konkrétne sa práca zaoberá
-piatimi okruhmi. Prvým je port pôvodného kódu do súčasného prostredia
-Pythonu a PyTorch. Druhým je náhrada iOS aplikácie vlastným zberačom dát,
-ktorý využíva ArUco dosku a bežnú kameru. Tretím je nahradenie výberu párov
-na základe známych póz výberom pomocou globálnych deskriptorov modelu
-DINOv2. Štvrtým je obmedzenie 3D modelu na objekt pomocou segmentačných
-masiek modelu SAM3 a rekonštrukcia pomocou knižnice pycolmap, ktorá
-nepotrebuje vopred známe polohy kamier. Piatym je vyhodnotenie výsledkov
-a pomenovanie obmedzení, ktoré určujú, kedy metóda funguje a kedy nie.
+Táto práca je správou o rozpracovanom riešení, nie finálnou verziou
+diplomovej práce. Zodpovedá približne polovici plánovaného rozsahu a
+opisuje, ktoré zásahy do pôvodného OnePose sa skúsili a čo z nich
+zatiaľ vyplýva. Prvým je port do Pythonu 3.12 a súčasného PyTorch.
+Druhým je experimentálny zberač dát s ArUco doskou: pôvodná aplikácia
+pre iOS v čase práce nefungovala, pretože jej servery boli nedostupné,
+a zberač mal overiť, či sa pôvodná vetva dá rozbehnúť bez Apple
+zariadenia. Tretím je experimentálny výber párov pomocou DINOv2, ktorý
+nahradil chýbajúce známe polohy. Štvrtým je masková vetva: segmentačné
+masky SAM3 a rekonštrukcia pycolmap bez známych pôz. Piatym je
+vyhodnotenie a pomenovanie obmedzení.
 
-Práca zámerne nepredstiera, že všetky uvedené časti sú dokončené. Kým
-modernizácia prostredia a referenčný beh na oficiálnej vzorke sú overené,
-masková vetva zostáva prototypom: vytvára filtrovanú riedku rekonštrukciu,
-ale nevytvára anotácie, ktoré vyžaduje inferencia. Integrácia príznakov
-XFeat, ktorá bola pôvodne plánovaná, v repozitári neexistuje a v texte sa
-preto neuvádza ako vykonaná. Tento rozdiel medzi plánom a skutočným stavom
-je jedným z dôvodov, prečo práca venuje samostatnú kapitolu interpretácii
-výsledkov a podmienkam, za ktorých metóda funguje.
+Práca zámerne nepredstiera, že všetky časti sú dokončené. Port a
+referenčný beh sú overené, zberač je mechanicky funkčný a masková
+vetva po rekonštrukcii odstráni väčšinu bodov pozadia. Masková vetva
+však nevytvára anotácie, nemá metrickú mierku a nedá sa z nej spustiť
+inferencia. Integrácia príznakov XFeat, ktorá bola pôvodne plánovaná,
+v repozitári neexistuje a v texte sa neuvádza ako vykonaná. Práve
+tento rozdiel medzi plánom a stavom je dôvodom, prečo práca venuje
+samostatnú kapitolu interpretácii výsledkov.
 
-Štruktúra práce je nasledujúca. Kapitola~\ref{chap:stav} sumarizuje súčasný
-stav problematiky: lokálne príznaky, Structure from Motion, 2D--3D
-párovanie, globálne deskriptory, segmentáciu a kalibráciu kamery. Kapitola
-\ref{chap:ciel} formuluje ciele a metodiku. Kapitola~\ref{chap:navrh}
-podrobne opisuje návrh a implementáciu jednotlivých komponentov vrátane
-matematického odvodenia súradnicových transformácií pri zbere dát.
-Kapitola~\ref{chap:vysledky} zhromažďuje experimenty a merania. Kapitola
-\ref{chap:diskusia} interpretuje výsledky a pomenúva situácie, v ktorých
-metóda zlyháva. Kapitola~\ref{chap:zaver} uzatvára prácu a navrhuje ďalšie
-kroky. Príloha~\ref{app:navod} obsahuje stručný návod na spustenie a
-Príloha~\ref{app:ai} sa venuje použitiu nástrojov umelej inteligencie.
+Štruktúra práce je nasledujúca. Kapitola~\ref{chap:stav} sumarizuje
+súčasný stav problematiky. Kapitola~\ref{chap:ciel} vymedzuje rozsah
+práce, dátové sady a metodiku. Kapitola~\ref{chap:navrh} opisuje
+pôvodný reťazec, modernizáciu prostredia a jednotlivé experimenty.
+Kapitola~\ref{chap:vysledky} zhromažďuje merania. Kapitola
+\ref{chap:diskusia} interpretuje výsledky a pomenúva situácie, v
+ktorých metóda zlyháva. Kapitola~\ref{chap:zaver} uzatvára prácu a
+navrhuje ďalšie kroky. Príloha~\ref{app:navod} obsahuje stručný návod
+na spustenie a príloha~\ref{app:ai} sa venuje použitiu nástrojov
+umelej inteligencie.

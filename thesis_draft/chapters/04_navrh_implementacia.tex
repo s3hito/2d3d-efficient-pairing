@@ -1,858 +1,222 @@
 % ============================================================
 % Kapitola 4 -- Návrh a implementácia riešenia
-% Jadrová kapitola. Všetky technické tvrdenia vychádzajú z auditu
-% repozitára (thesis_draft/audit/) a z meraní.
 % ============================================================
 
 \chapter{Návrh a implementácia riešenia}
 \label{chap:navrh}
 
-Táto kapitola opisuje, ako je systém postavený a čo sa v ňom zmenilo.
-Postupuje zhora nadol: najprv vymedzí pôvodný reťazec spracovania, potom
-opíše modernizáciu prostredia a dátovej štruktúry a napokon sa venuje
-jednotlivým novým komponentom. Pri každom komponente sa uvádza motivácia,
-návrh, implementačné detaily a obmedzenia. Cieľom nie je opísať každý riadok
-kódu, ale zachytiť rozhodnutia, ktoré ovplyvňujú správanie systému a ktoré
-možno overiť.
+Kapitola opisuje, z čoho pozostáva pôvodný OnePose, čo sa v ňom
+pokazilo pri prechode na súčasné prostredie a aké experimenty sa naň
+nadviazali. Nejde o úplný opis kódu; cieľom je ukázať rozhodnutia,
+ktoré ovplyvňujú správanie systému, a miesta, kde zostávajú medzery.
 
-\section{Východiskový reťazec OnePose}
+\section{Pôvodný reťazec a miesto zmien}
 \label{sec:baseline}
 
-Pôvodný OnePose pozostáva zo štyroch na seba nadväzujúcich etáp. Každá etapa
-má vlastný vstup, výstup a spôsob spustenia. Obrázok~\ref{fig:pipeline}
-znázorňuje celý reťazec a farebne odlišuje časti, ktoré boli v tejto práci
-zmenené alebo pridané.
+Pôvodný OnePose má štyri etapy. V prvej sa z videa a zo súborov, ktoré
+dodá aplikácia pre iOS, pripravia snímky, polohy kamier a 3D box
+objektu. V druhej sa extrahujú lokálne príznaky, vyberú sa páry snímok
+a s využitím známych polôh sa trianguluje riedky model. V tretej sa
+body filtrujú 3D boxom a pre každý bod sa spriemerujú deskriptory, z
+ktorých vzniknú anotácie pre inferenciu. Vo štvrtej sa na dotazovacej
+snímke nájdu korešpondencie s 3D bodmi a z nich sa pomocou PnP a
+RANSAC vypočíta 6D poloha.
+
+Obrázok~\ref{fig:pipeline} znázorňuje dve vetvy, ktoré sa v práci
+skúšali. Horná vetva je pôvodný reťazec; jediná zmena je, že vstup z
+iOS zariadenia bolo možné nahradiť ArUco zberačom. Dolná vetva je
+experiment bez známych pôz: namiesto polôh z ARKit sa páry vyberajú
+pomocou DINOv2, rekonštrukciu robí pycolmap a body sa filtrujú
+maskami SAM3. Táto vetva sa zastaví pred anotáciami, takže sa z nej
+zatiaľ nedá spustiť inferencia.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
     node distance=4mm and 5mm,
     box/.style={draw, rounded corners, align=center, font=\scriptsize,
-                minimum height=9mm, text width=25mm},
+                minimum height=9mm, text width=23mm},
     mod/.style={box, fill=orange!25},
     new/.style={box, fill=blue!15},
     arr/.style={-{Latex[length=2mm]}, thick}
 ]
-\node[box] (raw) {ARKit vstup\\\texttt{Frames.m4v}\\ \texttt{ARposes.txt}, \texttt{Box.txt}};
-\node[mod, right=of raw] (parse) {1. Parsovanie\\\texttt{parse\_scanned\_data.py}};
-\node[mod, right=of parse] (sfm) {2. SfM\\SuperPoint + SuperGlue\\alebo pycolmap};
-\node[mod, right=of sfm] (post) {3. Postprocessing\\filtrovanie bodov\\anotácie 2D--3D};
-\node[box, right=of post] (inf) {4. Inferencia\\GATsSPG + PnP\\CMD, Wis3D};
+\node[box] (arkit) {iOS + ARKit};
+\node[mod, right=of arkit] (parse) {Parsovanie};
+\node[mod, right=of parse] (sfm) {SfM so\\známymi pózami};
+\node[mod, right=of sfm] (post) {Postprocessing\\a 3D box};
+\node[box, right=of post] (inf) {Inferencia};
 
-\node[new, below=9mm of sfm] (dino) {DINOv2\\výber párov};
-\node[new, below=9mm of post] (sam) {SAM3 masky\\filtrácia bodov};
-\node[new, below=9mm of parse] (aruco) {ArUco zberač\\\texttt{detect\_arucoboard\_video.py}};
+\node[new, above=9mm of parse] (aruco) {ArUco zberač\\(experiment)};
+\node[new, below=13mm of arkit] (masks) {Plné snímky\\+ masky SAM3};
+\node[new, below=13mm of parse] (dino) {DINOv2\\výber párov};
+\node[new, below=13mm of sfm] (colmap) {pycolmap\\SfM};
+\node[new, below=13mm of post] (filter) {Filtrácia\\maskami};
+\node[new, below=13mm of inf] (anno) {Anotácie\\chýbajú};
 
-\draw[arr] (raw) -- (parse);
+\draw[arr] (arkit) -- (parse);
 \draw[arr] (parse) -- (sfm);
 \draw[arr] (sfm) -- (post);
 \draw[arr] (post) -- (inf);
-\draw[arr, dashed] (dino) -- (sfm);
-\draw[arr, dashed] (sam) -- (post);
 \draw[arr, dashed] (aruco) -- (parse);
+
+\draw[arr] (masks) -- (dino);
+\draw[arr] (dino) -- (colmap);
+\draw[arr] (colmap) -- (filter);
+\draw[arr, dashed] (filter) -- (anno);
+\draw[arr, dashed] (anno) -- (inf);
 \end{tikzpicture}
-\caption{Reťazec spracovania OnePose a miesta, ktoré práca mení. Oranžovou
-sú označené upravené etapy, modrou nové komponenty. Prerušované šípky
-znázorňujú, do ktorej etapy komponent vstupuje.}
+\caption{Dve skúšané vetvy. Horná vetva je pôvodný OnePose s
+experimentálnou náhradou iOS vstupu (ArUco zberač). Dolná vetva je
+experiment bez známych pôz; prerušovaná šípka označuje chýbajúci krok.
+Oranžovou sú upravené etapy, modrou nové komponenty.}
 \label{fig:pipeline}
 \end{figure}
 
-\paragraph{Etapa 1: parsovanie a príprava dát.}
-Vstupom je adresár v tvare, ktorý vytvára aplikácia OnePose pre iOS:
-video \texttt{Frames.m4v}, textový súbor s polohami kamier
-\texttt{ARposes.txt}, súbor s 3D boxom \texttt{Box.txt} a súbor s
-vnútornými parametrami \texttt{Frames.txt}. Skript
-\texttt{parse\_scanned\_data.py} z nich vytvorí pracovný adresár
-\texttt{*-annotate}, ktorý obsahuje snímky \texttt{color/}, polohy
-\texttt{poses/}, vnútorné parametre \texttt{intrin/}, matice
-\texttt{M/}, projekcie boxu \texttt{bbox/} a \texttt{reproj\_box/},
-plnorozlíšené snímky \texttt{color\_full/}, súhrnné intrinsics
-\texttt{intrinsics.txt} a rohy 3D boxu \texttt{box3d\_corners.txt}.
-Snímky sa orezávajú podľa projekcie boxu a menia sa na 512$\times$512
-pixlov. Tento výrez je dôležitý: nadväzné etapy pracujú s výrezom, nie s
-celou snímkou.
-
-\paragraph{Etapa 2: SfM so známymi polohami.}
-Ak sú polohy kamier známe, OnePose neodhaduje ich znova. Namiesto toho
-extrahuje príznaky SuperPoint (\texttt{extract\_features.py}), vyberie
-páry na základe ko-viditeľnosti (\texttt{pairs\_from\_poses.py}), spáruje
-ich SuperGlue (\texttt{match\_features.py}), vytvorí prázdny model so
-známymi kamerami (\texttt{generate\_empty.py}) a trianguluje body
-(\texttt{triangulation.py}). Výstupom je súbor príznakov
-\texttt{feats-superpoint.h5}, súbor zhôd \texttt{matches-superglue.h5},
-zoznam párov \texttt{pairs-covis10.txt} a riedky model v
-\texttt{sfm\_ws/model}. Pretože polohy pochádzajú z ARKit, model dedí
-metrickú mierku.
-
-\paragraph{Etapa 3: postprocessing a anotácie.}
-Surový model ešte nie je vhodný na inferenciu. Najprv sa filtrujú stopy
-podľa dĺžky (\texttt{filter\_tkl.py}), potom sa body obmedzia 3D boxom
-(\texttt{filter\_points.py}) a blízke body sa zlúčia. Napokon
-\texttt{feature\_process.py} spriemeruje deskriptory pre každý 3D bod a
-zapíše štyri súbory: \texttt{anno\_2d.json},
-\texttt{anno\_3d\_average.npz}, \texttt{anno\_3d\_collect.npz} a
-\texttt{idxs.npy}. Tieto súbory sú rozhraním medzi SfM a inferenciou.
-
-\paragraph{Etapa 4: inferencia.}
-Inferencia extrahuje SuperPoint príznaky z dotazovacej snímky, pomocou
-modelu GATsSPG ich spáruje s 3D bodmi a z korešpondencií odhadne polohu
-riešičom PnP s RANSAC. Ak sú dostupné referenčné polohy, vypočíta sa CMD;
-ak nie sú, uloží sa vizualizácia alebo video. Nástroj Wis3D umožňuje
-prehliadať 2D--3D korešpondencie.
-
-Etapa 4 nebola v tejto práci zmenená. Zmeny sa sústredili na etapy 1--3,
-pretože práve v nich je závislosť na ARKit, na známych polohách a na 3D
-boxe.
+ArUco zberač a masky SAM3 síce obe označujú priestor objektu, ale
+vstupujú do reťazca na inom mieste. ArUco doska dáva metrické polohy
+kamier a 3D box ešte pred SfM; preto patrí k hornej vetve a v dnešnej
+maskovej vetve sa nepoužíva. Maska naopak polohy nedodáva. Určuje iba
+to, ktoré pixly patria objektu, a preto sa uplatní až po rekonštrukcii
+pri filtrovaní 3D bodov.
 
 \section{Modernizácia prostredia}
 \label{sec:prostredie}
 
-\subsection{Motivácia}
-
 Pôvodný repozitár bol napísaný pre Python 3.7 a PyTorch 1.8 z roku
-2021.
-V takom prostredí dnes nemožno nainštalovať ani závislosti, ani ovládače
-pre novšie grafické karty. Prvým praktickým krokom preto nebolo meniť
-algoritmy, ale dostať kód do stavu, v ktorom sa dá spustiť. Táto časť býva
-v texte o výskume často vynechaná, hoci zabrala podstatnú časť práce a
-určuje, čo je vôbec merateľné.
+2021. V takom prostredí sa už nedajú nainštalovať závislosti ani
+ovládače pre novšie grafické karty, takže prvým krokom nebolo meniť
+algoritmy, ale dostať kód do spustiteľného stavu. Prostredie sa
+vytvorilo v Anaconda ako conda prostredie \texttt{onepose312}; PyTorch
+s CUDA sa inštaloval samostatne a zvyšok závislostí sa zapísal do
+projektového súboru.
 
-\subsection{Postup a výsledok}
+Port si vyžiadal tri druhy opráv. Prvým boli odstránené alebo zmenené
+API v novších knižniciach, napríklad v Matplotlib, PyTorch a NumPy.
+Druhým bolo načítavanie starších checkpointov, ktoré novšie PyTorch
+predvolene odmieta. Tretím bol konflikt s grafickým prostredím pri
+OpenCV; vyriešil ho headless balík a nastavenie platformy. Po týchto
+opravách sa podarilo spustiť extrakciu príznakov, párovanie aj
+inferenciu na oficiálnej vzorke. Výsledok je uvedený v
+kapitole~\ref{chap:vysledky}.
 
-Prostredie sa vytvorilo v Anaconda ako conda prostredie
-\texttt{onepose312}. Závislosti sa rozdelili na dve skupiny: PyTorch s
-CUDA sa nainštaloval samostatne a zvyšok sa zapísal do
-\texttt{pyproject.toml}. Následne sa vygeneroval súbor
-\texttt{requirements\_locked.txt}, ktorý zachytáva konkrétne verzie.
-Prehľad kľúčových verzií je v tabuľke~\ref{tab:environment}.
-
-Samotný port si vyžiadal niekoľko druhov opráv. Prvým bola zmena
-odstránených API. Napríklad \texttt{matplotlib.cm.get\_cmap} už
-neexistuje a nahradil ho prístup \texttt{matplotlib.colormaps["jet"]};
-metóda \texttt{ndarray.tostring()} bola odstránená a nahradila ju
-\texttt{tobytes()}. Druhým bola zmena správania PyTorch. Pri
-\texttt{grid\_sample} sa musí explicitne uviesť \texttt{align\_corners},
-inak sa výsledok mení alebo volanie zlyhá. Pri načítavaní checkpointov
-bolo potrebné uviesť \texttt{map\_location="cuda:0"} a pri novších
-verziách aj \texttt{weights\_only=False}, pretože predvolená hodnota
-odmietne staršie serializované objekty. Tretím bol konflikt s
-grafickým prostredím. OpenCV volalo Qt a to padalo v headless prostredí;
-riešením bolo najprv nastaviť \texttt{QT\_QPA\_PLATFORM=offscreen} a
-neskôr prejsť na balík \texttt{opencv-python-headless}. Štvrtým bola
-práca s prázdnymi množinami. Funkcia \texttt{merge()} v
-\texttt{filter\_points.py} zlyhávala, keď žiadny bod neprešiel filtrom;
-namiesto provizórneho ošetrenia sa zaviedol príznak \texttt{redo: True},
-ktorý pri ďalšom behu znovu vykoná extrakciu a vyhne sa použitiu
-neplatného medzivýsledku. Prehľad opráv je v
-tabuľke~\ref{tab:compatibility}.
-
-\input{tables/tab_compatibility.tex}
-
-\subsection{Čo zostáva nekonzistentné}
-
-Prostredie je spustiteľné, ale nie je úplne reprodukovateľné. Prvým
-problémom je \texttt{requirements\_locked.txt}: obsahuje editovateľnú
-inštaláciu projektu pripnutú na commit \texttt{d871429}, ktorý je o
-niekoľko commitov starší než aktuálny stav. Inštalácia z tohto súboru
-môže teda potichu nahradiť aktuálny kód staršou verziou. Druhým
-problémom je \texttt{pycolmap}. Masková vetva ho importuje, ale nie je
-uvedený ani v \texttt{pyproject.toml}, ani v zámku; v prostredí je
-nainštalovaný vo verzii 4.1.1. Tretím je rozpor medzi
-\texttt{opencv-python} v \texttt{pyproject.toml} a
-\texttt{opencv-python-headless} v prostredí. Inštalácia podľa
-\texttt{pyproject.toml} môže vrátiť Qt konflikt. Tieto tri veci sú
-zaznamenané v \texttt{TODO.md} ako úlohy pre ďalšiu úpravu; v práci sa
-nepovažujú za vyriešené.
-
-\section{Reorganizácia dátovej štruktúry a konfigurácie}
-\label{sec:data}
-
-\subsection{Motivácia}
-
-Pôvodný OnePose mal pevne zapísané cesty a očakával adresárovú štruktúru,
-ktorá vznikala v konkrétnom prostredí. Pri práci s viacerými objektmi sa
-ukázalo, že je potrebné mať konfiguráciu, ktorá určí objekt, vstupný
-adresár, výstupný adresár a režim SfM bez zásahu do kódu. Rovnako bolo
-potrebné zbaviť sa dočasných symbolických odkazov
-\texttt{poses\_ba}/\texttt{intrin\_ba}, ktoré vznikli ako obchádzka pri
-nekompatibilite adresárov.
-
-\subsection{Hydra a nové cesty}
-
-Vstupné skripty \texttt{parse\_scanned\_data.py}, \texttt{run.py} a
-\texttt{inference.py} sú dnes spúšťané cez Hydra. To znamená, že
-parametre sa neodovzdávajú dlhým zoznamom argumentov, ale konfiguračným
-súborom a prepismi na príkazovom riadku. Kľúčové je, že
-\texttt{cfg.dataset.data\_dir} môže obsahovať dve časti oddelené
-medzerou: koreňový adresár a názov sekvencie. Kód používa prvú časť ako
-koreň a zvyšok ako zoznam sekvencií. Tento formát sa preto nesmie
-pokaziť zámenou medzery za podčiarknik.
-
-Adresárový kontrakt sa zjednodušil. Predtým sa vytvárali symbolické
-odkazy, ktoré mali zakryť rozdiel medzi názvami \texttt{poses} a
-\texttt{poses\_ba}. Dnes \texttt{src/utils/path\_utils.py} číta priamo
-\texttt{poses/} a \texttt{intrin/} a skript na parsovanie už odkazy
-nevytvára. Výstup SfM sa presunul z \texttt{data/sfm\_model/<objekt>} do
-adresára objektu, teda do \texttt{data/demo/<objekt>/sfm\_model}. Malo to
-praktický dôvod: všetky súvisiace dáta jedného objektu sú na jednom
-mieste a dajú sa ľahko zálohovať alebo odstrániť.
-
-\begin{verbatim}
-data/demo/coffee_mask/
-  coffee_mask-annotate/
-    color/            858 plnorozlíšených snímok 1440x1920
-    masks/            858 binárnych masiek
-  sfm_model/
-    database.db       databáza pycolmap
-    pairs.txt         páry vybrané DINOv2
-    0/                riedky model
-\end{verbatim}
-
-Tento strom zároveň ukazuje, prečo masková vetva nemôže používať bežný
-postprocessing: chýba jej \texttt{poses/}, \texttt{intrin/} a
-\texttt{box3d\_corners.txt}. Sú to práve vstupy, z ktorých bežná vetva
-vytvára anotácie.
-
-\subsection{Konfigurácie}
-
-Konfigurácie sa delia na predspracovanie (\texttt{configs/preprocess/})
-a experimenty (\texttt{configs/experiment/}). Prehľad relevantných
-súborov a hodnôt je v tabuľke~\ref{tab:configs}. Všeobecný prepínač
-\texttt{sfm.use\_sam3\_masks} je v \texttt{configs/config.yaml} a
-predvolene má hodnotu \texttt{False}, takže masková vetva sa zapína
-explicitne.
-
-\input{tables/tab_configs.tex}
-
-Pre bežnú vetvu platí, že \texttt{down\_ratio} určuje, s akým krokom sa
-vyberajú snímky. Pre \texttt{test\_coffee} je hodnota 5, pre maskovú
-vetvu 1, pretože tá potrebuje všetky plnorozlíšené snímky. Hodnota
-\texttt{covis\_num} je 10 v oboch vetvách; v bežnej vetve určuje počet
-susedov pri ko-viditeľnosti a v maskovej vetve počet najpodobnejších
-snímok pri DINOv2. V bežnej vetve parameter \texttt{redo: True} spôsobí, že sa výstupný
-adresár pred behom odstráni. V maskovej vetve sa tento kód nevykoná,
-pretože podmienka \texttt{redo} v nej neobsahuje odstránenie adresára. To je pri vývoji pohodlné, ale
-pri reprodukcii nebezpečné: v bežnej vetve sa môžu nechtiac zmazať
-predchádzajúce výsledky a v maskovej vetve sa naopak starý model môže
-použiť znova.
-
-\subsection{Staré pomocné skripty}
-
-V adresári \texttt{scripts/} zostali skripty, ktoré už nezodpovedajú
-aktuálnemu rozhraniu. Napríklad \texttt{preprocess+sfm.sh} a
-\texttt{demo\_pipeline.sh} odovzdávajú parameter
-\texttt{-{}-scanned\_object\_path}, ktorý \texttt{parse\_scanned\_data.py}
-už neprijíma. Skript \texttt{2d3dmatching\_solo.sh} má chýbajúce
-pokračovanie riadku pred \texttt{use\_tracking=True}, takže sa zvyšok
-vykoná ako samostatné príkazy. Tieto skripty sa v práci nepoužívajú a
-návod v prílohe~\ref{app:navod} uvádza overené príkazy priamo.
+Prostredie zostáva spustiteľné, ale nie úplne uzamknuté. Knižnica
+pycolmap, ktorú používa masková vetva, nie je deklarovaná v
+závislostiach a zámok obsahuje odkaz na starší commit projektu. Tieto
+veci nebránia behu v aktuálnom prostredí, ale sťažujú reprodukciu na
+inom stroji.
 
 \section{Zber vlastných dát pomocou ArUco dosky}
 \label{sec:zber}
 
-\subsection{Motivácia}
+Pôvodná aplikácia OnePose pre iOS v čase práce nefungovala, pretože
+jej servery boli nedostupné. Aby sa pôvodná vetva dala vôbec otestovať,
+hľadala sa náhrada, ktorá vytvorí rovnaký typ vstupu: video, polohy
+kamier a 3D box objektu. Použil sa verejný projekt
+\texttt{OnePoseDatasetCollector}, ktorý používa kosoštvorcovú ArUco
+dosku a kameru. Jeho pôvodná verzia pracovala so živým obrazom z
+webkamery a ukladala snímky po stlačení klávesy; pre potreby práce sa
+rozšírila o vstup zo súboru, prechádzanie videa, automatické ukladanie
+úspešných detekcií a export surových súborov v tvare, ktorý očakáva
+parser OnePose.
 
-Pôvodný OnePose predpokladá, že vstupné polohy kamier a 3D box objektu
-dodá aplikácia pre iOS s ARKit. To je pre reprodukciu a pre použitie na
-inej platforme neprijateľné. Cieľom vlastného zberača preto bolo vytvoriť
-rovnaký formát vstupu z bežného videa a z ArUco dosky, bez potreby
-špeciálneho zariadenia. Zberač je v samostatnom repozitári
-\texttt{OnePoseDatasetCollector}; vychádza z verejne dostupného projektu z
-roku 2023, ktorý bol upravený a rozšírený.
+Kalibrácia kamery bola tiež experiment. Použila sa šachovnica a
+niekoľko snímok; výsledkom je matica vnútorných parametrov, ktorá sa
+odovzdá zberaču. Doska má štyri ArUco značky a objekt sa umiestňuje do
+jej stredu. Vytvorená sada \texttt{my\_object2} obsahuje kanvičku,
+759 vzoriek z 881 video snímok a box s rozmermi 200 mm. Surové výstupy
+majú rovnakú štruktúru ako vstup z iOS, takže ich parser dokáže
+spracovať bez úprav.
 
-\subsection{Kalibrácia kamery}
-
-Kalibrácia sa vykonáva skriptom \texttt{calib/calib.py}. Používa
-šachovnicu 5$\times$5, detekciu rohov
-\texttt{cv2.findChessboardCorners}, subpixelové spresnenie a funkciu
-\texttt{cv2.calibrateCamera}. Na kalibráciu bolo použitých osem snímok
-(obrázky \texttt{calib/img/}), nie desať, ako uvádzal pôvodný prehľad
-projektu. Snímky majú rozlíšenie 3840$\times$2160. Výsledné vnútorné
-parametre sú
-\begin{equation}
-    f_x = 4770{,}23,\quad f_y = 4880{,}25,\quad
-    c_x = 2053{,}27,\quad c_y = 1093{,}34
-    \label{eq:intrinsics}
-\end{equation}
-v pixloch. Hodnoty sú uložené v \texttt{calib/intrin.txt} a skopírované
-do \texttt{configs/intrin/intrin.txt}. Model kamery nezaznamenáva
-koeficienty skreslenia ako samostatný výstup; používa sa matica $K$,
-ktorú vracia kalibrácia. Presný model kamery nie je v repozitári
-zaznamenaný, preto je v \texttt{TODO.md} úloha doplniť ho.
-
-\subsection{ArUco doska a geometria}
-
-Doska je kosoštvorcová a pozostáva zo štyroch značiek s identifikátormi
-0--3. Konfigurácia \texttt{sl200\_ml120.json} určuje dĺžku štvorca
-šachovnice $s_l = 200$ mm a dĺžku značky $m_l = 120$ mm. Zberač v režime
-\texttt{-{}-auto} prejde celé video, na každej snímke sa pokúsi nájsť
-značky a pomocou riešiča PnP vypočíta polohu dosky voči kamere. Vzorka sa
-uloží vtedy, keď sú značky detegované a PnP uspeje. Preto indexy vzoriek
-nie sú indexmi video snímok: ide o kompaktné počítadlo úspešných detekcií
-$0,\dots,758$.
-
-Video má 881 snímok, rozlíšenie 3840$\times$2160 a 23,99 snímok za
-sekundu. Kalibračné snímky majú rovnaké rozlíšenie ako video, takže
-obava z nesúladu rozlíšenia, ktorá bola uvedená v pôvodnom prehľade, sa
-pre túto sadu nepotvrdila. Vzniklo 759 vzoriek, ku každej sa uložil výrez
-512$\times$512 pixlov, matica kamery, poloha a projekcia boxu. Box je
-kocka s polovičnými šírkami $x=y=100$ mm a výškou $z=200$ mm, ktorej
-spodná hrana je na $c=0$; ide teda o kocku $200\times200\times200$ mm.
-Všetky hodnoty zberača sú v milimetroch: translácie polôh sú rádovo
-$10^3$ mm, čo zodpovedá vzdialenosti kamery približne 1--2 m. Oficiálne
-dáta OnePose sú naproti tomu v metroch. Pri integrácii do inferencie
-preto treba jednotky zjednotiť; inak parameter \texttt{scale=1000} a
-vyhodnotenie CMD nezodpovedajú mierke modelu.
-
-\subsection{Súradnicové transformácie}
-
-Označme $T_{ab}$ maticu, ktorá zobrazuje bod zo súradnicového systému $b$
-do systému $a$, teda $p_a = T_{ab}\,p_b$. Nech $F=\operatorname{diag}(1,-1,-1)$
-je matica, ktorá mení znamienko osí $y$ a $z$; prevádza tak OpenCV
-konvenciu (x vpravo, y nadol, z dopredu) na konvenciu ARKit (y nahor,
-z dozadu). Riešič PnP vráti rotáciu $R_{ob}$ a transláciu $t_{ob}$, ktoré
-zobrazujú body dosky/objektu do kamery. Kód uloží maticu
-\begin{equation}
-    T = \begin{bmatrix} R_{ob}F & t_{ob} \\ 0 & 1 \end{bmatrix}.
-    \label{eq:stored-pose}
-\end{equation}
-Pri exporte sa počíta inverzná matica $T_{co}=T^{-1}$, ktorá zobrazuje
-kameru do systému dosky. Jej translačná časť je poloha kamery
-\begin{equation}
-    p = -F R_{ob}^{\top} t_{ob},
-    \label{eq:position}
-\end{equation}
-a rotačná časť sa uloží ako
-\begin{equation}
-    R_{\text{store}} = F R_{ob}^{\top} F.
-    \label{eq:stored-rot}
-\end{equation}
-Z $R_{\text{store}}$ sa vypočíta kvaternion, ktorý sa zapíše do
-\texttt{ARposes.txt}. Pri čítaní \texttt{parse\_scanned\_data.py}
-vykoná opačnú operáciu: z kvaterniona zostaví maticu, vynásobí ju maticou
-$F$ a získa $R_{\text{arkit}} = F R_{ob}^{\top}$, teda rotáciu z kamery
-do sveta. Spolu s polohou $p$ vytvorí maticu $P=[R_{\text{arkit}}\mid p]$,
-ktorej inverziou dostane
-\begin{equation}
-    T_{wc} = P^{-1} = \begin{bmatrix} R_{ob}F & t_{ob} \\ 0 & 1 \end{bmatrix}.
-    \label{eq:twc}
-\end{equation}
-Nakoniec sa do súradnicového systému objektu dostane cez polohu boxu
-$T_{ow}$, ktorá má jednotkovú rotáciu a transláciu $(0,0,c+z/2)$:
-\begin{equation}
-    T_{oc} = T_{wc}\,T_{ow}.
-    \label{eq:toc}
-\end{equation}
-Matica $T_{oc}$ je presne to, čo OnePose očakáva v adresári
-\texttt{poses/}: poloha objektu voči kamere. Rovnica \eqref{eq:toc}
-zároveň vysvetľuje, prečo je dôležité, aby bol box zadaný v rovnakých
-jednotkách ako doska. Ak by sa jednotky pomiešali, mierka polohy by
-prestala zodpovedať mierke boxu.
-
-\subsection{Výstupy a opravené chyby}
-
-Zberač vytvára dva druhy výstupov. Prvým sú surové súbory v tvare, ktorý
-očakáva OnePose: \texttt{Frames.txt} s vnútornými parametrami,
-\texttt{ARposes.txt} s polohami kamier, \texttt{Box.txt} s polohou a
-rozmermi boxu a \texttt{Frames.m4v} s videom. Druhým sú pripravené
-vzorky \texttt{color/}, \texttt{intrin\_ba/}, \texttt{poses\_ba/} a
-\texttt{reproj\_box/}. Surové súbory sú dôležitejšie, pretože ich
-\texttt{parse\_scanned\_data.py} vie spracovať sám a vytvorí si z nich
-konzistentné odvodené adresáre.
-
-Oproti pôvodnému projektu bolo opravených niekoľko chýb. Parameter
-\texttt{-{}-intrin} sa načítaval, ale ignoroval, takže sa vždy použila
-iná kalibrácia. Adresár \texttt{reproj\_box/} sa nevytváral, čo spôsobilo
-pád pri prvom uložení. Odstránil sa mŕtvy kód s načítavaním
-\texttt{K\_full}. A napokon sa ošetril koniec videa, na ktorom pôvodná
-slučka visela alebo spadla. Tieto opravy sú uvedené v dokumentačnom
-reťazci modulu.
-
-\subsection{Riziko nekonzistentných indexov}
-
-Pri audite sa našiel rozdiel medzi zápisom a čítaním indexov. Zberač
-ukladá projekcie boxu ako \texttt{reproj\_box/<index\_vzorky>.txt}, kde
-index je poradie úspešnej detekcie. Parser
-\texttt{parse\_scanned\_data.py} však pri čítaní videa očakáva
-\texttt{reproj\_box/<index\_snimky>.txt}. Po prvej neúspešnej detekcii
-sa tieto dva indexy rozídu. Ak by sa celý výstup zberača vrátane
-\texttt{reproj\_box/} použil priamo ako \texttt{*-annotate}, výrezy by sa
-robili podľa boxov patriacich iným snímkam. Tomuto riziku sa dá vyhnúť
-tak, že sa do čistého adresára skopírujú iba surové súbory
-(\texttt{Frames.txt}, \texttt{ARposes.txt}, \texttt{Box.txt},
-\texttt{Frames.m4v}) a parser si \texttt{reproj\_box/} vytvorí sám.
-Táto súvislosť je hypotéza, ktorá je v súlade s autorovým pozorovaním
-nestabilných výsledkov na \texttt{my\_object2}, ale nie je dokázaná;
-preto sa v práci neuvádza ako príčina, ale ako riziko na overenie.
+Zberač je mechanicky funkčný, ale do maskovej vetvy sa neintegroval.
+Jeho úlohou bolo overiť, či sa pôvodná vetva dá rozbehnúť bez Apple
+zariadenia. Výstupy sú v milimetroch, kým oficiálne dáta OnePose sú v
+metroch; pri prípadnom vyhodnotení by ich bolo treba prepočítať.
 
 \section{Generovanie masiek objektu pomocou SAM3}
 \label{sec:sam3}
 
-\subsection{Motivácia}
+Bežná vetva obmedzuje 3D body 3D boxom, ktorý pochádza z ARKit. Box je
+hrubý nástroj: v rohoch obsahuje aj pozadie a naopak môže odrezať časť
+objektu. Segmentačná maska dáva presnejšiu informáciu o tom, ktoré
+pixly patria objektu. Myšlienka je preto jednoduchá: ak máme pre každú
+snímku masku, môžeme po rekonštrukcii rozhodnúť, či sa daný 3D bod
+premieta do objektu alebo do pozadia.
 
-Bežná vetva OnePose obmedzuje 3D body 3D boxom, ktorý pochádza z ARKit.
-Box je hrubý nástroj: obsahuje aj pozadie v rohoch a naopak môže odrezať
-časti objektu. Segmentačná maska poskytuje presnejšiu informáciu o tom,
-ktoré pixly patria objektu. Myšlienka je preto jednoduchá: ak máme pre
-každú snímku masku objektu, môžeme po rekonštrukcii rozhodnúť, či sa daný
-3D bod premieta do objektu alebo do pozadia.
-
-\subsection{Postup}
-
-Masky sa generovali v notebooku \texttt{sam3/masks\_vanilla.ipynb}, ktorý
-je pracovnou kópiou pôvodného notebooku. Použitý je model SAM3 pre
-obrázky, načítaný cez \texttt{build\_sam3\_image\_model()} a obsluhovaný
-triedou \texttt{Sam3Processor}. Inferencia beží na GPU v režime
-\texttt{torch.autocast("cuda")}. Textový prompt je \texttt{"Coffee jar"}.
-Vstupom je 858 plnorozlíšených snímok \texttt{color\_full/*.png}, ktoré
-boli extrahované z videa. Pre každú snímku sa všetky vrátené inštančné
-masky sčítajú do bufferu typu \texttt{int32} a orežú na interval
-$[0,1]$. Výsledkom je binárna maska s hodnotami 0 a 1, kde 1 znamená
-objekt.
-
-Masky sa ukladajú ako PNG s rovnakým menom, ako má snímka. V pôvodnom
-prostredí na Colabe vznikali názvy s dvojitou príponou
-\texttt{<snimka>.png.png}; kópia použitá v OnePose bola premenovaná na
-\texttt{<snimka>.png}, aby ju filtrovanie našlo. Masky majú rozlíšenie
-1440$\times$1920 a rovnakú orientáciu ako snímky, takže v tejto vetve
-nie je potrebná transpozícia. Notebook \texttt{sam3/tmp.ipynb} robí
-transpozíciu \texttt{mask.T}, ale iba pre vlastnú vizualizáciu.
-
-\subsection{Stav dát a kvalita}
-
-V repozitári \texttt{sam3} zostalo v adresári \texttt{images/masks/} iba
-desať starých masiek, čo je zvyšok po prvom pokuse. Všetkých 858 masiek
-je však už skopírovaných do
-\texttt{OnePose/data/demo/coffee\_mask/coffee\_mask-annotate/masks/}.
-Tento rozdiel je dôležitý, pretože pôvodný prehľad hovoril o desiatich
-maskách a toto tvrdenie už neplatí.
-
-Kvalita masiek sa hodnotila podielom pixlov masky z plochy snímky.
-Priemer je 9,90\,\%, medián 10,11\,\%, maximum 16,25\,\% na snímke
-\texttt{857.png} a minimum 0,00\,\% na snímke \texttt{128.png}. Posledná
-hodnota znamená prázdnu masku, teda zlyhanie SAM3 na tejto snímke.
-Rozdelenie plochy je na obrázku~\ref{fig:mask-area} a príklady vrátane
-prázdnej masky na obrázku~\ref{fig:mask-quality}.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.75\textwidth]{figures/mask_quality.png}
-    \caption{Príklady snímok a zodpovedajúcich masiek. Horný riadok sú
-    pôvodné snímky, dolný riadok overlaye s maskou. Snímka
-    \texttt{128.png} má prázdnu masku, snímka \texttt{857.png} najväčšiu
-    plochu.}
-    \label{fig:mask-quality}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.7\textwidth]{figures/mask_area_hist.png}
-    \caption{Rozdelenie podielu plochy masky z plochy snímky pre 858
-    snímok.}
-    \label{fig:mask-area}
-\end{figure}
-
-Overenie overlaye ukázalo, že masky sedia na objekt a nezahŕňajú stôl
-ani pozadie. To je dobrý predpoklad pre filtrovanie, ale samo o sebe
-nezaručuje, že filtrovanie niečo odstráni. Prázdna maska sa v aktuálnom
-pravidle nespracúva špeciálne; jednoducho neprispeje žiadnym bodom
-„vnútri“. Pri budúcom sprísnení pravidla by však mohla spôsobiť, že
-body viditeľné iba na tejto snímke budú nesprávne vyradené.
-
-\subsection{Obmedzenia}
-
-Generovanie masiek nie je automatizované. Notebook prechádza snímky v
-jednom cykle a neobsahuje dávkové spracovanie, obnovu po prerušení ani
-validáciu prázdnych masiek. Všetkých 858 masiek preto vzniklo jedným
-behom a ich opätovné vytvorenie by si vyžiadalo znovu spustiť notebook.
-Model SAM3 nebol nijako upravovaný; práca ho používa ako hotový nástroj.
-To je pre účely tejto práce postačujúce, ale znamená to, že kvalita
-masiek je daná modelom a promptom, nie našou metódou.
+Masky sa generovali modelom SAM3 s textovým promptom „Coffee jar“ na
+všetkých 858 plnorozlíšených snímkach. Výstupom je binárna maska s
+hodnotami 0 a 1, ktorá má rovnaké rozlíšenie a orientáciu ako snímka.
+Masky sa neukladali do repozitára ako trénované dáta; sú iba
+medzivýsledkom pre filtrovanie. Kvalita je dostatočná na to, aby maska
+kopírovala obrys nádoby, ale nie je dokonalá: jedna snímka má prázdnu
+masku, čo je ojedinelé zlyhanie modelu.
 
 \section{Výber párov obrázkov pomocou DINOv2}
 \label{sec:dinov2}
 
-\subsection{Motivácia a návrh}
+Pôvodný OnePose vyberá páry snímok podľa známych polôh kamier. V
+maskovej vetve polohy nie sú, preto sa výber musel nahradiť. Ako
+experiment sa zvolili globálne deskriptory DINOv2: každá snímka sa
+zhrnie do jedného vektora, podobnosť dvoch snímok sa vypočíta
+kosínusovou mierou a pre každú snímku sa vyberie niekoľko
+najpodobnejších susedov. Tento prístup nebol súčasťou pôvodného plánu
+práce; vznikol ako náhrada za chýbajúce polohy.
 
-Pri SfM treba rozhodnúť, ktoré dvojice snímok sa budú porovnávať. Bežná
-vetva OnePose používa známe polohy a vyberá snímky, ktoré sú v priestore
-blízko a zároveň majú dostatočný rozdiel rotácie. V maskovej vetve polohy
-nie sú k dispozícii, preto sa výber musel nahradiť. Ako náhrada sa
-zvolili globálne deskriptory DINOv2: každá snímka sa zhrnie do jedného
-vektora, podobnosť
-sa vypočíta kosínusovou mierou a pre každú snímku sa vyberie $k$
-najpodobnejších susedov.
+DINOv2 je lacný v tom zmysle, že nepotrebuje trénovanie ani známe
+polohy. Má však inú vlastnosť, ktorá sa ukázala ako dôležitá: hodnotí
+celkový vzhľad snímky, nie geometrickú prekrytosť. Pri sekvenčnom videu
+sú si susedné snímky vizuálne najpodobnejšie, takže výber sa zvrhne na
+krátke časové okno. To je lacné, ale na trianguláciu málo užitočné.
+Prirodzenou lacnejšou alternatívou by bolo pevné okno niekoľkých
+susedných snímok (napríklad 5–10). Také okno by bolo treba porovnať s
+DINOv2; v tejto fáze sa to nestihlo.
 
-Formálne nech $e_i \in \mathbb{R}^d$ je normalizovaný globálny
-deskriptor snímky $i$, teda $\lVert e_i \rVert_2 = 1$. Podobnosť dvoch
-snímok je
-\begin{equation}
-    s_{ij} = e_i^{\top} e_j .
-    \label{eq:cosine}
-\end{equation}
-Matica podobností $S=(s_{ij})$ sa vypočíta ako jeden súčin $E E^{\top}$.
-Pre každý riadok $i$ sa zoradia hodnoty zostupne a vyberie sa prvých $k$
-indexov. Pretože sa každá dvojica spracúva dvakrát, do súboru sa zapíše
-iba dvojica s $i<j$. Algoritmus je zhrnutý ako
-Algorithm~\ref{alg:pairs}.
-
-\begin{algorithm}[htbp]
-\caption{Výber párov pomocou DINOv2}
-\label{alg:pairs}
-\begin{algorithmic}[1]
-\Require zoznam snímok $L$, počet susedov $k$
-\Ensure zoznam párov v \texttt{pairs.txt}
-\State $E \gets$ \textsc{ExtractEmbeddings}$(L)$ \Comment{DINOv2, dávka 16}
-\State $E \gets E / \lVert E \rVert_2$ \Comment{normalizácia po riadkoch}
-\State $S \gets E E^{\top}$
-\State $S_{ii} \gets 0$ pre všetky $i$
-\State $P \gets \emptyset$
-\For{$i = 1$ \textbf{to} $|L|$}
-    \State $N \gets$ prvých $k$ indexov zostupne podľa $S_{i,\cdot}$
-    \For{$j \in N$}
-        \If{$i < j$}
-            \State $P \gets P \cup \{(L_i, L_j)\}$
-        \EndIf
-    \EndFor
-\EndFor
-\State zapíš $P$ do \texttt{pairs.txt}
-\end{algorithmic}
-\end{algorithm}
-
-Cena výberu sa skladá z dvoch častí. Podobnosť všetkých dvojíc sa počíta
-ako súčin $E E^{\top}$, ktorý má časovú zložku $O(N^2 d)$ a pamäťovú
-$O(N^2)$; tento krok sa teda asymptoticky nelíši od úplného párovania.
-Úspora vzniká až v druhej časti: namiesto $N(N-1)/2$ dvojíc sa na vstup
-párovača zapíše najviac $Nk$ kandidátov, pričom po vynechaní dvojíc s
-$j<i$ je to približne polovica. Pri $N=858$ a $k=10$ ide o najviac
-8\,580 kandidátov namiesto 367\,653 dvojíc. Tento rozdiel je podstatný
-pre ďalšie etapy, ktoré pracujú s každým párom samostatne.
-
-\subsection{Implementačné detaily}
-
-Model sa načítava cez
-\texttt{torch.hub.load("facebookresearch/dinov2", "dinov2\_vitb14\_reg")}.
-Používa sa výstup \texttt{forward\_features(...)["x\_norm\_clstoken"]},
-teda CLS token. Predspracovanie je v \texttt{src/sfm/transforms.py}:
-zmena veľkosti tak, aby kratšia strana mala 256 pixlov (bikubická
-interpolácia), centrovaný výrez 224$\times$224, prevod na tenzor a
-normalizácia strednou hodnotou a smerodajnou odchýlkou ImageNet.
-Dátový loader má \texttt{shuffle=False} a \texttt{num\_workers=0};
-veľkosť dávky sa odovzdáva ako parameter a je 16.
-
-Dve implementačné vlastnosti majú dôsledky. Prvou je, že výber je
-smerový: snímka $i$ si vyberie svojich $k$ susedov, ale zapíšu sa iba
-dvojice s $j>i$. Ak je teda $i$ v top-$k$ snímky $j$, ale $j$ nie je v
-top-$k$ snímky $i$, dvojica sa nezapíše. Počet zapísaných párov je preto
-približne polovica z $Nk$, nie $Nk$. Druhou je, že centrovaný výrez
-224 pixlov nezachová celú snímku. Pri portraitovom formáte
-1440$\times$1920 sa kratšia strana zmenší na 256, čím vznikne
-256$\times$341, a výrez 224$\times$224 si ponechá 87,5\,\% šírky a
-65,7\,\% výšky, teda približne 57\,\% plochy. Globálny deskriptor teda
-vidí iba stred snímky. Pri 512$\times$512 výrezoch je to približne
-76,6\,\% plochy. Toto nie je chyba implementácie, ale vlastnosť návrhu,
-ktorá môže ovplyvniť výber párov.
-
-\subsection{Výsledky výberu}
-
-Na 858 snímkach maskovej vetvy vzniklo 4\,331 párov. Úplné párovanie by
-vyžadovalo 367\,653 párov, takže výberom sa počet znížil na 1,18\,\%.
-Rozdelenie vzdialeností snímok v páre je na
-obrázku~\ref{fig:pair-gap}. Medián rozdielu indexov je 4, 62,9\,\% párov
-má rozdiel najviac 5 a 77,4\,\% najviac 15. Priemer je 47,3 a maximum
-793. To znamená, že väčšina vybraných párov sú časovo blízke snímky,
-ktoré sú si vizuálne podobné. Takéto páry sú lacné, ale poskytujú malú
-základňu na trianguláciu.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.75\textwidth]{figures/pair_gap_hist.png}
-    \caption{Rozdelenie rozdielov indexov snímok v pároch vybraných
-    DINOv2. Os x je orezná na 200; 77,4\,\% párov má rozdiel najviac
-    15.}
-    \label{fig:pair-gap}
-\end{figure}
-
-Na porovnanie, bežná vetva na 172 snímkach \texttt{test\_coffee} vybrala
-860 párov pomocou ko-viditeľnosti. Ich medián rozdielu indexov je 172,5
-a iba 6,5\,\% má rozdiel najviac 5. To je očakávané: ko-viditeľnosť
-zámerne vyberá snímky, ktoré sú od seba dostatočne ďaleko na to, aby
-mali použiteľnú základňu, ale stále vidia ten istý objekt. DINOv2 naopak
-vyberá vizuálnu podobnosť, a tá je najvyššia práve pri susedných
-snímkach. Rozdiel v charaktere párov je preto dôležitejší než samotný
-počet.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.8\textwidth]{figures/dino_retrieval.png}
-    \caption{Príklady dotazovacích snímok a šiestich najpodobnejších
-    snímok podľa DINOv2. Číslo $\Delta$ je rozdiel indexov snímok.
-    Retrieval nachádza vizuálne príbuzné pohľady, často z bezprostredného
-    okolia dotazu.}
-    \label{fig:dino-retrieval}
-\end{figure}
-
-\subsection{Pitfall s poradím embeddingov}
-
-Prvá verzia kódu používala \texttt{shuffle=True} v dátovom loaderi.
-Embeddingy preto neboli v poradí zoznamu snímok, ale v náhodnom poradí,
-a výber párov indexoval nesprávne snímky. Výsledné páry boli v podstate
-náhodné. Chyba bola v čase písania práce už opravená na
-\texttt{shuffle=False}. Táto epizóda je užitočná ako lekcia: pri
-globálnych deskriptoroch je poradie riadkov rovnako dôležité ako obsah
-vektora a mali by sa ukladať spolu s cestou k snímke, aby sa zarovnanie
-dalo overiť. V práci sa preto poradie kontroluje nepriamo cez
-\texttt{img\_lists} a cez vizuálnu kontrolu retrievalu na
-obrázku~\ref{fig:dino-retrieval}.
-
-\subsection{Obmedzenia}
-
-Prvým obmedzením je už spomenutá vizuálna podobnosť namiesto geometrickej
-prekrytosti. Druhým je smerový výber top-$k$, ktorý môže vynechať
-dvojicu, hoci jedna z jej snímok je v susedstve druhej. Tretím je
-centrovaný výrez, ktorý pri plnorozlíšených snímkach odstráni okraje.
-Štvrtým je, že model sa načítava cez \texttt{torch.hub}, takže prvý beh
-potrebuje sieťový prístup alebo predpripravenú cache; lokálny klon
-\texttt{dinov2/} nie je k \texttt{torch.hub} pripojený. Tieto
-obmedzenia sú dôvodom, prečo sa DINOv2 v tejto práci používa ako
-predvýber pre SfM, a nie ako náhrada lokálnych príznakov.
-
-\section{Rekonštrukcia pomocou pycolmap bez známych póz}
+\section{Rekonštrukcia bez známych pôz}
 \label{sec:pycolmap}
 
-\subsection{Motivácia}
+Ak polohy kamier nie sú známe, musí sa rekonštrukcia vyriešiť
+inkrementálnym SfM. Knižnica pycolmap poskytuje Python rozhranie k
+COLMAP-u: extrahuje príznaky, spáruje vybrané dvojice a postupne
+registruje snímky do rastúceho modelu. V maskovej vetve nahrádza
+kombináciu extrakcie príznakov, párovania, prázdneho modelu a
+triangulácie, ktorú používa pôvodná vetva.
 
-Bežná vetva OnePose potrebuje polohy kamier. Ak ich nemá, musí sa
-rekonštrukcia vyriešiť inkrementálnym SfM. Knižnica pycolmap poskytuje
-Python rozhranie k COLMAP-u a umožňuje vykonať extrakciu príznakov,
-párovanie aj inkrementálne mapovanie bez spúšťania externého programu.
-V maskovej vetve preto nahradzuje kombináciu
-\texttt{extract\_features}, \texttt{match\_features},
-\texttt{generate\_empty} a \texttt{triangulation}.
-
-\subsection{Postup}
-
-Funkcia \texttt{reconstruct(cfg)} v
-\texttt{src/sfm/colmap\_reconstruction.py} vykoná tieto kroky:
-
-\begin{enumerate}
-    \item vytvorí výstupný adresár a databázu
-    \texttt{sfm\_model/database.db};
-    \item otvorí databázu a vypíše existujúce snímky (diagnostický
-    výpis, ktorý nemá vplyv na výsledok);
-    \item zavolá \texttt{pycolmap.extract\_features} s
-    \texttt{device=cpu} a predvolenými parametrami;
-    \item zavolá \texttt{pycolmap.import\_images} pre adresár
-    \texttt{<objekt>-annotate/color};
-    \item naimportuje páry zo súboru \texttt{sfm\_model/pairs.txt} cez
-    \texttt{ImportedPairingOptions.match\_list\_path};
-    \item spustí \texttt{pycolmap.match\_image\_pairs} s predvoleným
-    párovačom;
-    \item spustí \texttt{pycolmap.incremental\_mapping} a zapíše model
-    do \texttt{sfm\_model/0/}.
-\end{enumerate}
-
-Poradie krokov 3 a 4 je nezvyčajné: extrakcia príznakov prebieha pred
-importom snímok. V praxi to funguje, pretože obe funkcie pracujú s tou
-istou databázou a cestami k snímkam, ale je to miesto, ktoré treba mať
-na pamäti pri zmene verzie pycolmap. Rovnako nie sú nastavené žiadne
-parametre SIFT ani zdieľanie kamier. Výsledkom je jeden model kamery na
-snímku, typ \texttt{SIMPLE\_RADIAL} a rozlíšenie 1440$\times$1920.
-Parametre sa medzi snímkami líšia: medián ohniskovej vzdialenosti je
-1552,8 pixla v rozsahu 1520,3 až 1608,8 a medián radiálneho koeficientu
-je 0,0059. Tabuľka~\ref{tab:reconstruction} uvádza súhrn.
-
-\subsection{Výsledky rekonštrukcie}
-
-Na 858 snímkach sa zaregistrovalo všetkých 858 kamier, vzniklo 99\,550
-3D bodov a 824\,678 pozorovaní. Stredná dĺžka stopy je 8,28, medián 4 a
-maximum 437. Počet bodov s dĺžkou stopy 2 je 4\,639. Na jednu snímku
-pripadá v priemere 961,2 pozorovania. Databáza má 789 MB. Prehľad je v
-tabuľke~\ref{tab:reconstruction}.
-
-\input{tables/tab_reconstruction.tex}
-
-Tieto čísla treba čítať opatrne. Vysoký počet registrovaných snímok
-znamená, že SfM našlo konzistentné riešenie pre celú sekvenciu, nie že
-model je presný alebo metrický. Krátka mediánová stopa (4) naznačuje, že
-veľká časť bodov je pozorovaná len v niekoľkých snímkach, čo je pri
-hustej sekvencii očakávané. Naopak maximum 437 ukazuje, že niektoré body
-pretrvávajú naprieč veľkou časťou sekvencie. Distribúcia dĺžok stôp nie
-je v tejto práci ďalej modelovaná; uvádzame ju ako opis stavu.
-
-\subsection{Mierka a jej dôsledky}
-
-Inkrementálne SfM určuje scénu iba do podobnostnej transformácie. Bez
-ďalšej informácie teda nevieme, či je model v milimetroch, metroch alebo
-v ľubovoľných jednotkách. Masková vetva nepoužíva \texttt{Box.txt},
-rohy ArUco dosky ani \texttt{poses/}, takže mierku neobnovuje. Naproti
-tomu nadväzné časti OnePose predpokladajú konzistentnú metrickú mierku:
-filtrovanie 3D boxom pracuje v jednotkách boxu, PnP v
-\texttt{inference.py} používa parameter \texttt{scale=1000} (čo
-zodpovedá metrom) a CMD sa vyhodnocuje v centimetroch. Tento nesúlad je najpravdepodobnejším
-dôvodom, prečo by masková vetva po doplnení anotácií nedávala použiteľné
-polohy, aj keby rekonštrukcia bola geometricky správna.
-
-Obnovenie mierky je preto samostatná úloha. Ponúkajú sa tri možnosti.
-Prvou je podobnostná transformácia modelu na základe známych vzdialeností
-na ArUco doske. Druhou je použitie 3D boxu, ktorého rozmery sú známe v
-milimetroch, na odhad mierky. Treťou je návrat k triangulácii so známymi
-polohami, ktorá mierku dedí. Ani jedna z nich nie je v aktuálnom kóde
-implementovaná; práca ich uvádza ako návrh ďalšieho kroku, nie ako
-výsledok.
+Na 858 snímkach sa zaregistrovali všetky kamery a vznikol model so
+171\,065 bodmi. Každá snímka má vlastnú kameru, pretože sa nezdieľali
+parametre; to je pri sekvencii z jedného zariadenia zbytočne
+konzervatívne, ale pre experiment postačujúce. Inkrementálne SfM
+nevytvára metrickú mierku. Model je preto určený len do podobnostnej
+transformácie a bez ďalšieho kroku sa nedá použiť na PnP v metroch.
 
 \section{Filtrovanie 3D bodov segmentačnými maskami}
 \label{sec:filtrovanie}
 
-\subsection{Motivácia}
-
 Po rekonštrukcii obsahuje model okrem objektu aj pozadie, stôl a ďalšie
-predmety. Bežná vetva takéto body odstraňuje 3D boxom. Box je ale
-pravouhlý a nezodpovedá tvaru objektu. Maska naopak presne určuje, ktoré
-pixly patria objektu. Myšlienka filtrovania je preto takáto: premietneme
-každé 2D pozorovanie do masky a zistíme, či padlo do objektu. Ak áno,
-bod dostane hlas. Podľa počtu hlasov rozhodneme, či bod patrí objektu.
+predmety. Bežná vetva takéto body odstraňuje 3D boxom. Maska je
+presnejšia: pre každé 2D pozorovanie sa zistí, či padlo do masky
+objektu, a každý 3D bod dostane počet hlasov. Bod, ktorý nebol v maske
+ani raz, sa odstráni; bod, ktorý bol v maske aspoň raz, zostane.
 
-\subsection{Presný algoritmus}
+Toto pravidlo je mierne, ale na rozdiel od pôvodného podozrenia nie je
+neúčinné. Na surovom modeli so 171\,065 bodmi odstránilo 71\,515 bodov,
+teda 41,8\,\%; zostalo 99\,550 bodov. Prísnejšie pravidlo „väčšina
+projekcií“ by odstránilo 44,5\,\% a pravidlo „vždy“ 53,2\,\%. Presné
+čísla a porovnanie sú v kapitole~\ref{chap:vysledky}.
 
-Implementácia je v \texttt{run.py} vo funkcii
-\texttt{get\_ponits\_ids\_outside\_mask} (názov obsahuje preklep, ktorý
-je v kóde pôvodný) a v maskovej vetve funkcie \texttt{postprocess}.
-Algoritmus je zhrnutý ako Algorithm~\ref{alg:mask}.
-
-\begin{algorithm}[htbp]
-\caption{Filtrovanie 3D bodov maskami}
-\label{alg:mask}
-\begin{algorithmic}[1]
-\Require rekonštrukcia $R$, adresár s maskami
-\Ensure množina identifikátorov bodov na odstránenie
-\State $h \gets$ slovník, na začiatku $h[p]=0$ pre každé pozorovanie
-       bodu $p$
-\For{každá snímka $I$ v $R$}
-    \State $M \gets$ \textsc{NacitajMasku}$(I.\text{name})$
-    \For{každé 2D pozorovanie $q$ v $I$}
-        \State $x \gets \lfloor q.x \rfloor$, $y \gets \lfloor q.y \rfloor$
-        \If{$M[y,x] = 1$}
-            \State $h[q.\text{point3D\_id}] \gets h[q.\text{point3D\_id}] + 1$
-        \EndIf
-    \EndFor
-\EndFor
-\State $D \gets \{p \mid h[p] = 0\}$ \Comment{body nikdy neboli v maske}
-\State \textbf{return} $D$
-\end{algorithmic}
-\end{algorithm}
-
-Funkcia teda vráti body, ktoré neboli v maske ani raz, a
-\texttt{postprocess} ich následne odstráni. Ekvivalentne povedané,
-zachová body, ktoré boli v maske aspoň raz. Indexovanie je
-$M[\text{riadok}=y, \text{stĺpec}=x]$, čo zodpovedá OpenCV. Názov masky
-je \texttt{image.name.lower()}, teda bez pridanej prípony. Masky aj
-snímky majú rovnaké rozlíšenie, takže súradnice nie je potrebné
-prepočítavať.
-
-\subsection{Výsledok pravidla na dátovej sade coffee\_mask}
-
-Pri aplikácii pravidla na uložený model s 99\,550 bodmi bolo všetkých
-99\,550 bodov aspoň raz v maske, takže množina $D$ bola prázdna a
-pravidlo by neodstránilo žiadny bod. Pri prísnejšom pravidle „väčšina projekcií v
-maske“ by zostalo 94\,982 bodov (95,4\,\%), pri pravidle „vo všetkých
-pozorovaniach“ 80\,074 bodov (80,4\,\%). Medián podielu projekcií v
-maske je 1,0 a priemer 0,936. Prehľad je v
-tabuľke~\ref{tab:mask-rules} a na obrázku~\ref{fig:mask-rules}.
-
-\input{tables/tab_mask_rules.tex}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.75\textwidth]{figures/mask_rule_counts.png}
-    \caption{Počet 3D bodov, ktoré by zostali pri rôznych pravidlách
-    príslušnosti k maske. Aktuálne pravidlo „aspoň raz“ je na tomto
-    modeli totožné s žiadnym filtrom.}
-    \label{fig:mask-rules}
-\end{figure}
-
-Tento výsledok nie je chyba v zmysle nesprávnej polarity. Polarita je
-overená a zhoduje sa s prototypom v \texttt{colmap/tmp.ipynb}: oba
-zachovávajú body videné v maske aspoň raz. Problém je v tom, že pravidlo
-je príliš zhovievavé. Na 858 snímkach hustej sekvencie sa takmer každý
-bod aspoň raz premietne do objektu, pretože objekt zaberá približne
-10\,\% plochy a kamera sa pohybuje okolo neho. Filter preto na tejto
-sade nemaže nič a nemožno z neho vyvodiť, že masky odstraňujú pozadie.
-Na obrázku~\ref{fig:pointcloud} je vidieť, že množina „väčšina v maske“
-je takmer totožná s pôvodným mračnom.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.8\textwidth]{figures/pointcloud_mask.png}
-    \caption{Mračno bodov \texttt{coffee\_mask} pred filtrom a po
-    podmnožine s väčšinou projekcií v maske. Rozdiel je malý, pretože
-    aktuálne pravidlo neodstraňuje žiadne body.}
-    \label{fig:pointcloud}
-\end{figure}
-
-\subsection{Prečo filtrovať až po rekonštrukcii}
-
-Masky by sa dali použiť už pri extrakcii príznakov alebo pri párovaní.
-To by však znamenalo, že SfM by videl iba objekt a nemal by dostatok
-pozadových príznakov na odhad geometrie. Pri málo texturovanom objekte
-by rekonštrukcia mohla zlyhať alebo by bola veľmi riedka. Preto sa
-masky aplikujú až po tom, čo SfM vytvorí model z celej scény. Tento
-postup zodpovedá záveru predbežných experimentov v
-kapitole~\ref{chap:vysledky}: najprv rekonštruovať scénu, potom
-obmedziť body na objekt. Nevýhodou je, že pozadie stále vstupuje do
-extrakcie a párovania, takže masky neznižujú náklady na SfM; znižujú
-iba počet bodov vo výslednom modeli. To je dôležité rozlíšenie, ktoré
-treba mať na pamäti pri hodnotení efektívnosti.
-
-\subsection{Okrajové prípady}
-
-Prvým okrajovým prípadom je prázdna maska. V aktuálnom pravidle
-nespôsobí pád, pretože iba neprispeje žiadnym hlasom. Pri sprísnení
-pravidla však môže viesť k nesprávnemu odstráneniu bodov, ktoré sú
-viditeľné len na tejto snímke. Druhým je formát masky. Kód testuje
-rovnosť s hodnotou 1. Ak by maska bola uložená ako 0/255, podmienka by
-bola vždy nepravdivá a filter by neodstránil nič. V aktuálnych dátach
-sú masky binárne 0/1, čo bolo overené. Tretím je rozlíšenie. Kód
-predpokladá, že maska má rovnaké rozlíšenie ako snímka v rekonštrukcii;
-ak by sa líšila, indexovanie by mohlo zlyhať alebo ukázať na nesprávny
-pixel. Vo zvolenej vetve sú obe strany 1440$\times$1920, takže problém
-nenastáva. Štvrtým je chýbajúca kontrola hraníc: kód priamo indexuje
-$M[y,x]$ a pri bode mimo masky by mohol vyvolať výnimku. Keďže maska
-a snímka majú rovnaké rozmery a pozorovania ležia v obraze, v praxi to
-nenastalo.
+Masky sa aplikujú až po SfM zámerne. Keby sa použili pri extrakcii
+príznakov alebo pri párovaní, rekonštrukcia by videla iba objekt a
+nemala by dosť pozadia na odhad geometrie; pri málo texturovanom
+objekte by mohla zlyhať. Nevýhodou je, že masky neznižujú náklady na
+SfM, iba počet bodov vo výslednom modeli. To je dôležité rozlíšenie:
+filter čistí model, ale nezrýchľuje rekonštrukciu.
 
 \section{Súčasný stav integrácie}
 \label{sec:integracia}
 
-Masková vetva je funkčná iba po rekonštrukciu. Tabuľka
-\ref{tab:integration} rozdeľuje komponenty na hotové a chýbajúce.
-Kľúčovým chýbajúcim článkom je volanie
-\texttt{feature\_process.get\_kpt\_ann(...)}. V bežnej vetve toto
-volanie vytvorí \texttt{feats-superpoint.h5} a štyri anotačné súbory.
-V maskovej vetve sa nevykoná, pretože vetva v \texttt{postprocess}
-iba filtruje a zapíše model. Bez týchto súborov \texttt{inference.py}
-nemá čo načítať: potrebuje \texttt{anno\_3d\_average.npz},
-\texttt{anno\_3d\_collect.npz} a \texttt{idxs.npy} v adresári
-\texttt{outputs\_superpoint\_superglue/anno/}. Súbor
-\texttt{anno\_2d.json} patrí k množine anotácií a používa sa pri
-zlučovaní viacerých sekvencií, ale inferencia ho priamo nečíta.
-
-\input{tables/tab_integration.tex}
-
-Doplnenie má dva možné smery. Prvým je rozšíriť maskovú vetvu o
-extrakciu SuperPoint príznakov na plnorozlíšených snímkach, párovanie
-a spriemerovanie deskriptorov pre body, ktoré prežili filter. To by
-vytvorilo rovnaké rozhranie ako bežná vetva, ale vyžadovalo by ďalší
-model a ďalšie výpočty. Druhým je vytvoriť samostatný skript, ktorý
-prečíta filtrovaný model a snímky a vytvorí 2D--3D páry priamo, bez
-medzikroku s \texttt{feats-superpoint.h5}. Druhý spôsob je
-jednoduchší na implementáciu, ale nezachováva rovnaké rozhranie, takže
-by si vyžiadal úpravu inferencie. V práci sa nevyberá jeden z nich ako
-hotový; oba sú návrhom ďalšieho kroku.
-
-Okrem anotácií chýba aj obnovenie metrickej mierky. Bez neho by aj
-kompletná masková vetva produkovala polohy v neznámych jednotkách.
-Preto by doplnenie anotácií samo o sebe nestačilo na použiteľný
-výsledok. Táto skutočnosť je hlavným dôvodom, prečo práca nepovažuje
-maskovú vetvu za alternatívu bežnej vetvy, ale za prototyp, ktorý
-ukazuje smer a odhaľuje ďalšie problémy.
+Masková vetva je funkčná po rekonštrukciu a filtrovanie. Nevytvára však
+súbor príznakov ani anotácie, ktoré vyžaduje inferencia, a nemá
+metrickú mierku. Preto ju nemožno použiť ako alternatívu bežnej vetvy.
+Doplnenie by vyžadovalo buď rovnaké rozhranie ako v bežnej vetve
+(extrakcia a spriemerovanie deskriptorov pre body, ktoré prežili
+filter), alebo samostatný skript, ktorý z filtrovaného modelu vytvorí
+2D--3D páry priamo. Ani jeden spôsob nie je v tejto fáze
+implementovaný.

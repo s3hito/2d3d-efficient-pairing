@@ -1,5 +1,10 @@
 # Audit A5 — DINOv2 pair selection (OnePose)
 
+Purpose: experimental replacement for missing camera poses in the mask
+branch. DINOv2 pair selection was **not** part of the original OnePose
+plan. A cheaper baseline (fixed window of 5–10 adjacent frames) was
+identified but not evaluated.
+
 ## Code
 
 - `src/sfm/dino_extractor.py`

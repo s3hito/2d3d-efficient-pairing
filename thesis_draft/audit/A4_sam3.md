@@ -45,5 +45,5 @@ still contains only the original 10. The overview's "10 masks" statement is stal
 
 - No batch/automation script: the notebook is a Colab loop.
 - No handling of empty masks; the pipeline treats them as "nothing inside",
-  which is harmless for the *current* inverted rule but wrong for the intended
-  "keep object points" rule.
+  which is harmless for the current permissive ("at least once") rule but
+  wrong for a stricter "always inside" rule.

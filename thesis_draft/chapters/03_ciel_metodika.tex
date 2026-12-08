@@ -1,139 +1,101 @@
 % ============================================================
-% Kapitola 3 -- Cieľ práce a metodika
+% Kapitola 3 -- Rozsah práce a metodika
 % ============================================================
 
-\chapter{Cieľ práce a metodika}
+\chapter{Rozsah práce a metodika}
 \label{chap:ciel}
 
-\section{Ciele práce}
+Táto práca je správou o rozpracovanom riešení, nie finálnou verziou
+diplomovej práce. Opisuje, ktoré časti pôvodného systému OnePose sa
+podarilo oživiť, ktoré experimenty sa skúsili a čo z nich zatiaľ
+vyplýva. Rozsah zodpovedá približne polovici plánovanej práce; viaceré
+časti sú preto prototypmi alebo experimentmi, ktorých výsledok ešte
+nemožno považovať za uzavretý.
 
-Pôvodné ciele formulované v prvej verzii práce boli všeobecné: spracovať
-prehľad problematiky, vybrať a implementovať efektívne metódy 2D--3D
-párovania a vyhodnotiť ich na reálnych dátach. Po audite repozitára sa
-ukázalo, že ťažisko skutočnej práce je inde než v návrhu nového párovacieho
-modelu. Preto sú ciele preformulované tak, aby zodpovedali tomu, čo bolo
-skutočne riešené, a aby bolo možné pri každom cieli rozhodnúť, či bol
-splnený.
+\section{Čo bolo predmetom práce}
 
-\begin{enumerate}
-    \item \textbf{Sprístupniť OnePose v súčasnom prostredí.} Portovať pôvodný
-    kód z prostredia Python 3.7 a staršieho PyTorch do Pythonu 3.12 a
-    súčasných knižníc, odstrániť nekompatibilné volania a overiť, že
-    referenčný reťazec spracovania funguje na oficiálnej vzorke.
-
-    \item \textbf{Nahradiť závislosť na Apple ARKit pri zbere dát.} Vytvoriť
-    zberač, ktorý z video sekvencie a ArUco dosky vygeneruje polohy kamier a
-    3D box v tvare, ktorý očakáva OnePose, a overiť rozmerovú a mierkovú
-    konzistenciu výstupov.
-
-    \item \textbf{Znížiť počet párov snímok pri SfM.} Nahradiť párovanie
-    založené na známych pózach výberom pomocou globálnych deskriptorov
-    DINOv2 a zmerať, o koľko sa zmenší počet párov v porovnaní s úplným
-    párovaním.
-
-    \item \textbf{Obmedziť 3D model na objekt.} Použiť segmentačné masky
-    SAM3 na dodatočné filtrovanie 3D bodov a nahradiť tak 3D box ako
-    jediné kritérium príslušnosti bodu k objektu.
-
-    \item \textbf{Vyhodnotiť výsledky a pomenovať obmedzenia.} Zmerať
-    presnosť na oficiálnej vzorke, zdokumentovať správanie na vlastných
-    dátach a vysvetliť, v ktorých situáciách metóda funguje a v ktorých
-    nie.
-\end{enumerate}
-
-Ciele 1 až 3 a 5 boli splnené aspoň čiastočne a sú doložené meraniami.
-Cieľ 4 bol splnený len na úrovni prototypu: filtrovanie funguje, ale
-nadväzujúci krok, ktorý by z filtrovaného modelu vytvoril anotácie pre
-inferenciu, chýba. Integrácia príznakov XFeat, ktorá bola súčasťou
-pôvodného plánu ďalšej práce, nebola realizovaná vôbec. Táto práca to
-uvádza priamo a nepovažuje neexistujúcu implementáciu za výsledok.
-
-\section{Metodika}
-
-\subsection{Prístup k auditu}
-
-Základným metodickým pravidlom bolo, že zdrojom pravdy je kód, nie vlastný
-opis práce ani pôvodná verzia textu. Pre každé tvrdenie o správaní systému
-sa preto hľadala opora v konkrétnom súbore a riadku, v konfigurácii, v
-logu alebo v meraní. Ak sa opis v \texttt{PROJECT\_OVERVIEW\_SUMMER\_2026.md}
-odlišoval od kódu, rozhodol kód a rozdiel bol zaznamenaný v audite. Tento
-postup odhalil niekoľko zastaraných tvrdení: napríklad počet masiek, počet
-snímok v maskovej vetve, hodnotu parametra \texttt{shuffle} a príčinu
-výsledku \texttt{nan} pri vyhodnotení.
-
-Merania sa vykonávali iba na čítanie. Skripty v
-\texttt{thesis\_draft/scripts/} otvárajú existujúce modely a obrázky,
-nezapisujú do repozitára a nemenia jeho stav. Rovnaké pravidlo platilo pre
-kontrolu notebookov a konfigurácií. Výnimkou nie je ani generovanie
-obrázkov, ktoré sa ukladajú mimo zdrojových adresárov.
-
-\subsection{Dátové sady}
-
-Práca používa štyri dátové sady, ktoré sa líšia pôvodom, dostupnosťou
-referenčných hodnôt a rozlíšením. Ich prehľad je v
-tabuľke~\ref{tab:datasets}.
+Nešlo o vopred pevne stanovené ciele, ktoré by sa mali za každú cenu
+splniť. Skúšalo sa, ktoré z nasledujúcich zásahov do pôvodného reťazca
+sú v praxi použiteľné a čo sa pri nich pokazí.
 
 \begin{itemize}
-    \item \textbf{Oficiálna vzorka OnePose} obsahuje štyri sekvencie,
-    pričom konfigurácia vyhodnocuje iba sekvenciu \texttt{matchafranzzi-4}
-    so 562 snímkami. Táto sada má referenčné polohy, a preto umožňuje
+    \item \textbf{Modernizácia prostredia.} Pôvodný OnePose bol napísaný
+    pre Python 3.7 a PyTorch 1.8. Skúsilo sa ho spustiť v Pythone 3.12
+    a súčasnom PyTorch a overiť, či referenčný beh na oficiálnej vzorke
+    zostane funkčný.
+
+    \item \textbf{Náhrada vstupu z iOS zariadenia.} Pôvodná aplikácia
+    OnePose pre iOS v čase práce nefungovala, pretože jej servery boli
+    nedostupné. Ako experiment vznikol zberač s ArUco doskou, ktorý mal
+    vygenerovať rovnaký typ vstupu (polohy kamier a 3D box) a umožniť
+    otestovať pôvodnú vetvu bez Apple zariadenia.
+
+    \item \textbf{Lacnejší výber párov.} Pôvodná vetva vyberá páry podľa
+    známych polôh kamier. V prostredí bez polôh sa ako experiment
+    vyskúšal výber pomocou globálnych deskriptorov DINOv2. Ponúkala sa
+    aj jednoduchšia možnosť, pevné okno niekoľkých susedných snímok pri
+    sekvenčnom videu; tá sa však zatiaľ nevyhodnotila.
+
+    \item \textbf{Objektový model bez známych pôz.} Skúsila sa kombinácia
+    inkrementálneho SfM v knižnici pycolmap a segmentačných masiek SAM3.
+    Masky mali po rekonštrukcii obmedziť 3D body na objekt a nahradiť
+    tak 3D box, ktorý inak dodáva ARKit.
+
+    \item \textbf{Vyhodnotenie.} Pri každom komponente sa sledovalo, či
+    vôbec prebehne, aké artefakty vytvorí a či sa z nich dá zmerať
+    aspoň jedna zmysluplná veličina.
+\end{itemize}
+
+Výsledkom nie je ucelený systém, ale prehľad toho, čo v skúmanom stave
+funguje a kde zostávajú medzery. Tie sa nezakrývajú; sú zhrnuté v
+kapitole~\ref{chap:diskusia} a v zozname ďalších krokov.
+
+\section{Dátové sady}
+
+Použili sa štyri dátové sady, ktoré sa líšia pôvodom aj dostupnosťou
+referenčných hodnôt (tabuľka~\ref{tab:datasets}).
+
+\begin{itemize}
+    \item \textbf{Oficiálna vzorka OnePose} obsahuje štyri sekvencie;
+    konfigurácia vyhodnocuje jednu z nich, \texttt{matchafranzzi-4} s
+    562 snímkami. Iba táto sada má referenčné polohy, a preto umožňuje
     výpočet metriky CMD.
-    \item \textbf{\texttt{test\_coffee}} je vlastná sekvencia natočená pre
-    objekt kávovej nádoby. Obsahuje 858 anotovaných snímok a 426 testovacích
-    snímok. Referenčné polohy testovacej časti nie sú k dispozícii, takže
-    sada slúži na inferenciu, nie na kvantitatívne vyhodnotenie.
-    \item \textbf{\texttt{coffee\_mask}} je podmnožina plnorozlíšených
-    snímok toho istého objektu, ku ktorým boli vygenerované masky SAM3.
-    Neobsahuje polohy ani 3D box, preto sa na nej testuje iba rekonštrukcia
-    a filtrovanie.
-    \item \textbf{\texttt{my\_object2}} je vlastná sada vytvorená zberačom
-    s ArUco doskou. Má 759 vzoriek z 881 video snímok. Do OnePose nebola v
-    skúmanom stave repozitára integrovaná.
+    \item \textbf{\texttt{test\_coffee}} je vlastná sekvencia kávovej
+    nádoby: 858 anotovaných snímok a 426 testovacích snímok. Testovacia
+    časť nemá referenčné polohy, takže slúži na inferenciu, nie na
+    kvantitatívne vyhodnotenie.
+    \item \textbf{\texttt{coffee\_mask}} je podmnožina
+    plnorozlíšených snímok toho istého objektu s maskami SAM3. Nemá
+    polohy ani 3D box, preto sa na nej testuje rekonštrukcia a
+    filtrovanie.
+    \item \textbf{\texttt{my\_object2}} je vlastná sada vytvorená
+    zberačom s ArUco doskou. Objektom je kanvička umiestnená v strede
+    dosky. Sada má 759 vzoriek z 881 video snímok a do OnePose nebola
+    integrovaná.
 \end{itemize}
 
 \input{tables/tab_datasets.tex}
 
-\subsection{Metriky}
+\section{Metriky}
 
-Na oficiálnej vzorke sa používa metrika CMD (\emph{cm-degree}) pre prahy
-1, 3 a 5. Ide o podiel snímok, pri ktorých je chyba translácie menšia ako
-prah v centimetroch a súčasne chyba rotácie menšia ako ten istý prah v
-stupňoch. Keďže ide o jedinú sadu s
-referenčnými polohami, práca ju používa ako kontrolu, že modernizovaný
-reťazec nezdegeneroval, nie ako dôkaz zovšeobecnenia.
+Na oficiálnej vzorke sa používa metrika CMD (\emph{cm-degree}) pre
+prahy 1, 3 a 5. Ide o podiel snímok, pri ktorých je chyba translácie
+menšia ako prah v centimetroch a súčasne chyba rotácie menšia ako ten
+istý prah v stupňoch. Keďže ide o jedinú sadu s referenčnými polohami,
+slúži ako kontrola, že modernizovaný reťazec nezdegeneroval.
 
-Pre výber párov sa meria počet zapísaných párov, podiel vzhľadom na úplné
-párovanie a rozdelenie rozdielov indexov snímok v páre. Pre rekonštrukciu
-sa zaznamenáva počet registrovaných snímok, počet 3D bodov, počet
-pozorovaní, stredná a mediánová dĺžka stopy a počet kamier. Pre masky sa
-meria podiel pixlov masky z plochy snímky a počet bodov, ktoré by prežili
-rôzne pravidlá filtrovania. Časové údaje sa uvádzajú len tam, kde existuje
-záznam v logu; inak je v tabuľke explicitne uvedené, že meranie chýba.
+Pre výber párov sa meria počet párov a podiel vzhľadom na úplné
+párovanie. Pre rekonštrukciu sa zaznamenáva počet registrovaných
+snímok, počet 3D bodov a pozorovaní a dĺžka stôp. Pri maskách sa meria
+podiel pixlov masky z plochy snímky a počet bodov, ktoré prežijú rôzne
+pravidlá filtrovania. Časové údaje sa uvádzajú len tam, kde ich
+zachytil log; inak sa neuvádzajú vôbec.
 
-\subsection{Hardvér a softvér}
+\section{Hardvér a softvér}
 
-Experimenty sa vykonávali na notebooku s grafickou kartou NVIDIA GTX 1650 s
-4 GB pamäte VRAM a so 16 GB operačnej pamäte. Prostredie tvorí Ubuntu v
-rámci WSL2, Python 3.12.13, PyTorch 2.13.0 s CUDA 13.0, torchvision 0.28.0,
-OpenCV 5.0.0 (headless), pycolmap 4.1.1, NumPy 2.5.2 a Hydra 1.3.4. Presné
-verzie sú v tabuľke~\ref{tab:environment}. DINOv2 sa spúšťal s dávkou 16.
-SuperPoint a DINOv2 sa nespúšťali v tom istom procese súčasne.
+Experimenty sa vykonávali na notebooku s grafickou kartou NVIDIA GTX
+1650 s 4 GB pamäte VRAM a so 16 GB operačnej pamäte. Prostredie tvorí
+Ubuntu v rámci WSL2, Python 3.12.13, PyTorch 2.13.0 s CUDA 13.0 a
+knižnice uvedené v tabuľke~\ref{tab:environment}.
 
 \input{tables/tab_environment.tex}
-
-\subsection{Rozsah a obmedzenia}
-
-Práca je časovo ohraničená a niektoré časti zostávajú nedokončené. Pre
-interpretáciu je preto dôležité uviesť, čo sa nemeralo. Po prvé, masková
-vetva nemá referenčné polohy, takže neumožňuje výpočet CMD. Po druhé,
-rekonštrukcia na 858 snímkach sa vykonala raz; neexistuje opakovanie s
-rôznymi parametrami ani štatistika variability. Po tretie, časť časových
-údajov sa nezachovala, pretože masková vetva nevypisuje časovanie do logu.
-Po štvrté, vlastná sada \texttt{my\_object2} nebola v repozitári
-vyhodnotená, hoci podľa autora bola po auguste spustená s nestabilnými
-výsledkami. Tento údaj sa v práci uvádza ako pozorovanie autora, nie ako
-zmeraný výsledok.
-
-Tieto obmedzenia nie sú formálnou okrajovou podmienkou, ale súčasťou
-výsledku. Práca ich preto nezamlčuje a v kapitole~\ref{chap:diskusia}
-z nich vyvodzuje konkrétne dôsledky pre ďalšiu prácu.

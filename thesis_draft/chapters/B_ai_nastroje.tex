@@ -1,0 +1,57 @@
+% ============================================================
+% Príloha B -- Použitie nástrojov umelej inteligencie
+% ============================================================
+
+\chapter{Použitie nástrojov umelej inteligencie}
+\label{app:ai}
+
+V súlade so smernicou Univerzity Komenského v Bratislave o používaní
+nástrojov umelej inteligencie pri písaní záverečných prác sa v tejto
+prílohe uvádza, aké nástroje boli použité a na aký účel. Príloha je
+návrhom, ktorý musí autor pred odovzdaním skontrolovať a doplniť podľa
+aktuálneho znenia smernice.
+
+\section*{Použité nástroje}
+
+\begin{itemize}
+    \item \textbf{NotebookLM} --- použitý pri práci s dokumentáciou a
+    pri sumarizácii zdrojov \cite{NotebookLM}.
+    \item \textbf{OpenCode s modelom DeepSeek V4.1 Flash} --- agentické
+    prostredie použité pri audite repozitára, pri návrhu meracích
+    skriptov a pri jazykovej úprave textu \cite{opencode2026}.
+\end{itemize}
+
+\section*{Rozsah použitia}
+
+Nástroje boli použité na tieto činnosti:
+\begin{enumerate}
+    \item prehľadávanie a vysvetľovanie existujúceho kódu, konfigurácií
+    a logov;
+    \item návrh a kontrola skriptov, ktoré čítajú modely a vytvárajú
+    tabuľky a obrázky;
+    \item návrh štruktúry kapitol a jazyková úprava slovenského textu;
+    \item kontrolu konzistencie čísel medzi textom, tabuľkami a
+    uloženými artefaktmi.
+\end{enumerate}
+
+Nástroje nevykonávali merania samy o sebe. Čísla v práci pochádzajú z
+uložených artefaktov a zo skriptov, ktoré boli spustené v prostredí
+\texttt{onepose312}. Autor rozhodol o výbere metód, overil ich
+správanie a nesie zodpovednosť za obsah práce. Text nebol odovzdaný
+bez kontroly; všetky tvrdenia o kóde boli overené proti aktuálnemu
+stavu repozitára.
+
+\section*{Obmedzenia a vyhlásenie}
+
+Nástroje umelej inteligencie môžu vytvárať presvedčivé, ale nesprávne
+tvrdenia. Preto sa v práci nepoužívajú ako zdroj faktov o metódach,
+výsledkoch ani citáciách. Bibliografické údaje boli overené vo
+verejných databázach a softvérové tvrdenia v kóde. Ak sa napriek tomu
+nájde chyba, zodpovedá za ňu autor, nie nástroj.
+
+Presný dátum, verzia modelu a formát citácie sa majú doplniť podľa
+pokynov školy. Návrh záznamu v bibliografii je v súbore
+\texttt{literatura\_additions.bib}; autor ho má skontrolovať a prípadne
+zlúčiť s existujúcim záznamom \texttt{NotebookLM}.
+\todo{Doplniť presnú verziu nástroja, dátum použitia a potvrdenie
+formy citácie podľa smernice UK.}

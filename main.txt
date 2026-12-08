@@ -1,0 +1,316 @@
+\documentclass[12pt, a4paper, oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{csquotes}
+
+\usepackage[T1]{fontenc}
+\usepackage[slovak]{babel}
+\setlength{\headheight}{15.5pt}
+\usepackage[left=3.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{graphicx}
+\usepackage{float}
+\graphicspath{{images/}}
+
+\usepackage{booktabs}
+
+\usepackage{amsmath, amssymb}
+
+\usepackage[hidelinks]{hyperref}
+
+\usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
+\addbibresource{literatura.bib}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\leftmark}
+\rfoot{\thepage}
+
+
+\newcommand{\autor}{Vsevolod Donets}
+\newcommand{\titulprace}{Efektívne Párovanie 2D-3D Lokálnych Príznakov}
+\newcommand{\skolitel}{doc. Ing. Viktor Kocur, PhD.}
+\newcommand{\rok}{2026}
+% ============================================================
+
+\begin{document}
+
+
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+
+    {\large Univerzita Komenského v Bratislave}\\[0.3cm]
+    {\large Fakulta matematiky, fyziky a informatiky}\\[2cm]
+
+    {\LARGE \textbf{\titulprace}}\\[1.5cm]
+
+    {\large Diplomová práca}\\[2cm]
+
+    \begin{flushleft}
+        \textbf{Autor:} \autor \\[0.3cm]
+        \textbf{Školiteľ:} \skolitel \\[0.3cm]
+        \textbf{Rok:} \rok
+    \end{flushleft}
+
+    \vfill
+    Bratislava, \rok
+\end{titlepage}
+
+
+\tableofcontents
+\newpage
+
+
+\chapter{Úvod}
+
+
+Párovanie lokálnych 2D-3D príznakov je kľúčovou súčasťou mnohých
+aplikácií počítačového videnia, ako napríklad lokalizácia kamery
+alebo odhad polohy objektu v 3D priestore \cite{sun2022onepose}.
+Pre nasadenie v reálnom čase je žiaduce, aby párovanie prebiehalo
+čo najrýchlejšie a zároveň čo najpresnejšie.
+
+
+\section{Ciele práce}
+
+Hlavné ciele tejto práce sú:
+\begin{enumerate}
+    \item Spracovať prehľad problematiky extrakcie a párovania lokálnych príznakov.
+    \item Vybrať a implementovať najefektívnejšie metódy 2D-3D párovania
+          pre modelový problém.
+    \item Vyhodnotiť vybrané postupy na reálnych dátach z hľadiska
+          spoľahlivosti, presnosti a výpočtovej náročnosti.
+\end{enumerate}
+
+\chapter{Prehľad problematiky}
+
+\section{Lokálne príznaky}
+
+Lokálne príznaky (angl. local features) sú unikátne body/vzory v 2D priestore a pozostávajú z dvoch hlavných zložiek: kľúčových bodov (keypoints) a deskriptorov \cite{li2008comprehensive}. Kľúčové body predstavujú salientné (význačné) miesta v obraze, ako sú rohy alebo škvrny, zatiaľ čo deskriptory sú numerické vektory, ktoré zachytávajú vizuálne informácie v okolí týchto bodov. Tieto príznaky sú navrhnuté tak, aby boli invariantné voči geometrickým transformáciám, najmä rotácii a zmene mierky, a sú robustné voči zmenám osvetlenia čo ich robí kľúčovými v rôznych oblastiach ako napr. 3D rekonštrukcia, sledovanie pohybu a robotická navigácia.
+
+Historicky sa metódy detekcie lokálnych príznakov delia na dve generácie. Tradičné metódy, ku ktorým patrí aj SIFT (Scale-Invariant Feature Transform), definujú celý postup extrakcie príznakov explicitne — t.j. prostredníctvom dopredu navrhnutých matematických postupov detekcie a deskripcie. Moderné prístupy naopak využívajú strojové učenie, konkrétne neurónové siete, na priame naučenie sa optimálnej extrakcie príznakov z trénovacích dát. Táto zásadná odlišnosť v prístupe umožňuje moderným metódam dosahovať vyššiu presnosť a robustnosť za rôznych podmienok snímania, pričom sa dokážu prispôsobiť aj situáciám, ktoré by ručne navrhnuté postupy zvládali len obmedzene.
+V dnešnej dobe sa preto často používajú metódy s implementáciou neurónových sietí, ako napríklad SuperPoint spolu s SuperGlue/LightGlue.
+
+\subsection{SuperPoint a LightGlue}
+
+
+SuperPoint \cite{detone2018superpoint} je detektor a deskriptor lokálnych príznakov predstavený v roku 2018, založený na plne konvolučnej neurónovej sieti. Jeho tréning prebieha v dvoch fázach. V prvej fáze je natrénovaný tzv. MagicPoint — sieť na detekciu kľúčových bodov výhradne na syntetických dátach (jednoduchých geometrických tvaroch s jednoznačne definovanými rohmi). V druhej fáze je MagicPoint použitý na automatické generovanie pseudo-anotácií kľúčových bodov na reálnych obrázkoch prostredníctvom techniky Homographic Adaptation: detektor sa aplikuje na mnohé homografické transformácie toho istého obrazu a výsledné detekcie sa agregujú do spoľahlivejšej množiny pseudo ground-truth bodov. Na základe takto anotovaných reálnych dát je následne natrénovaný finálny SuperPoint model, ktorý používa jediný zdieľaný kodér a dve samostatné dekodérové hlavy — jednu pre kľúčové body a jednu pre deskriptory — čím dosahuje rýchlosť a konzistentnosť pri rôznych uhloch pohľadu a svetelných podmienkach. V kombinácii s LightGlue SuperPoint zabezpečuje extrakciu lokálnych príznakov a LightGlue ich následné párovanie.
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.5]{images/Superpoin_comparison.png}
+    \caption{Porovnavanie SuperPoint s inými technikami}
+\end{figure}
+
+LightGlue \cite{lindenberger2023lightglue} je metódou, ktorá prináša adaptívnu architektúru umožňujúcu predčasné ukončenie výpočtu pri vizuálne jednoduchých pároch obrázkov. LightGlue sa naučí odhadovať istotu každého priradenia po každej vrstve a pri dostatočnej istote výpočet zastaví skôr — čím zrýchľuje výpočet a zachováva špičkovú presnosť \cite{lindenberger2023lightglue}. Okrem toho LightGlue identifikuje a eliminuje sporné body na začiatku procesu, čo ďalej redukuje výpočtovú záťaž. Hlavnou nevýhodou toho modelu v porovnaní s klasickými metódami sú nároky na pamäť a potreba GPU pre dosiahnutie výkonu v reálnom čase, hoci LightGlue je optimalizovaný pre výrazne nižšiu latenciu.
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{images/Lightglue_performace.png}
+    \caption{Adaptivná účinnosť LightGlue. Párovanie obrázkov hore trvalo menej času než párovanie obrázkov dole.  }
+\end{figure}
+\subsection{XFeat}
+
+XFeat (Accelerated Features for Lightweight Image Matching) \cite{potje2024xfeat} je CNN-based metóda na detekciu, extrakciu a párovanie lokálnych príznakov navrhnutá s dôrazom na minimálnu výpočtovú náročnosť. Na rozdiel od metód ako SuperPoint, ktoré sú optimalizované pre presnosť za predpokladu dostupnosti GPU, XFeat cieli na nasadenie aj na bežnom CPU bez akýchkoľvek hardvérovo-špecifických optimalizácií.
+\begin{figure}[ht]
+    \centering
+    \includegraphics[scale=0.5]{images/xfeat_performace_comparison.png}
+    \caption{Efektívnosť XFeat v porovnávaní s inými metódami  }
+\end{figure}
+
+Architektúra XFeat vychádza z tzv. „featherweight" konvolučného backbone tvorené šiestimi konvolučnými blokmi, ktoré postupne znižujú priestorové rozlíšenie a zvyšujú hĺbku kanálov. Táto konfigurácia — málo kanálov v počiatočných vrstvách s vysokým rozlíšením, viac kanálov vo vrstvách s nízkym rozlíšením — minimalizuje výpočtovú záťaž. Na výstupe sieť produkuje tri mapy: mapu kľúčových bodov, kompaktné 64-rozmerné deskriptory a mapu spoľahlivosti. XFeat podporuje dva režimy párovania: riedky (sparse), zameraný na výrazné vizuálne štruktúry, a polohustý (semi-dense), kde na základe lokálnych deskriptorov predikuje pixlové posuny pre presnejšie priradenia aj v menej texturovaných oblastiach. Výsledkom je až 5-krát rýchlejšie párovanie v porovnaní s inými metódami hlbokého učenia, napríklad SuperPoint \cite{potje2024xfeat}.
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.4]{images/xfeat_quality_comparison.png}
+    \caption{Porovnávanie kvality XFeat s inými metódami}
+\end{figure}
+
+
+
+\section{Structure from Motion}
+
+Štruktúra z pohybu (SfM) je fotogrametrická technika, ktorá vytvára 3D modely z prekrývajúcich sa 2D obrázkov. SfM odhaduje štruktúru a pohyb kamery pomocou analýzy pohybu lokálnych príznakov medzi susednými obrázkami, čím sa generuje mračno bodov. Proces zahŕňa vyhľadávanie podobných snímok, odhadovanie polohy kamery a spresňovanie modelu pomocou úpravy zväzkov (bundle adjustment) \cite{schonberger2016colmap}. 
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.5]{images/colmap_reconstruction.png}
+    \caption{Príklad rekonštrukcie Rímu z 75 tisíc obrázkov}
+\end{figure}
+
+
+\section{Párovanie 2D-3D príznakov}
+
+Na rozdiel od predtým zobrazených techník, kde sme sa zaoberali len 2D-2D párovaním na vypočítanie relatívneho pohybu, párovanie 2D príznakov s 3D príznakmi sa vyžaduje korešpondencie medzi rôznymi modalitami: lokálnymi príznakmi jedného obrázku a 3D mračnou bodov. Táto metóda umožňuje presnú lokalizáciu kamery alebo registráciu modelov, pričom porovnanie 2D a 3D deskriptorov zohľadňuje geometrické transformácie a robustnosť voči hluku. Aplikácie siahajú od augmentovanej reality po SLAM systémy, pričom poloha kamery sa typicky odhaduje minimalizáciou reprojekčnej chyby pomocou algoritmu RANSAC v kombinácii s riešičom PnP (Perspective-n-Point) \cite{schonberger2016colmap}. Hlbšiemu popisu konkrétnych prístupov k 2D-3D párovaniu sa bude venovať ďalšia časť práce.
+
+
+\section{Segmentácia objektov}
+
+Segmentácia objektov v obraze je technika počítačového videnia, ktorá rozdeľuje digitálny obraz na viacero segmentov (sád pixlov) s cieľom zjednodušiť reprezentáciu obrazu, čo umožňuje klasifikáciu na úrovni pixlov a presnú detekciu hraníc objektov. Presne identifikuje, ktoré pixly patria ktorým objektom (napr. oddelenie popredia od pozadia, detekcia nádorov pri lekárskych skenoch alebo identifikácia jazdných pruhov pre autonómne vozidlá).
+\begin{figure}[ht]
+    \centering
+    \includegraphics[scale=0.8]{images/cats_segmented.jpg}
+    \caption{Segmentácia objektov z fotografie}
+\end{figure}
+
+
+\chapter{Použité nástroje a metódy}
+
+\section{COLMAP}
+
+
+V kontexte SfM, vynikajúcim prípadom je COLMAP – open-source SfM a MVS (Multi View Stereo) systém ktorý berie neusporiadane alebo usporiadane obrázky ako vstup na vytvorenie riedkeho 3D modelu a odhaduje štruktúru scény a polohy kamier \cite{schonberger2016colmap}.
+COLMAPov pipeline pozostáva z troch fáz:
+{\begin{enumerate}
+    \item Extrahujú sa riedke body prvkov (pomocou SIFT) a popisuje ich jedinečne vlastnosti aby sa našli korešpondencie medzi obrázkami.
+    \item Porovnávajú sa extrahované prvky medzi obrázkami pomocou techník ako exastive matching, sequential matching alebo vocabulaty tree. Následne sa vykonáva geometrické overenie, aby sa zabezpečilo že zhody sú v súlade s geometriou kamery.
+    \item Rekonštrukcia sa inkrementálne rozrastá z počiatočného robustného páru snímok: nové obrázky sú postupne registrované do rastúceho modelu, ich poloha je odhadnutá voči existujúcemu mračnu bodov, a zväzková úprava (bundle adjustment) priebežne spresňuje celú rekonštrukciu.
+Proces SfM generuje riedke 3D mračno bodov a riedku trajektóriu kamery, ktoré sa používajú ako vstupy pre fázu MVS na vytvorenie hustej rekonštrukcie.
+\end{enumerate}}
+ 
+Hoci existuje mnoho systémov SfM, COLMAP je známy svojou vynikajúcou presnosťou a robustnosťou v inkrementálnom SfM a tiež podporuje GLOMAP (globálny prístup SfM pre lepšiu škálovateľnosť a rýchlosť) \cite{schonberger2016colmap}.
+\begin{figure}[ht]
+    \centering
+    \includegraphics[scale=0.4]{images/colmap_pipeline.png}
+    \caption{COLMAPov pipeline}
+\end{figure}
+
+\section{Segment Anything Model 3 (SAM3)}
+
+
+Súčasný “state-of-the-art” system na segmentáciu obrázkov reprezentuje SAM3 (Segment Anything Model 3) a je AI model na detekciu, segmentáciu a sledovanie objektov v obrázkoch a videách pomocou textových alebo vizuálnych promptov (napr. „žltý školský autobus“ alebo kliknutie myšou). Umožňuje tzv. „Promptable concept segmentation“ (PCS), ktorá používateľom umožňuje nájsť všetky inštancie objektu prostredníctvom opev-vocab promptov namiesto pevných súborov označení, čím sa zdvojnásobuje presnosť predchádzajúcich systémov \cite{carion2025sam}.
+
+Jeho kľúčovou vlasnosťou je Promptable concept segmentation (PCS) ktorá namiesto segmentácie objektu na základe kliknutia, identifikuje, o aký objekt ide, čo umožňuje textovým dotazom maskovať špecifické kategórie vo videách. V rámci jedného modelu, SAM3 spracováva detekciu na úrovni obrazu a sledovanie na úrovni videa, pričom využíva „hlavu prítomnosti“ na redukciu halucinácií (t. j. overenie existencie objektu pred jeho segmentáciou). SAM 3 rozumie obrovskému a rozmanitému počtu konceptov, trénovaných na novom súbore údajov SA-Co (Segment Anything with Concepts) obsahujúcom 4 milióny jedinečných označení. Model je navrhnutý tak, aby bol interaktívny, umožňoval zdokonaľovanie masiek a je vydaný pod licenciou SAM, ktorá je prístupná pre výskum a vývoj \cite{carion2025sam}.
+\begin{figure}[ht]
+    \centering
+    \includegraphics[scale=1]{images/sam_demo.png}
+    \caption{Príklad použitia SAM3 na segmentaciu objektov pomocou textových promptov}
+\end{figure}
+
+\section{OnePose}
+
+
+OnePose (One-Shot Object Pose Estimation without CAD Models) \cite{sun2022onepose} je systém na odhad 6D polohy objektov (pozícia a orientácia v 3D priestore) bez potreby CAD modelov. Systém najprv rekonštruuje riedke 3D mračno bodov z krátkej video sekvencie zachytávajúcej objekt, a potom pri odhadovaní polohy páruje príznaky z nového pohľadu priamo s príznakmi priradenými k bodom tohto 3D modelu. Na efektívne prepojenie informácií medzi 2D kľúčovými bodmi z obrazu a 3D bodmi modelu OnePose využíva grafové neurónové siete (GNN) s mechanizmom pozornosti (attention), ktoré umožňujú obohatiť reprezentáciu každého bodu o globálny kontext oboch vstupov. Pôvodná implementácia využíva Apple ARKit pre získanie počiatočných ohraničujúcich boxov. Vďaka priradeniu k rekonštruovanému 3D modelu sa OnePose vyhýba potrebe trénovať na konkrétnom CAD modeli a dobre sa zovšeobecňuje na nové každodenné objekty. 2D-3D prístup je stabilnejší voči významným zmenám v uhle pohľadu, osvetlení a mierke v porovnaní s metódami na úrovni kategórie alebo 2D-2D metódami, pretože sa spolieha na konzistentnosť 3D geometrie \cite{sun2022onepose}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[scale=1]{images/onepose_pipeline.png}
+    \caption{OnePose pipeline}
+\end{figure}
+
+\chapter{Realizované experimenty}
+
+\section{Príprava prostredia}
+Spustenie riešení bolo vykonané na notebooku s 16 Gb operačnej pamäte, GPU GTX 1660 a CPU – Intel I-5 9300H. Na rozdiel od COLMAPu, OnePose neponúka vopred pripravené riešenie a vyžaduje manuálne nastavenie. 
+
+\section{Nastavenia prostredia}
+
+Nutné knižnice na spustenie SAM3 sú torch verzie 2.10.0 a torchvision pre python verziu 3.12 alebo vyššie. Po inštalácii musí byť požiadaný prístup ku najnovšej verzii repo a po schválení nastavený prístup-token.
+
+
+\section{Experiment 1: Generácia segmentačných masiek (SAM3)}
+
+Na generáciu masiek bol používaný python-kod, ktorý pre každý obrázok vygeneruje masku pomocou textového promptu
+Výsledne masky vyzerajú nasledujúcim sposobom
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.8]{images/colmap_building_mask_1.png}
+    \includegraphics[scale=0.8]{images/colmap_building_mask_2.png}
+
+    \caption{Príklad obrázka budovy a zodpovedajúcej mu masky}
+\end{figure}
+Je vidieť že výsledné masky presné popisujú obrys budovy aj v ťažkých prípadoch pri segmentácii lístia.
+\section{Experiment 2: COLMAP s maskami — rekonštrukcia}
+Tento experiment pozostával z rekonštrukcie sady obrázkov budovy s aplikovanými maskami vygenerovanými v predchádzajúcom kroku. Výsledné rekonštrukcie sú zobrazené nižšie.
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.368]{images/colmap_building_reconstruction_mask_1.png}
+    \includegraphics[scale=0.3]{images/colmap_building_reconstruction_mask_2.png}
+
+    \caption{Rekonšrukcia 3D bodov po aplikacii masiek}
+\end{figure}
+Dá sa všimnúť, že body patriace pozadiu a vegetácii boli úspešne odstránené. Zostali len body patriace budove. Tento pipeline umožňuje selektívne rekonštruovať výhradne ten objekt záujmu, ktorý definujeme textovým promptom.
+
+\section{Experiment 3: COLMAP s objektami bez textúry }
+Väčšina SfM piplineov trpí od objektov ktoré nemajú dobrú textúru. COLMAP nie je výnimkou a keďže budeme pracovať s rôznymi druhmi objektov musíme otestovať ako bude fungovať COLMAP v takých prípadoch. Pre testovanie bola vybraná kovová miska. Má odrážajúci povrch a preto je najťažším prípadom v úlohe SfM.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.8]{images/bowl.jpg}
+    \includegraphics[scale=0.8]{images/bowl_mask.png}
+
+    \caption{Obrázok misky a zodpovedajúca mu maska}
+\end{figure}
+Neočividným problémom je, že aplikácia masiek priamo v procese SfM by spôsobila, že rekonštrukcia by vychádzala výhradne z nezamaskovaných regiónov. Výsledok by bol buď nekvalitný, alebo by rekonštrukcia zlyhala úplne. Riešením je najprv vytvoriť mračno bodov bez masiek a až následne manuálne aplikovať masky pomocou knižnice pycolmap a odstrániť body, ktoré nepatria ku objektu.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.8]{images/colmap_bowl_reconstruction_1.png}
+    \includegraphics[scale=0.8]{images/colmap_bowl_reconstruction_2.png}
+    \includegraphics[scale=0.8]{images/colmap_bowl_reconstruction_3.png}
+    \includegraphics[scale=0.8]{images/colmap_bowl_reconstruction_4.png}
+    \includegraphics[scale=0.8]{images/colmap_bowl_reconstruction_5.png}
+    \caption{Rekonštrukcia objektu s reflexnym povrchom.}
+\end{figure}
+
+Súhrnný počet bodov po aplikácii masiek je 257 bodov. Síce to nie je najlepší výsledok ale treba si pamätať že objekt nemal dobru textúru a je to zložitejší problém celého SfM o ktorý v kontexte tejto práce sa nebude jednať.
+\subsection{Výsledky}
+
+
+Na zhrnutie je možne povedať že aplikovanie masky pomocou vstavaného systému COLMAP je riskantné kvôli strate priestorových informácií a prístup ktorý dovoľuje aplikovať masky až po rekonštrukcii je vhodnejší vďaka zachytávaniu pozadia a iných príznakov ktoré dovoľujú vyprodukovať presnejší výsledok.
+
+
+\section{Experiment 4: Spustenie OnePose}
+
+Vzhľadom na vek repozitára spustenie OnePose v modernom prostredí vyžaduje manuálnu kompiláciu knižníc a modifikáciu pôvodných súborov projektu \cite{NotebookLM}.
+ 
+Po spustení dema sa najprv vytvorí mračno bodov pomocou SfM, aby sa rekonštruoval objekt pre odhad polohy. Následne prebehne inferencia a výstupom je video — 2D vizualizácia odhadovanej 6D polohy v priebehu času. Pre každú snímku je na základe vypočítanej polohy prekrytý objekt 3D ohraničujúcim rámčekom. Ak je sledovanie úspešné, rámček tesne sleduje objekt aj pri pohybe kamery.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.8]{images/onepose_jar_demo_1.png}
+    \includegraphics[scale=0.67]{images/onepose_jar_demo_2.png}
+   
+    \caption{Demonštrácia sledovania nádoby kávy.}
+\end{figure}
+
+Repozitár taktiež poskytuje webové zobranie „wis3d" pre podrobnejší pohľad na proces porovnávania 2D a 3D prvkov.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{images/onepose_wis3d.png}
+   
+    \caption{Demonštrácia vytvárania SfM pomocou bodových korešpondencií}
+\end{figure}
+
+
+\chapter{Výsledky a zistenia}
+
+V dôsledku vykonanej práce, je možne zhrnúť že vďaka maskovaniu výsledne mračná bodov sú vyššej kvality vďaka odstráneniu nerelevantných bodov. Toto nám umožňuje používať moderné techniky ktoré ponuka SAM3 na vyššiu kvalitu segmentácie. Aplikácia masky po rekonštrukcii dáva rovnaký výsledok ako pred ňou v zmysle presnosti ale zachováva len tie body, ktoré potrebujeme.  Pre odrazové povrchy situácia je oveľa komplikovanejšia lebo SfM algoritmy ako COLMAP predpokladajú Lambertov povrch (matný), zatiaľ čo odrazy na kove vytvárajú „virtuálne“ body, ktoré sa pri pohybe kamery menia, čo znemožňuje trianguláciu statických 3D bodov. 
+
+Rozbehnutie pôvodného systému OnePose bolo výpočtovo a technicky mimoriadne náročné kvôli nekompatibilite starých závislostí s modernými Cuda toolkitmi. Úspešné spustenie dema však jasne demonštrovalo potenciál 2D-3D prístupu. Výsledky z tohto experimentu a z testovania COLMAPu (Experiment 4) jasne odhalili hlavné obmedzenia súčasného stavu, ktoré formujú podmienky ďalšej práce:
+
+\begin{enumerate}
+    \item Závislosť na ARKit: Aktuálny OnePose vyžaduje pre lokalizáciu bounding boxu Apple ARKit. Ako však preukázal Experiment 2 a 3, využitie modelu SAM3 na automatickú segmentáciu scény dokáže tento proprietárny hardvérový krok plnohodnotne nahradiť a poskytnúť čistejšie dáta pre SfM.
+    \item Výpočtová neefektivita: Súčasný pipeline spoliehajúci sa na extrakciu ťažkých príznakov nie je dostatočne rýchly pre bežné CPU nasadenie.
+    \item Problémové materiály: Ako ukázal pokus s kovovou miskou, SfM (a teda aj OnePose, ktorý na ňom stavia) fundamentálne zlyháva pri objektoch bez výraznej textúry s odrazovým povrchom.
+
+\end{enumerate}
+
+
+\chapter{Plán ďalšej práce}
+
+
+\begin{enumerate}
+    \item Integrácia príznakov XFeat do pipeline OnePose namiesto SuperPoint a LightGlue.
+    \item Náhrada Apple ARKit pomocou COLMAPu a automatickej segmentácie objektu (SAM3).
+    \item Tréning modelu na vlastnom datasete s novými príznakmi.
+    \item Kvantitatívna evaluácia na reálnych dátach.
+
+\end{enumerate}
+
+
+\printbibliography[heading=bibintoc, title={Literatúra}]
+
+\end{document}

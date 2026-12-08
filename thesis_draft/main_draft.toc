@@ -1,0 +1,119 @@
+\babel@toc {slovak}{}\relax 
+\contentsline {chapter}{Abstrakt}{1}{chapter*.1}%
+\contentsline {chapter}{Abstract}{2}{chapter*.2}%
+\contentsline {chapter}{Čestné vyhlásenie}{3}{chapter*.3}%
+\contentsline {chapter}{Poďakovanie}{4}{chapter*.4}%
+\contentsline {chapter}{\numberline {1}Úvod}{9}{chapter.1}%
+\contentsline {chapter}{\numberline {2}Súčasný stav problematiky}{11}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Lokálne príznaky}{11}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}SuperPoint a LightGlue}{11}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}XFeat}{12}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Structure from Motion}{14}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Párovanie 2D--3D príznakov}{15}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}OnePose a závislosť na ARKit}{15}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}OnePose++}{16}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Globálne deskriptory a výber párov}{16}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}DINOv2}{17}{subsection.2.4.1}%
+\contentsline {section}{\numberline {2.5}Segmentácia objektov}{17}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}SAM3}{18}{subsection.2.5.1}%
+\contentsline {section}{\numberline {2.6}Kalibrácia kamery a ArUco značky}{19}{section.2.6}%
+\contentsline {chapter}{\numberline {3}Cieľ práce a metodika}{20}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Ciele práce}{20}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Metodika}{21}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Prístup k auditu}{21}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Dátové sady}{21}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Metriky}{22}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Hardvér a softvér}{22}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Rozsah a obmedzenia}{23}{subsection.3.2.5}%
+\contentsline {chapter}{\numberline {4}Návrh a implementácia riešenia}{24}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Východiskový reťazec OnePose}{24}{section.4.1}%
+\contentsline {paragraph}{Etapa 1: parsovanie a príprava dát.}{24}{section*.6}%
+\contentsline {paragraph}{Etapa 2: SfM so známymi polohami.}{25}{section*.7}%
+\contentsline {paragraph}{Etapa 3: postprocessing a anotácie.}{25}{section*.8}%
+\contentsline {paragraph}{Etapa 4: inferencia.}{25}{section*.9}%
+\contentsline {section}{\numberline {4.2}Modernizácia prostredia}{25}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Motivácia}{25}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Postup a výsledok}{26}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Čo zostáva nekonzistentné}{27}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Reorganizácia dátovej štruktúry a konfigurácie}{27}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Motivácia}{27}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Hydra a nové cesty}{27}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Konfigurácie}{28}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}Staré pomocné skripty}{29}{subsection.4.3.4}%
+\contentsline {section}{\numberline {4.4}Zber vlastných dát pomocou ArUco dosky}{29}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Motivácia}{29}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Kalibrácia kamery}{29}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}ArUco doska a geometria}{29}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Súradnicové transformácie}{30}{subsection.4.4.4}%
+\contentsline {subsection}{\numberline {4.4.5}Výstupy a opravené chyby}{31}{subsection.4.4.5}%
+\contentsline {subsection}{\numberline {4.4.6}Riziko nekonzistentných indexov}{31}{subsection.4.4.6}%
+\contentsline {section}{\numberline {4.5}Generovanie masiek objektu pomocou SAM3}{32}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Motivácia}{32}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Postup}{32}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Stav dát a kvalita}{32}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Obmedzenia}{34}{subsection.4.5.4}%
+\contentsline {section}{\numberline {4.6}Výber párov obrázkov pomocou DINOv2}{34}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Motivácia a návrh}{34}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Implementačné detaily}{35}{subsection.4.6.2}%
+\contentsline {subsection}{\numberline {4.6.3}Výsledky výberu}{36}{subsection.4.6.3}%
+\contentsline {subsection}{\numberline {4.6.4}Pitfall s poradím embeddingov}{36}{subsection.4.6.4}%
+\contentsline {subsection}{\numberline {4.6.5}Obmedzenia}{37}{subsection.4.6.5}%
+\contentsline {section}{\numberline {4.7}Rekonštrukcia pomocou pycolmap bez známych póz}{37}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Motivácia}{37}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Postup}{38}{subsection.4.7.2}%
+\contentsline {subsection}{\numberline {4.7.3}Výsledky rekonštrukcie}{38}{subsection.4.7.3}%
+\contentsline {subsection}{\numberline {4.7.4}Mierka a jej dôsledky}{39}{subsection.4.7.4}%
+\contentsline {section}{\numberline {4.8}Filtrovanie 3D bodov segmentačnými maskami}{40}{section.4.8}%
+\contentsline {subsection}{\numberline {4.8.1}Motivácia}{40}{subsection.4.8.1}%
+\contentsline {subsection}{\numberline {4.8.2}Presný algoritmus}{40}{subsection.4.8.2}%
+\contentsline {subsection}{\numberline {4.8.3}Výsledok pravidla na dátovej sade coffee\_mask}{40}{subsection.4.8.3}%
+\contentsline {subsection}{\numberline {4.8.4}Prečo filtrovať až po rekonštrukcii}{41}{subsection.4.8.4}%
+\contentsline {subsection}{\numberline {4.8.5}Okrajové prípady}{43}{subsection.4.8.5}%
+\contentsline {section}{\numberline {4.9}Súčasný stav integrácie}{43}{section.4.9}%
+\contentsline {chapter}{\numberline {5}Experimenty a výsledky}{45}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Podmienky experimentov}{45}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Predbežné experimenty s maskami}{45}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Generovanie masiek}{46}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Rekonštrukcia s maskami}{46}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Objekt bez textúry}{46}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Referenčný beh OnePose}{47}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Vlastná sekvencia \texttt {test\_coffee}}{48}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Priebeh spracovania}{48}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Výsledok vyhodnotenia}{48}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}Masková vetva \texttt {coffee\_mask}}{49}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Výber párov a rekonštrukcia}{49}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Kvalita masiek}{50}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}Filtrovanie bodov}{50}{subsection.5.5.3}%
+\contentsline {subsection}{\numberline {5.5.4}Charakter vybraných párov}{50}{subsection.5.5.4}%
+\contentsline {section}{\numberline {5.6}Meranie efektívnosti}{50}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Počet párov}{50}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Čas}{51}{subsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.6.3}Úspora pamäte a obmedzenie GPU}{51}{subsection.5.6.3}%
+\contentsline {section}{\numberline {5.7}Vlastná sada \texttt {my\_object2}}{51}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Zhrnutie experimentov}{52}{section.5.8}%
+\contentsline {chapter}{\numberline {6}Diskusia: kedy metóda funguje a kedy nie}{53}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Čo funguje}{53}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Prostredie a referenčný beh}{53}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Zber dát}{53}{subsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.1.3}Kvalita masiek}{54}{subsection.6.1.3}%
+\contentsline {subsection}{\numberline {6.1.4}Rekonštrukcia bez známych pôz}{54}{subsection.6.1.4}%
+\contentsline {section}{\numberline {6.2}Kedy metóda zlyháva}{54}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Globálne deskriptory nahrádzajú geometriu vzhľadom}{54}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Pravidlo „aspoň raz“ je príliš zhovievavé}{55}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}Masky po SfM neznižujú náklady}{55}{subsection.6.2.3}%
+\contentsline {subsection}{\numberline {6.2.4}Chýbajúca mierka}{56}{subsection.6.2.4}%
+\contentsline {subsection}{\numberline {6.2.5}Chýbajúce anotácie a zámena vstupných bodov}{56}{subsection.6.2.5}%
+\contentsline {subsection}{\numberline {6.2.6}Odrazivé a málo texturované objekty}{56}{subsection.6.2.6}%
+\contentsline {subsection}{\numberline {6.2.7}Zber dát a jeho neistoty}{56}{subsection.6.2.7}%
+\contentsline {section}{\numberline {6.3}Hrozby platnosti}{57}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Poučenia}{57}{section.6.4}%
+\contentsline {chapter}{\numberline {7}Záver a ďalšia práca}{59}{chapter.7}%
+\contentsline {chapter}{\numberline {A}Stručný návod na spustenie}{62}{appendix.A}%
+\contentsline {paragraph}{Prostredie.}{62}{section*.10}%
+\contentsline {paragraph}{Dátová štruktúra.}{62}{section*.11}%
+\contentsline {paragraph}{Bežná vetva (známe polohy).}{62}{section*.12}%
+\contentsline {paragraph}{Masková vetva (prototyp).}{63}{section*.13}%
+\contentsline {paragraph}{Zber dát.}{63}{section*.14}%
+\contentsline {paragraph}{Poznámky.}{63}{section*.15}%
+\contentsline {chapter}{\numberline {B}Použitie nástrojov umelej inteligencie}{64}{appendix.B}%
+\contentsline {chapter}{Literatúra}{66}{appendix*.19}%

@@ -1,0 +1,71 @@
+% ============================================================
+% Príloha A -- Stručný návod (1 strana)
+% ============================================================
+
+\chapter{Stručný návod na spustenie}
+\label{app:navod}
+
+Návod predpokladá, že repozitár je v adresári \texttt{OnePose/} a že
+existuje conda prostredie \texttt{onepose312}. Príkazy sa spúšťajú z
+tohto adresára.
+
+\paragraph{Prostredie.}
+\begin{verbatim}
+conda activate onepose312
+pip install -e .
+pip install pycolmap==4.1.1   # nie je v zámku
+\end{verbatim}
+Checkpointy patria do \texttt{data/models/}: \texttt{GATsSPG.ckpt},
+\texttt{superpoint\_v1.pth}, \texttt{superglue\_outdoor.pth}. Prvý beh
+DINOv2 potrebuje sieť alebo cache pre \texttt{torch.hub}.
+
+\paragraph{Dátová štruktúra.}
+Pre každý objekt sa očakáva
+\texttt{data/demo/<objekt>/<objekt>-annotate/} s podsnímkami
+\texttt{color/}, \texttt{poses/}, \texttt{intrin/}, \texttt{bbox/},
+\texttt{reproj\_box/} a \texttt{color\_full/}. Masková vetva navyše
+vyžaduje \texttt{masks/} s rovnakými názvami ako \texttt{color/}. Výstup
+SfM je v \texttt{data/demo/<objekt>/sfm\_model/}.
+
+\paragraph{Bežná vetva (známe polohy).}
+\begin{verbatim}
+python parse_scanned_data.py +preprocess=sfm_spp_spg_test_coffee
+python run.py +preprocess=sfm_spp_spg_test_coffee
+python inference.py +experiment=test_sample   # oficiálna vzorka
+python inference_demo.py +experiment=test_coffee  # demo bez GT
+\end{verbatim}
+Prvý príkaz vytvorí \texttt{color/}, \texttt{poses/}, \texttt{intrin/}
+a ďalšie odvodené adresáre. Druhý vytvorí \texttt{feats-superpoint.h5},
+\texttt{matches-superglue.h5}, \texttt{pairs-covis10.txt} a
+\texttt{anno/}. Inferencia potrebuje \texttt{anno\_3d\_average.npz},
+\texttt{anno\_3d\_collect.npz} a \texttt{idxs.npy}; \texttt{anno\_2d.json}
+sa používa pri zlučovaní sekvencií.
+
+\paragraph{Masková vetva (prototyp).}
+\begin{verbatim}
+python run.py +preprocess=sfm_spp_spg_custom_object
+\end{verbatim}
+Príkaz vygeneruje páry DINOv2, spustí pycolmap a aplikuje maskový
+filter. Nevytvára však anotácie, takže výstup nemožno použiť v
+\texttt{inference.py}. Masky musia byť binárne 0/1 a mať rovnaké
+rozlíšenie ako snímky.
+
+\paragraph{Zber dát.}
+\begin{verbatim}
+python detect_arucoboard_video.py --video video.mp4 --intrin intrin \
+    --config sl200_ml120 --name my_object3 --auto \
+    --box-x 100 --box-y 100 --box-height 200 --box-c 0
+\end{verbatim}
+Do OnePose sa odporúča kopírovať iba surové súbory
+\texttt{Frames.txt}, \texttt{ARposes.txt}, \texttt{Box.txt} a
+\texttt{Frames.m4v}, nie celý výstup zberača. Parser si odvodené
+adresáre vytvorí sám a vyhne sa možnému nesúladu indexov.
+
+\paragraph{Poznámky.}
+Skripty v \texttt{scripts/*.sh} sú čiastočne zastarané; používajte
+príkazy vyššie. Konfigurácie majú \texttt{redo: True}; v bežnej vetve to
+pred behom odstráni výstupný adresár, v maskovej vetve sa odstránenie
+nevykoná, takže starý model treba prípadne zmazať ručne. Ak sa zmení
+verzia pycolmap, skontrolujte
+poradie volaní \texttt{extract\_features} a \texttt{import\_images} v
+\texttt{src/sfm/colmap\_reconstruction.py}.

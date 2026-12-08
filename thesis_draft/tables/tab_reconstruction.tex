@@ -1,0 +1,31 @@
+% Zdroj: thesis_draft/tables/measurements.json, pycolmap 4.1.1.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Veličina & Hodnota \\
+\midrule
+Registrované snímky & 858 \\
+Kamery & 858 \\
+Model kamery & \texttt{SIMPLE\_RADIAL}, 1440$\times$1920, jedna na snímku \\
+Ohnisková vzdialenosť $f$ (medián) & 1552,8 px \\
+Rozsah $f$ & 1520,3--1608,8 px \\
+Radiálny koeficient $k$ (medián) & 0,0059 \\
+3D body & 99\,550 \\
+2D--3D pozorovania & 824\,678 \\
+Stredná dĺžka stopy & 8,28 \\
+Medián dĺžky stopy & 4 \\
+Maximálna dĺžka stopy & 437 \\
+Body s dĺžkou stopy 2 & 4\,639 \\
+Pozorovania na snímku (priemer) & 961,2 \\
+Veľkosť \texttt{database.db} & 789 MB \\
+\bottomrule
+\end{tabular}
+\caption{Štatistiky rekonštrukcie \texttt{coffee\_mask} vytvorenej
+pycolmap 4.1.1 z 858 plnorozlíšených snímok a 4\,331 párov. Každá snímka
+má vlastnú kameru; $f$ a $k$ sa medzi kamerami líšia, preto sú uvedené
+mediány (a rozsah $f$). Model je nemetrický, pretože ide o
+inkrementálne SfM bez známych pôz.}
+\label{tab:reconstruction}
+\end{table}

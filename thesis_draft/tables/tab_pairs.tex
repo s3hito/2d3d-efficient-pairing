@@ -1,0 +1,19 @@
+% Zdroj: measurements.json.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Sada & Metóda & Páry & Podiel z úplných & Medián gapu \\
+\midrule
+\texttt{coffee\_mask} (858) & úplné & 367\,653 & 100,0\,\% & -- \\
+\texttt{coffee\_mask} (858) & DINOv2 top-10 & 4\,331 & 1,18\,\% & 4 \\
+\texttt{test\_coffee} (172) & úplné & 14\,706 & 100,0\,\% & -- \\
+\texttt{test\_coffee} (172) & ko-viditeľnosť & 860 & 5,85\,\% & 172,5 \\
+\bottomrule
+\end{tabular}
+\caption{Počet párov pri rôznych stratégiách výberu. „Gap“ je rozdiel
+indexov snímok v páre. Riadky pre 858 a 172 snímok nie sú priamo
+porovnateľné, pretože ide o rôzne sady a rôzne metódy.}
+\label{tab:pairs}
+\end{table}

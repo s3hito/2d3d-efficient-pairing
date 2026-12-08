@@ -1,0 +1,22 @@
+% Zdroj: kapitola 5 a audit/.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{3.3cm}p{3.0cm}p{5.1cm}p{2.2cm}@{}}
+\toprule
+Experiment & Dáta & Výsledok & Stav \\
+\midrule
+Predbežné masky & budova & kvalitatívne masky a filtrácia & prevzaté, neoverené \\
+Objekt bez textúry & miska & riedka rekonštrukcia & kvalitatívne \\
+Bežná vetva & oficiálna vzorka & CMD 0,84 / 0,95 / 0,96 & overené \\
+Inferencia & \texttt{test\_coffee} & 425/426 vizualizácií, eval. \texttt{nan} & vysvetlené \\
+Masková vetva & \texttt{coffee\_mask} & 858 kamier, 99\,550 bodov & bez anotácií \\
+Výber párov & \texttt{coffee\_mask} & 4\,331 z 367\,653 & overené \\
+Vlastný zber & \texttt{my\_object2} & 759 vzoriek & neintegrované \\
+\bottomrule
+\end{tabular}
+\caption{Súhrn experimentov. „Overené“ znamená, že výsledok bol
+prečítaný z uloženého artefaktu alebo zmeraný; „kvalitatívne“ znamená,
+že chýba kvantitatívne vyhodnotenie.}
+\label{tab:status}
+\end{table}

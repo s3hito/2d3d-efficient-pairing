@@ -1,0 +1,339 @@
+% ============================================================
+% Kapitola 2 -- Súčasný stav problematiky
+% Pôvodný text z main.txt (kap. 2 a 3) je zachovaný a doplnený
+% o časti potrebné pre novú prácu. Jazykové chyby pôvodného
+% textu boli opravené; vecné zmeny sú vyznačené v patches/.
+% ============================================================
+
+\chapter{Súčasný stav problematiky}
+\label{chap:stav}
+
+\section{Lokálne príznaky}
+
+Lokálne príznaky (angl. \emph{local features}) sú význačné body alebo vzory
+v 2D obraze a pozostávajú z dvoch hlavných zložiek: kľúčových bodov
+(\emph{keypoints}) a deskriptorov \cite{li2008comprehensive}. Kľúčové body
+predstavujú význačné miesta v obraze, ako sú rohy alebo škvrny, zatiaľ čo
+deskriptory sú číselné vektory, ktoré zachytávajú vizuálne informácie v
+okolí týchto bodov. Príznaky sú navrhnuté tak, aby boli invariantné voči
+geometrickým transformáciám, najmä rotácii a zmene mierky, a aby boli
+robustné voči zmenám osvetlenia. Preto sa používajú v mnohých oblastiach,
+napríklad pri 3D rekonštrukcii, sledovaní pohybu a robotickej navigácii.
+
+Historicky sa metódy detekcie lokálnych príznakov delia na dve generácie.
+Tradičné metódy, ku ktorým patrí aj SIFT (\emph{Scale-Invariant Feature
+Transform}), definujú celý postup extrakcie príznakov explicitne, teda
+prostredníctvom vopred navrhnutých matematických postupov detekcie a
+deskripcie. Moderné prístupy naopak využívajú strojové učenie, konkrétne
+neurónové siete, na priame naučenie sa optimálnej extrakcie príznakov z
+trénovacích dát. Táto odlišnosť umožňuje moderným metódam dosahovať vyššiu
+presnosť a robustnosť za rôznych podmienok snímania, pričom sa dokážu
+prispôsobiť aj situáciám, ktoré by ručne navrhnuté postupy zvládali len
+obmedzene. V súčasnosti sa preto často používajú metódy založené na
+neurónových sieťach, ako napríklad SuperPoint spolu s SuperGlue alebo
+LightGlue.
+
+\subsection{SuperPoint a LightGlue}
+
+SuperPoint \cite{detone2018superpoint} je detektor a deskriptor lokálnych
+príznakov predstavený v roku 2018, založený na plne konvolučnej neurónovej
+sieti. Jeho tréning prebieha v dvoch fázach. V prvej fáze je natrénovaný
+tzv. MagicPoint, sieť na detekciu kľúčových bodov výhradne na syntetických
+dátach, teda na jednoduchých geometrických tvaroch s jednoznačne
+definovanými rohmi. V druhej fáze je MagicPoint použitý na automatické
+generovanie pseudoanotácií kľúčových bodov na reálnych obrázkoch
+prostredníctvom techniky \emph{Homographic Adaptation}: detektor sa aplikuje
+na mnohé homografické transformácie toho istého obrazu a výsledné detekcie
+sa agregujú do spoľahlivejšej množiny pseudo-referenčných bodov. Na základe
+takto anotovaných reálnych dát je následne natrénovaný finálny model
+SuperPoint, ktorý používa jediný zdieľaný kódovač a dve samostatné
+dekódovacie hlavy, jednu pre kľúčové body a jednu pre deskriptory. Tým
+dosahuje rýchlosť a konzistenciu pri rôznych uhloch pohľadu a svetelných
+podmienkach. V kombinácii s LightGlue SuperPoint zabezpečuje extrakciu
+lokálnych príznakov a LightGlue ich následné párovanie. Porovnanie s
+inými technikami je na obrázku~\ref{fig:superpoint}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Superpoin_comparison.png}
+    \caption{Porovnanie SuperPoint s inými technikami extrakcie lokálnych
+    príznakov. Prevzaté z pôvodnej verzie práce.}
+    \label{fig:superpoint}
+\end{figure}
+
+LightGlue \cite{lindenberger2023lightglue} prináša adaptívnu architektúru,
+ktorá umožňuje predčasné ukončenie výpočtu pri vizuálne jednoduchých pároch
+obrázkov. Model sa učí odhadovať istotu každého priradenia po každej vrstve
+a pri dostatočnej istote výpočet zastaví skôr, čím zrýchľuje spracovanie a
+zachováva vysokú presnosť \cite{lindenberger2023lightglue}. LightGlue tiež
+identifikuje a eliminuje sporné body na začiatku procesu, čo ďalej znižuje
+výpočtové zaťaženie. Hlavnou nevýhodou v porovnaní s klasickými metódami sú
+nároky na pamäť a potreba GPU na dosiahnutie výkonu v reálnom čase, hoci
+LightGlue je optimalizovaný pre výrazne nižšiu latenciu. Jeho adaptívne
+správanie je znázornené na obrázku~\ref{fig:lightglue}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Lightglue_performace.png}
+    \caption{Adaptívna účinnosť LightGlue. Párovanie obrázkov v hornej časti
+    trvalo menej času než párovanie obrázkov v dolnej časti.}
+    \label{fig:lightglue}
+\end{figure}
+
+\subsection{XFeat}
+
+XFeat (\emph{Accelerated Features for Lightweight Image Matching})
+\cite{potje2024xfeat} je konvolučná metóda na detekciu, extrakciu a párovanie
+lokálnych príznakov navrhnutá s dôrazom na minimálnu výpočtovú náročnosť. Na
+rozdiel od metód, ako je SuperPoint, ktoré sú optimalizované pre presnosť za
+predpokladu dostupnosti GPU, XFeat cieli na nasadenie aj na bežnom CPU bez
+hardvérovo špecifických optimalizácií.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/xfeat_performace_comparison.png}
+    \caption{Efektívnosť XFeat v porovnaní s inými metódami.}
+    \label{fig:xfeat}
+\end{figure}
+
+Architektúra XFeat vychádza z tzv. \emph{featherweight} konvolučného
+backbone, ktorý tvorí šesť konvolučných blokov postupne znižujúcich
+priestorové rozlíšenie a zvyšujúcich hĺbku kanálov. Táto konfigurácia, teda
+málo kanálov v počiatočných vrstvách s vysokým rozlíšením a viac kanálov vo
+vrstvách s nízkym rozlíšením, minimalizuje výpočtovú záťaž. Na výstupe sieť
+produkuje tri mapy: mapu kľúčových bodov, kompaktné 64-rozmerné deskriptory a
+mapu spoľahlivosti. XFeat podporuje dva režimy párovania: riedky
+(\emph{sparse}), zameraný na výrazné vizuálne štruktúry, a polohustý
+(\emph{semi-dense}), v ktorom sa na základe lokálnych deskriptorov
+predikujú pixlové posuny pre presnejšie priradenia aj v menej texturovaných
+oblastiach. Autori uvádzajú až päťnásobne rýchlejšie párovanie v porovnaní s
+inými metódami hlbokého učenia, napríklad so SuperPoint
+\cite{potje2024xfeat}. Efektívnosť XFeat je zhrnutá na obrázku~\ref{fig:xfeat} a porovnanie
+kvality na obrázku~\ref{fig:xfeat-quality}. XFeat sa v tejto práci
+uvažuje ako perspektívna
+alternatíva pre budúce rozšírenie, jeho integrácia do systému OnePose však
+nebola realizovaná; tento stav je vysvetlený v kapitolách~\ref{chap:navrh}
+a~\ref{chap:diskusia}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/xfeat_quality_comparison.png}
+    \caption{Porovnanie kvality XFeat s inými metódami.}
+    \label{fig:xfeat-quality}
+\end{figure}
+
+\section{Structure from Motion}
+
+Structure from Motion (SfM) je fotogrametrická technika, ktorá vytvára 3D
+modely z prekrývajúcich sa 2D obrázkov. SfM odhaduje štruktúru scény a pohyb
+kamery pomocou analýzy pohybu lokálnych príznakov medzi susednými obrázkami,
+čím sa generuje mračno bodov. Príklad rozsiahlej rekonštrukcie je na
+obrázku~\ref{fig:colmap-rome}. Proces zahŕňa vyhľadávanie podobných snímok,
+odhadovanie polohy kamery a spresňovanie modelu pomocou zväzkovej úpravy
+(\emph{bundle adjustment}) \cite{schonberger2016colmap}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/colmap_reconstruction.png}
+    \caption{Príklad rekonštrukcie mesta Rím z 75 tisíc obrázkov.}
+    \label{fig:colmap-rome}
+\end{figure}
+
+Výsledkom SfM je riedke mračno 3D bodov a odhadnuté polohy kamier. Ak sú
+polohy kamier známe vopred, napríklad z ARKit, možno krok odhadu pôz
+vynechať a body iba triangulovať. Takýto postup používa aj pôvodný OnePose.
+Výhodou je, že rekonštrukcia dedí metrickú mierku zo vstupných pôz. Naopak,
+ak sa používa inkrementálne SfM bez známych pôz, mierka zostáva voľná a
+výsledné súradnice sú určené len do ľubovoľnej podobnostnej transformácie.
+Tento rozdiel je pre prácu podstatný, pretože ovplyvňuje použiteľnosť
+rekonštrukcie v nadväzných krokoch.
+
+\section{Párovanie 2D--3D príznakov}
+
+Na rozdiel od predchádzajúcich techník, ktoré sa zaoberali len 2D--2D
+párovaním na výpočet relatívneho pohybu, párovanie 2D príznakov s 3D
+príznakmi vyžaduje korešpondencie medzi rôznymi modalitami: lokálnymi
+príznakmi jednej snímky a 3D mračnom bodov. Táto metóda umožňuje presnú
+lokalizáciu kamery alebo registráciu modelov, pričom porovnanie 2D a 3D
+deskriptorov zohľadňuje geometrické transformácie a robustnosť voči šumu.
+Aplikácie siahajú od rozšírenej reality po SLAM systémy, pričom poloha
+kamery sa typicky odhaduje minimalizáciou reprojekčnej chyby pomocou
+algoritmu RANSAC v kombinácii s riešičom PnP (\emph{Perspective-n-Point})
+\cite{schonberger2016colmap}.
+
+V modernejších lokalizačných systémoch sa tento princíp kombinuje s
+hierarchickým vyhľadávaním. Systém HLoc \cite{sarlin2019coarse} najprv
+vyberie malú množinu kandidátskych referenčných snímok pomocou globálneho
+deskriptora, následne na nich extrahuje lokálne príznaky a vykoná ich
+párovanie, napríklad metódou SuperGlue \cite{sarlin2020superglue}. Z
+korešpondencií sa odhadne relatívna alebo absolútna poloha. Rovnaký vzor,
+teda najprv lacný výber kandidátov a až potom drahé párovanie, využíva aj
+táto práca pri výbere párov snímok pre SfM.
+
+\subsection{OnePose a závislosť na ARKit}
+
+OnePose (\emph{One-Shot Object Pose Estimation without CAD Models})
+\cite{sun2022onepose} je systém na odhad 6D polohy objektov bez potreby CAD
+modelov. Systém najprv rekonštruuje riedke 3D mračno bodov z krátkej video
+sekvencie zachytávajúcej objekt a potom pri odhade polohy páruje príznaky z
+nového pohľadu priamo s príznakmi priradenými k bodom tohto 3D modelu. Na
+efektívne prepojenie informácií medzi 2D kľúčovými bodmi z obrazu a 3D bodmi
+modelu OnePose využíva grafové neurónové siete (GNN) s mechanizmom
+pozornosti, ktoré obohacujú reprezentáciu každého bodu o globálny kontext
+oboch vstupov. Pôvodná implementácia využíva Apple ARKit na získanie
+počiatočných ohraničujúcich boxov a polôh kamier. Vďaka priradeniu k
+rekonštruovanému 3D modelu sa OnePose vyhýba potrebe trénovať na konkrétnom
+CAD modeli a dobre sa zovšeobecňuje na nové každodenné objekty. Podľa autorov
+je 2D--3D prístup stabilnejší voči výrazným zmenám uhla pohľadu, osvetlenia
+a mierky v porovnaní s metódami na úrovni kategórie alebo s 2D--2D metódami,
+pretože sa spolieha na konzistentnosť 3D geometrie \cite{sun2022onepose}.
+Celý reťazec je schematicky znázornený na
+obrázku~\ref{fig:onepose-pipeline}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/onepose_pipeline.png}
+    \caption{Reťazec spracovania systému OnePose.}
+    \label{fig:onepose-pipeline}
+\end{figure}
+
+Závislosť na ARKit nie je len implementačný detail. ARKit dodáva dve
+informácie, ktoré sú pre pôvodný postup kritické: polohy kamier v metrickom
+súradnicovom systéme a počiatočný 3D box objektu. Bez nich sa musí
+rekonštrukcia vyriešiť inak a mierka sa musí obnoviť dodatočne. Práve tu
+vzniká priestor pre náhradu: polohy možno získať inkrementálnym SfM a box
+možno nahradiť segmentačnou maskou, ktorá určí, ktoré body patria objektu.
+Ani jedna z týchto náhrad však automaticky neposkytuje metrickú mierku, čo
+je potrebné mať na pamäti pri interpretácii výsledkov.
+
+\subsection{OnePose++}
+
+OnePose++ \cite{he2022oneposeplusplus} nadväzuje na OnePose a odstraňuje
+potrebu anotácie kľúčových bodov pri vytváraní 2D--3D korešpondencií. Namiesto
+riedkych kľúčových bodov používa hustejšiu reprezentáciu povrchu a navrhuje
+postup, ktorý je menej citlivý na opakujúce sa a málo texturované povrchy.
+Pre túto prácu je relevantný ako doklad toho, že smerovanie k menšej
+závislosti na špeciálnom hardvéri a k hustejším alebo objektovo
+obmedzeným reprezentáciám má oporu v literatúre. Jeho implementácia však
+nie je súčasťou skúmaného repozitára a práca ho nevyhodnocuje.
+
+\section{Globálne deskriptory a výber párov}
+
+Pri SfM je počet párov snímok, ktoré treba porovnať, rozhodujúci pre
+výpočtovú náročnosť. Naivný prístup porovnáva všetky dvojice, čo pri $N$
+snímkach znamená $N(N-1)/2$ párov. Pre 858 snímok je to 367\,653 párov, čo
+je pri hustých lokálnych príznakoch neúnosné. Preto sa používajú lacnejšie
+stratégie: sekvenčné párovanie susedných snímok, párovanie na základe
+ko-viditeľnosti odhadnutých pôz, alebo výber pomocou globálnych
+deskriptorov.
+
+Globálny deskriptor zhrnie celú snímku do jedného vektora. Podobnosť dvoch
+snímok sa potom počíta ako kosínusová podobnosť ich vektorov a pre každú
+snímku sa vyberie $k$ najpodobnejších susedov. Výhodou je, že výpočet
+podobnosti je lacný a nezávisí od počtu lokálnych príznakov. Nevýhodou je,
+že globálny deskriptor zachytáva najmä semantickú a celkovú vizuálnu
+podobnosť, nie nevyhnutne geometrickú prekrytosť potrebnú na trianguláciu.
+Dve snímky toho istého objektu z takmer rovnakého pohľadu môžu byť pre
+deskriptor veľmi podobné, hoci ich vzájomná základňa je príliš malá na
+presnú trianguláciu.
+
+\subsection{DINOv2}
+
+DINOv2 \cite{oquab2023dinov2} je model vizuálnych príznakov trénovaný
+samostatne bez učiteľa na veľkej kurátorovanej množine snímok. Poskytuje
+univerzálne deskriptory, ktoré možno použiť bez doladenia na konkrétnu
+úlohu. Model je dostupný vo viacerých veľkostiach; v tejto práci sa používa
+variant \texttt{dinov2\_vitb14\_reg}, teda ViT-B s veľkosťou patchu 14 a s
+registračnými tokenmi. Pre výber párov sa berie výstupný CLS token, ktorý
+reprezentuje celú snímku. Predspracovanie pozostáva zo zmeny veľkosti tak,
+aby kratšia strana mala 256 pixlov, z centrovaného výrezu 224$\times$224
+pixlov a z normalizácie priemerom a smerodajnou odchýlkou ImageNet.
+
+DINOv2 je v práci použitý ako lacný nástroj na predvýber párov. Nejde teda
+o náhradu lokálnych príznakov, ale o krok, ktorý rozhodne, ktoré dvojice
+snímok sa vôbec budú lokálnymi príznakmi porovnávať. Tento vzor zodpovedá
+hierarchickej lokalizácii \cite{sarlin2019coarse}. Obmedzenia plynúce z
+povahy globálneho deskriptora sú rozobrané v kapitole~\ref{chap:diskusia}.
+
+\section{Segmentácia objektov}
+
+Segmentácia objektov v obraze je technika počítačového videnia, ktorá
+rozdeľuje digitálny obraz na viacero segmentov, teda sád pixlov, s cieľom
+zjednodušiť reprezentáciu obrazu. To umožňuje klasifikáciu na úrovni pixlov
+a presnú detekciu hraníc objektov. Segmentácia presne určuje, ktoré pixly
+patria ktorým objektom, napríklad pri oddelení popredia od pozadia, pri
+detekcii nádorov v lekárskych snímkach alebo pri identifikácii jazdných
+pruhov pre autonómne vozidlá. Príklad je na
+obrázku~\ref{fig:segmentation}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/cats_segmented.jpg}
+    \caption{Segmentácia objektov na fotografii.}
+    \label{fig:segmentation}
+\end{figure}
+
+\subsection{SAM3}
+
+SAM3 (\emph{Segment Anything Model 3}) \cite{carion2025sam3} je model na
+detekciu, segmentáciu a sledovanie objektov v obrázkoch a videách pomocou
+textových alebo vizuálnych promptov. Umožňuje tzv. \emph{Promptable Concept
+Segmentation} (PCS), ktorá používateľovi dovoľuje nájsť všetky inštancie
+objektu prostredníctvom otvorenej slovnej zásoby namiesto pevného súboru
+tried. Podľa autorov tým prekonáva predchádzajúce systémy najmä v presnosti
+segmentácie nových konceptov. Príklad promptovej segmentácie je na
+obrázku~\ref{fig:sam3}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/sam_demo.png}
+    \caption{Príklad použitia SAM3 na segmentáciu objektov pomocou textových
+    promptov.}
+    \label{fig:sam3}
+\end{figure}
+
+Kľúčovou vlastnosťou je, že model namiesto segmentácie na základe kliknutia
+identifikuje, o aký objekt ide, čo umožňuje textovým dotazom maskovať
+špecifické kategórie vo videách. V rámci jedného modelu SAM3 spracúva
+detekciu na úrovni obrazu a sledovanie na úrovni videa, pričom využíva
+hlavu prítomnosti na redukciu halucinácií, teda na overenie existencie
+objektu pred jeho segmentáciou. Model je trénovaný na množine SA-Co
+(\emph{Segment Anything with Concepts}), ktorá obsahuje milióny jedinečných
+označení. Je navrhnutý tak, aby bol interaktívny a umožňoval zdokonaľovanie
+masiek, a je vydaný pod licenciou, ktorá je prístupná pre výskum a vývoj
+\cite{carion2025sam3}.
+
+V tejto práci SAM3 nevystupuje ako predmet výskumu. Používa sa ako hotový
+nástroj, ktorý pre každú snímku vstupnej sekvencie vytvorí binárnu masku
+objektu. Maska sa následne použije na dodatočné filtrovanie 3D bodov po
+rekonštrukcii. Takéto použitie je konzervatívne: nemení tréning ani
+architektúru OnePose a dá sa vypnúť konfiguračným príznakom.
+
+\section{Kalibrácia kamery a ArUco značky}
+
+Kalibrácia kamery určuje vnútorné parametre, ktoré spájajú súradnice v
+obraze so súradnicami v priestore. Pre dierkový model kamery
+(\emph{pinhole}) platí
+\begin{equation}
+    \begin{bmatrix} u \\ v \\ 1 \end{bmatrix}
+    \sim
+    \begin{bmatrix} f_x & 0 & c_x \\ 0 & f_y & c_y \\ 0 & 0 & 1 \end{bmatrix}
+    \begin{bmatrix} X \\ Y \\ Z \end{bmatrix},
+    \label{eq:pinhole}
+\end{equation}
+kde $f_x, f_y$ sú ohniskové vzdialenosti v pixloch, $c_x, c_y$ sú
+súradnice hlavného bodu
+a $(X,Y,Z)$ je bod v súradnicovom systéme kamery. Vnútorné parametre sa
+zvyčajne odhadujú z niekoľkých snímok šachovnice metódou, ktorú opísal
+Zhang \cite{zhang2000flexible}. Použitie viacerých pohľadov je dôležité,
+pretože samotná rovnica \eqref{eq:pinhole} neobsahuje skreslenie; model sa
+preto rozširuje o koeficienty radiálneho a tangenciálneho skreslenia.
+
+ArUco značky sú štvorcové fiduciálne markery s jednoznačným identifikátorom
+\cite{garrido2014aruco}. Z ich štyroch rohov v obraze a známej geometrie
+dosky možno pomocou riešiča PnP vypočítať polohu dosky voči kamere. Ak je
+doska pevne spojená so scénou alebo ak sa objekt nachádza v známej polohe
+voči doske, získame metrickú polohu kamery. Presnosť závisí od presnosti
+kalibrácie, od rozlíšenia snímky a od toho, aká veľká je doska v obraze.
+Práve tento princíp využíva vlastný zberač dát opísaný v
+kapitole~\ref{chap:navrh}.

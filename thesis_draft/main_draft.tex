@@ -1,0 +1,166 @@
+% ============================================================
+% Hlavný súbor návrhu novej verzie práce.
+%
+% Kompiluje sa z adresára thesis_draft/:
+%   pdflatex main_draft
+%   biber main_draft
+%   pdflatex main_draft
+%   pdflatex main_draft
+%
+% Predpoklady:
+%   - v koreňovom adresári je pôvodný literatura.bib a images/;
+%   - nové obrázky sú v thesis_draft/figures/;
+%   - nové tabuľky sú v thesis_draft/tables/.
+% Ak literatura.bib chýba, záznam sa preskočí a objavia sa
+% nevyriešené citácie; doplňte ho pred finálnou kompiláciou.
+% ============================================================
+
+\documentclass[12pt, a4paper, oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage{csquotes}
+\usepackage[T1]{fontenc}
+\usepackage[slovak]{babel}
+\setlength{\headheight}{15.5pt}
+
+\usepackage[left=3.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\usepackage[hidelinks]{hyperref}
+
+\usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
+\IfFileExists{../literatura.bib}{\addbibresource{../literatura.bib}}{%
+  \IfFileExists{literatura.bib}{\addbibresource{literatura.bib}}{}}
+\addbibresource{literatura_additions.bib}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\leftmark}
+\rfoot{\thepage}
+
+% Nové obrázky a pôvodné obrázky:
+% ak sa kompiluje z thesis_draft/, "../" sprístupní images/.
+\graphicspath{{../}{./}}
+
+% Značka pre neoverené tvrdenia; pred odovzdaním musí zmiznúť.
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{TODO:} #1}}
+
+\newcommand{\autor}{Vsevolod Donets}
+\newcommand{\titulprace}{Efektívne Párovanie 2D-3D Lokálnych Príznakov}
+\newcommand{\skolitel}{doc. Ing. Viktor Kocur, PhD.}
+\newcommand{\rok}{2026}
+
+% ============================================================
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+
+    {\large Univerzita Komenského v Bratislave}\\[0.3cm]
+    {\large Fakulta matematiky, fyziky a informatiky}\\[2cm]
+
+    {\LARGE \textbf{\titulprace}}\\[1.5cm]
+
+    {\large Diplomová práca}\\[2cm]
+
+    \begin{flushleft}
+        \textbf{Autor:} \autor \\[0.3cm]
+        \textbf{Školiteľ:} \skolitel \\[0.3cm]
+        \textbf{Rok:} \rok
+    \end{flushleft}
+
+    \vfill
+    Bratislava, \rok
+\end{titlepage}
+
+\chapter*{Abstrakt}
+\addcontentsline{toc}{chapter}{Abstrakt}
+
+Práca sa venuje efektívnemu párovaniu 2D--3D lokálnych príznakov v
+systéme OnePose, ktorý odhaduje 6D polohu objektu bez CAD modelu.
+Pôvodný systém je previazaný s Apple ARKit a so známymi polohami kamier.
+Práca ho portuje do Pythonu 3.12 a súčasného PyTorch, navrhuje zber dát
+pomocou ArUco dosky, nahrádza výber párov globálnymi deskriptormi DINOv2
+a skúma obmedzenie 3D modelu segmentačnými maskami SAM3 s rekonštrukciou
+pycolmap. Na oficiálnej vzorke dosahuje modernizovaný systém CMD
+0,84 / 0,95 / 0,96. Výber DINOv2 znížil počet párov na 1,18\,\%
+úplného párovania, ale vybrané páry sú prevažne susedné snímky.
+Masková vetva zaregistrovala všetkých 858 snímok, nevytvára však
+anotácie a nemá metrickú mierku. Práca preto pomenúva konkrétne kroky
+potrebné na dokončenie a neprezentuje prototyp ako hotové riešenie.
+
+\vspace{0.5cm}
+\noindent\textbf{Kľúčové slová:} 6D poloha objektu, OnePose, lokálne
+príznaky, párovanie 2D--3D, DINOv2, SAM3, Structure from Motion, ArUco
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This thesis addresses efficient 2D--3D local feature matching in
+OnePose, a system for 6D object pose estimation without CAD models. The
+original system depends on Apple ARKit and known camera poses. The
+thesis ports it to Python 3.12 and current PyTorch, proposes data
+capture with an ArUco board, replaces pose-based pair selection with
+DINOv2 global descriptors, and studies object-centric 3D models using
+SAM3 segmentation masks and pycolmap reconstruction. On the official
+sample, the modernised system reaches CMD 0.84 / 0.95 / 0.96. DINOv2
+pair selection reduces the number of pairs to 1.18\,\% of exhaustive
+matching, but most selected pairs are temporally close frames. The mask
+branch registers all 858 frames, but produces no annotations and has no
+metric scale. The thesis therefore lists concrete steps needed for
+completion and does not present the prototype as a finished solution.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} 6D object pose, OnePose, local features,
+2D--3D matching, DINOv2, SAM3, Structure from Motion, ArUco
+
+\chapter*{Čestné vyhlásenie}
+\addcontentsline{toc}{chapter}{Čestné vyhlásenie}
+
+Vyhlasujem, že som túto prácu vypracoval samostatne a že som uviedol
+všetky použité zdroje a nástroje. Použitie nástrojov umelej inteligencie
+je opísané v prílohe~\ref{app:ai}.
+
+\vspace{1.5cm}
+\noindent Bratislava, \dots\dots\dots\dots\dots\dots\dots
+\hfill \autor
+
+\chapter*{Poďakovanie}
+\addcontentsline{toc}{chapter}{Poďakovanie}
+
+Na tomto mieste patrí poďakovanie školiteľovi a všetkým, ktorí prácu
+podporili. \todo{Doplniť podľa pokynov školy.}
+
+\tableofcontents
+\newpage
+
+\input{chapters/01_uvod.tex}
+\input{chapters/02_sucasny_stav.tex}
+\input{chapters/03_ciel_metodika.tex}
+\input{chapters/04_navrh_implementacia.tex}
+\input{chapters/05_experimenty_vysledky.tex}
+\input{chapters/06_diskusia.tex}
+\input{chapters/07_zaver.tex}
+
+\appendix
+\input{chapters/A_navod.tex}
+\input{chapters/B_ai_nastroje.tex}
+
+\printbibliography[heading=bibintoc, title={Literatúra}]
+
+\end{document}

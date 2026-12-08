@@ -1,0 +1,30 @@
+% Zdroj: OnePose/configs/.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{4.5cm}p{4.3cm}p{5.1cm}@{}}
+\toprule
+Konfigurácia & Účel & Kľúčové hodnoty \\
+\midrule
+\texttt{config.yaml} & globálne & \texttt{sfm.use\_sam3\_masks=False} \\
+\texttt{sfm\_spp\_spg\_\allowbreak test\_coffee.yaml} &
+bežná vetva pre \texttt{test\_coffee} &
+\texttt{down\_ratio=5}, \texttt{covis\_num=10}, \texttt{rotation\_thresh=50},
+\texttt{max\_num\_kp3d=2500} \\
+\texttt{sfm\_spp\_spg\_\allowbreak custom\_object.yaml} &
+masková vetva &
+\texttt{obj\_name=coffee\_mask}, \texttt{use\_sam3\_masks=True},
+\texttt{down\_ratio=1}, \texttt{covis\_num=10} \\
+\texttt{experiment/\allowbreak test\_sample.yaml} &
+inferencia s referenčnými polohami &
+\texttt{GT\_present=True}, \texttt{matchafranzzi-4} \\
+\texttt{experiment/\allowbreak test\_coffee.yaml} &
+inferencia bez referenčných polôh &
+\texttt{GT\_present=False}, \texttt{object\_detect\_mode=GT\_box} \\
+\bottomrule
+\end{tabular}
+\caption{Konfigurácie použité v práci. Hodnota \texttt{redo: True} je
+v oboch predspracovateľských konfiguráciách; v bežnej vetve odstráni
+výstupný adresár, v maskovej vetve sa odstránenie nevykoná.}
+\label{tab:configs}
+\end{table}

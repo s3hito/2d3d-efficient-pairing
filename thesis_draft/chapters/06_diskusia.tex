@@ -1,0 +1,238 @@
+% ============================================================
+% Kapitola 6 -- Diskusia
+% ============================================================
+
+\chapter{Diskusia: kedy metóda funguje a kedy nie}
+\label{chap:diskusia}
+
+Výsledky z kapitoly~\ref{chap:vysledky} možno zhrnúť dvoma vetami.
+Modernizovaný OnePose funguje na referenčnej vzorke a dosahuje CMD
+0,84 / 0,95 / 0,96, čo práca interpretuje ako kontrolu regresie, nie ako
+porovnanie s pôvodným systémom. Nové komponenty, teda ArUco zberač, DINOv2
+výber párov, pycolmap rekonštrukcia a maskové filtrovanie, sa podarilo
+spustiť, ale zatiaľ netvoria ucelený reťazec, ktorý by bolo možné
+vyhodnotiť rovnako ako referenčnú vzorku. Táto kapitola vysvetľuje, kde
+sú hranice jednotlivých komponentov a čo z nich vyplýva.
+
+\section{Čo funguje}
+
+\subsection{Prostredie a referenčný beh}
+
+Port do Pythonu 3.12 a súčasného PyTorch je overený referenčným behom.
+CMD 0,8399 / 0,9484 / 0,9644 na 562 snímkach ukazuje, že inferencia na
+tejto sekvencii dosahuje očakávanú presnosť a že pôvodný model GATsSPG sa
+načíta a použije správne. Tento výsledok treba chápať ako kontrolu regresie, nie
+ako dôkaz kvality metódy: ide o jednu sekvenciu a o objekt, ktorý bol
+súčasťou oficiálnej vzorky.
+
+Dôležité je aj to, že sa podarilo odstrániť závislosť na konkrétnom
+grafickom prostredí. OpenCV v headless režime a pycolmap na CPU
+umožňujú beh bez displeja. To je predpoklad pre reprodukciu na serveri
+alebo v kontajneri, hoci prostredie ešte nie je úplne uzamknuté
+(chýbajúci \texttt{pycolmap} v zámku a zastaraný pin projektu).
+
+\subsection{Zber dát}
+
+Zberač vytvoril kompletnú sadu \texttt{my\_object2}: 759 vzoriek z 881
+snímok, s kalibráciou a boxom 200 mm. Matematika súradnicových
+transformácií je konzistentná s tým, čo očakáva parser, a mierka je
+daná rozmermi dosky a boxu. To je podstatný rozdiel oproti maskovej
+vetve, ktorá mierku nemá. Zberač teda rieši jednu z hlavných prekážok
+pôvodného systému, ale jeho výstup nebol v tejto práci vyhodnotený
+end-to-end. Mechanická správnosť výstupov je overená, použiteľnosť na
+odhad polohy nie.
+
+\subsection{Kvalita masiek}
+
+Masky SAM3 sú vizuálne presné. Pokrývajú objekt, nezahŕňajú stôl a
+držia sa jeho obrysu. Priemerná plocha 9,90\,\% je realistická pre
+nádobu v zábere. Jediná prázdna maska (\texttt{128.png}) ukazuje, že
+model občas zlyhá; ide skôr o ojedinelé zlyhanie než o pravidlo. Pre účely
+filtrovania sú masky dostatočné; problém nie je v ich kvalite, ale v
+pravidle, ktorým sa používajú.
+
+\subsection{Rekonštrukcia bez známych pôz}
+
+pycolmap zaregistroval všetkých 858 snímok a vytvoril súvislý model.
+To je netriviálny výsledok, pretože bez známych pôz musí SfM samo nájsť
+počiatočný pár a postupne pridávať snímky. Model má 99\,550 bodov a
+824\,678 pozorovaní, čo je dostatočná hustota na to, aby sa dali
+skúmať pravidlá filtrovania. Skutočnosť, že sa zaregistrovali všetky
+snímky, zároveň znamená, že výber párov DINOv2 nebol natoľko zlý, aby
+rekonštrukciu rozbil. To je dôležité: zlyhanie výberu párov by sa
+prejavilo práve tým, že časť snímok by zostala neregistrovaná.
+
+\section{Kedy metóda zlyháva}
+
+\subsection{Globálne deskriptory nahrádzajú geometriu vzhľadom}
+
+DINOv2 vybral 4\,331 párov z 367\,653, teda 1,18\,\%. To je výrazné
+zníženie, ale charakter párov je problematický. Medián rozdielu indexov
+je 4 a 77,4\,\% párov má rozdiel najviac 15. Vizuálne podobné susedné
+snímky majú malú základňu, a preto poskytujú málo informácie o hĺbke.
+Globálny deskriptor hodnotí celkový vzhľad, nie geometrickú prekrytosť.
+Dve snímky z takmer rovnakého pohľadu sú si podobné, hoci na
+trianguláciu sú málo užitočné; dve snímky z odlišných uhlov môžu byť
+pre deskriptor menej podobné, hoci práve tie by priniesli potrebnú
+základňu.
+
+Tento efekt sa prejaví najmä vtedy, keď sa kamera pohybuje pomaly a
+scéna je statická. Vtedy je väčšina snímok vizuálne takmer totožná a
+top-$k$ výber sa zvrhne na výber časovo blízkych snímok. Naopak, pri
+rýchlom pohybe alebo pri veľkých zmenách uhla pohľadu môže DINOv2
+vybrať snímky, ktoré už objekt nevidia, alebo ich vidia z opačnej
+strany. V takom prípade je výber párov nesprávny a SfM stratí
+korešpondencie.
+
+Ďalším obmedzením je centrovaný výrez 224$\times$224. Pri
+plnorozlíšených portraitových snímkach si ponechá približne 57\,\%
+plochy. Ak je objekt na okraji záberu alebo ak je dôležitý kontext
+mimo stredu, deskriptor ho nevidí. To znižuje schopnosť rozlíšiť
+podobné scény a môže viesť k výberu nesprávnych susedov.
+
+Smerový výber top-$k$ je ďalší zdroj asymetrie. Ak snímka $i$ je v
+top-$k$ snímky $j$, ale nie naopak, dvojica sa nezapíše. Výsledný počet
+párov je preto približne polovica $Nk$, čo je z hľadiska úspory
+priaznivé, ale z hľadiska pokrytia rizikové. Vhodnejšie by bolo
+zosymetriť výber alebo aspoň overiť, koľko potenciálnych párov sa
+stratilo.
+
+\subsection{Pravidlo „aspoň raz“ je príliš zhovievavé}
+
+Na \texttt{coffee\_mask} bolo všetkých 99\,550 bodov aspoň raz v maske,
+takže aktuálne pravidlo nemá čo odstrániť. To nie je chyba polarity; je to dôsledok
+pravidla. Pri 858 snímkach a objekte, ktorý zaberá približne 10\,\%
+plochy, sa takmer každý bod aspoň raz premietne do objektu. Pravidlo
+„aspoň raz“ preto nedokáže oddeliť pozadie od objektu. Prísnejšie
+pravidlá by mali väčší efekt: väčšina projekcií by odstránila 4\,568
+bodov a pravidlo „vždy“ 19\,476 bodov. Ani jedno z nich však nie je
+implementované a ani jedno nebolo overené z hľadiska presnosti
+výslednej polohy.
+
+Z toho vyplýva dôležitý záver pre ďalšiu prácu: samotná existencia
+masiek nestačí. Rozhodujúce je, ako sa hlasovanie definuje a aký podiel
+pozorovaní sa vyžaduje. Príliš mierne pravidlo nič nemení, príliš
+prísne môže odstrániť správne body. Vhodný kompromis by mal
+zohľadňovať aj to, či je bod v objekte konzistentne naprieč pohľadmi, a
+nie iba to, či sa aspoň raz trafil.
+
+\subsection{Masky po SfM neznižujú náklady}
+
+Masky sa aplikujú až po rekonštrukcii. To má geometrické opodstatnenie:
+SfM potrebuje pozadie na odhad kamier. Z hľadiska efektívnosti to však
+znamená, že masky neznižujú počet príznakov, počet párov ani čas
+párovania. Znižujú iba počet bodov vo výslednom modeli, a na tejto sade
+dokonca ani to nie. Ak by cieľom bolo skutočne objektovo orientované
+SfM, masky by sa museli použiť už pri extrakcii alebo pri párovaní, čo
+by však zvýšilo riziko zlyhania pri málo texturovaných objektoch.
+
+Tento rozpor treba pomenovať priamo: nie je možné súčasne tvrdiť, že
+masky zrýchľujú SfM, a používať ich až po ňom. V tejto práci sa preto
+masky neprezentujú ako nástroj na zrýchlenie, ale ako nástroj na
+čistenie modelu. Ani to sa však na \texttt{coffee\_mask} nepodarilo
+preukázať, pretože pri aktuálnom pravidle by neodstránil žiadny bod.
+
+\subsection{Chýbajúca mierka}
+
+Inkrementálne SfM vytvára model v ľubovoľných jednotkách. Masková vetva
+nepoužíva box, ArUco rohy ani známe polohy, takže mierku neobnovuje.
+Nadväzné časti OnePose pritom predpokladajú konzistentnú metrickú
+mierku: pôvodné dáta sú v metroch, PnP používa \texttt{scale=1000} a
+CMD sa počíta v centimetroch. Aj keby sa doplnili anotácie, výsledné polohy by boli v
+nesprávnej mierke. Toto je pravdepodobne najvážnejšie obmedzenie
+maskovej vetvy a zároveň dôvod, prečo nestačí doplniť posledný krok
+reťazca.
+
+Riešenie je principiálne známe: podobnostná transformácia modelu na
+základe známej vzdialenosti alebo na základe známeho boxu. V tomto
+repozitári však implementované nie je. Práca ho preto uvádza ako návrh
+ďalšieho kroku, nie ako hotovú funkcionalitu.
+
+\subsection{Chýbajúce anotácie a zámena vstupných bodov}
+
+Masková vetva nevytvára \texttt{feats-superpoint.h5} ani \texttt{anno/}.
+Bez nich \texttt{inference.py} nemá čo načítať. Toto je implementačná
+medzera, ktorá sa dá doplniť, ale vyžaduje si rozhodnutie, či sa
+anotácie vytvoria rovnakým spôsobom ako v bežnej vetve, alebo či sa
+napíše samostatný skript.
+
+Podobný problém, hoci s inou príčinou, sa prejavil pri
+\texttt{test\_coffee}. Vyhodnotenie vrátilo \texttt{nan}, pretože
+\texttt{inference.py} hľadal \texttt{color/}, ktorý v testovacej
+sekvencii neexistuje. Nešlo teda o zlyhanie metódy, ale o zámenu
+skriptu pre vyhodnotenie so skriptom pre demonštráciu. Táto chyba je
+inštruktívna: pri hodnotení treba vždy overiť, či vstupný adresár
+zodpovedá očakávaniam daného skriptu. Rovnaká zámena by mohla viesť k
+nesprávnemu záveru, že metóda na vlastných dátach nefunguje.
+
+\subsection{Odrazivé a málo texturované objekty}
+
+Predbežný experiment s kovovou miskou ukázal, že odrazivý povrch je pre
+SfM zásadný problém. Odrazy vytvárajú virtuálne body, ktoré sa pri
+pohybe kamery menia, a Lambertov model, na ktorom COLMAP stojí, ich
+nedokáže vysvetliť. Masky tento problém neriešia: môžu ohraničiť oblasť
+objektu, ale nemôžu vytvoriť konzistentné korešpondencie tam, kde ich
+fyzika neposkytuje. Preto treba očakávať, že na lesklých objektoch
+bude výsledok riedky alebo nestabilný bez ohľadu na výber párov.
+
+\subsection{Zber dát a jeho neistoty}
+
+Zberač je mechanicky funkčný, ale jeho výstup nebol overený na
+inferencii. Okrem toho existuje riziko nekonzistentných indexov medzi
+\texttt{reproj\_box/} a video snímkami. Ak sa použije celý výstup
+zberača ako \texttt{*-annotate}, výrezy môžu byť nesprávne. Odporúčaný
+postup je používať iba surové ARKit súbory a nechať parser, aby si
+odvodené adresáre vytvoril sám. Toto odporúčanie je súčasťou návrhu,
+ale nebolo overené experimentom.
+
+Kalibrácia je ďalším miestom, kde môže vzniknúť chyba. Kalibračné
+snímky a video majú rovnaké rozlíšenie, takže základný predpoklad je
+splnený. Presnosť kalibrácie však nebola vyhodnotená: nevieme, aká je
+reprojekčná chyba a ako sa prejaví na polohách. Bez tohto merania
+nemožno tvrdiť, že zberač poskytuje presné polohy, iba to, že
+poskytuje polohy v správnom formáte.
+
+\section{Hrozby platnosti}
+
+Prvou hrozbou je, že väčšina záverov stojí na jednej dátovej sade.
+\texttt{coffee\_mask} je jedna sekvencia jedného objektu. Masky sú
+kvalitné, ale to nemusí platiť pre iné objekty, iné pozadie alebo iné
+osvetlenie. Rovnako rekonštrukcia 858 snímok prebehla raz; neexistuje
+opakovanie s inými parametrami, takže nevieme, nakoľko sú čísla stabilné.
+
+Druhou hrozbou je chýbajúca referenčná pravda pre vlastné objekty.
+\texttt{test\_coffee} a \texttt{coffee\_mask} nemajú polohy, preto sa
+na nich nedá počítať CMD. Všetky tvrdenia o presnosti sa týkajú iba
+oficiálnej vzorky, ktorá bola súčasťou vývoja OnePose.
+
+Treťou hrozbou je časovanie. Log obsahuje iba dve časové hodnoty pre
+bežnú vetvu a pre maskovú vetvu žiadne. Tvrdenie o efektívnosti sa
+preto obmedzuje na počet párov, ktorý je exaktne merateľný, a nie na
+čas alebo pamäť.
+
+Štvrtou hrozbou je ľudský faktor pri audite. Kód sa menil počas
+semestra a nie všetky zmeny sú zdokumentované v commitoch; časť nových
+modulov bola dokonca určitý čas ignorovaná cez \texttt{.gitignore}.
+Audit preto vychádzal z aktuálneho stavu súborov, nie z histórie. Ak by
+existovala necommitnutá práca mimo repozitára, závery by sa mohli
+zmeniť.
+
+Piatou hrozbou je použitie nástrojov umelej inteligencie pri písaní a
+audite. Tieto nástroje sa používali na sumarizáciu kódu, návrh meraní a
+jazykové úpravy. Výsledky meraní vznikli spustením skriptov, nie
+generovaním textu, a všetky čísla boli prevzaté z uložených artefaktov.
+Napriek tomu je potrebné, aby autor text skontroloval a aby bol použitý
+nástroj riadne uvedený v prílohe~\ref{app:ai}.
+
+\section{Poučenia}
+
+Z práce vyplývajú tri prenositeľné poučenia. Prvé sa týka poradia
+riadkov pri globálnych deskriptoroch: ak sa embeddingy a zoznam snímok
+nezarovnajú, výber párov je náhodný a chyba sa ťažko odhalí, pretože
+program nespadne. Druhé sa týka evaluácie: \texttt{nan} nemusí
+znamenať zlyhanie metódy, ale prázdny vstup. Pred interpretáciou
+výsledku treba overiť, že skript dostal dáta v tvare, ktorý očakáva.
+Tretie sa týka maskovania: kvalitná maska je nutná, ale nie
+postačujúca; rozhoduje pravidlo, ktorým sa maska premení na rozhodnutie
+o bode. Tieto tri poučenia sú užitočné aj mimo OnePose, pretože sa
+týkajú všeobecných princípov práce s neistotou v 2D--3D párovaní.

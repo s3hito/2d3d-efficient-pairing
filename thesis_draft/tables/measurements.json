@@ -1,0 +1,108 @@
+{
+  "pairs": {
+    "normal_downsample5_images": 172,
+    "normal_downsample5_exhaustive": 14706,
+    "normal_covis_pairs": 860,
+    "normal_covis_gap": {
+      "n": 860,
+      "mean_gap": 209.42441860465115,
+      "median_gap": 172.5,
+      "le5": 0.06511627906976744,
+      "le15": 0.2,
+      "max": 815
+    },
+    "mask_images": 858,
+    "mask_exhaustive": 367653,
+    "mask_dino_pairs": 4331,
+    "mask_dino_gap": {
+      "n": 4331,
+      "mean_gap": 47.26806742091895,
+      "median_gap": 4.0,
+      "le5": 0.6291849457400138,
+      "le15": 0.7744169937658739,
+      "max": 793
+    }
+  },
+  "reconstruction": {
+    "images": 858,
+    "cameras": 858,
+    "points3D": 99550,
+    "observations": 824678,
+    "mean_track_length": 8.284058262179808,
+    "median_track_length": 4.0,
+    "max_track_length": 437,
+    "points_with_track_2": 4639,
+    "mean_observations_per_image": 961.1631701631702,
+    "camera_models": {
+      "SIMPLE_RADIAL": 858
+    },
+    "camera_size": [
+      [
+        1440,
+        1920
+      ]
+    ],
+    "camera_focal_median": 1552.7609414671044,
+    "camera_focal_min": 1520.3419443352277,
+    "camera_focal_max": 1608.7926550428165,
+    "camera_radial_median": 0.005856339368048368,
+    "camera_radial_min": -0.025916827600663484,
+    "camera_radial_max": 0.04697193150067944
+  },
+  "masks": {
+    "files": 858,
+    "mean_area_fraction": 0.09901465956641738,
+    "median_area_fraction": 0.10109772858796295,
+    "min_area_fraction": 0.0,
+    "max_area_fraction": 0.16246527777777778,
+    "min_frame": "128.png",
+    "max_frame": "857.png"
+  },
+  "mask_scores": {
+    "points": 99550,
+    "ever_inside": 99550,
+    "majority_inside": 94982,
+    "all_inside": 80074,
+    "median_fraction": 1.0,
+    "mean_fraction": 0.9361509610738968,
+    "frac_ge_25pct": 99143,
+    "points_outside_all_masks_to_delete": 0
+  },
+  "log_lines": 112,
+  "log_first": "2026-08-18 16:10:45",
+  "log_last": "2026-11-07 01:35:19",
+  "timings_test_coffee_2026_11_04": {
+    "feature_export_start": "2026-11-04 15:44:05",
+    "feature_export_end": "2026-11-04 15:44:10",
+    "match_start": "2026-11-04 15:44:11",
+    "match_end": "2026-11-04 15:45:14",
+    "triangulation_start": "2026-11-04 15:45:25",
+    "next_log_entry": "2026-11-04 15:45:25",
+    "feature_seconds": 5.0,
+    "match_seconds": 63.0
+  },
+  "collector_video": {
+    "width": 3840,
+    "height": 2160,
+    "frames": 881,
+    "fps": 23.99353636099545
+  },
+  "collector_dataset": {
+    "color_samples": 759,
+    "frames_lines": 881,
+    "arposes_lines": 881
+  },
+  "test_coffee_test": {
+    "color_full": 426,
+    "color": 0,
+    "poses": 0,
+    "pred_vis": 425
+  },
+  "test_coffee_annotate": {
+    "color": 858
+  },
+  "sam3_local": {
+    "rgb": 858,
+    "masks": 10
+  }
+}

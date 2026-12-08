@@ -1,0 +1,302 @@
+% ============================================================
+% Kapitola 5 -- Experimenty a výsledky
+% ============================================================
+
+\chapter{Experimenty a výsledky}
+\label{chap:vysledky}
+
+Kapitola zhromažďuje experimenty v takom poradí, v akom zodpovedajú
+jednotlivým komponentom: najprv predbežné overenie myšlienky masiek,
+potom referenčný beh OnePose, vlastná sekvencia \texttt{test\_coffee},
+masková rekonštrukcia \texttt{coffee\_mask}, merania efektívnosti a
+napokon vlastná sada \texttt{my\_object2}. Pri každom výsledku sa uvádza
+dátová sada, konfigurácia a obmedzenie interpretácie. Čísla, ktoré sa
+nedali overiť, sú označené ako otvorené úlohy a nie sú prezentované ako
+merania.
+
+\section{Podmienky experimentov}
+
+Všetky experimenty sa vykonávali na notebooku s GTX 1650 (4 GB VRAM) a
+16 GB operačnej pamäte v prostredí opísanom v
+tabuľke~\ref{tab:environment}. Bežná vetva používa SuperPoint a SuperGlue
+s checkpointmi v \texttt{data/models/}. Masková vetva používa pycolmap
+4.1.1 a DINOv2 \texttt{vitb14\_reg}. Časy sa merali iba tam, kde ich
+zachytil log; masková vetva do logu časovanie nepíše.
+
+Dátové sady sa líšia dostupnosťou referenčných hodnôt. Oficiálna vzorka
+má referenčné polohy, a preto je jediná, na ktorej možno počítať CMD.
+\texttt{test\_coffee} a \texttt{coffee\_mask} referenčné polohy nemajú;
+používajú sa na overenie toho, že reťazec prebehne, a na meranie
+štruktúry modelu. Tento rozdiel je zásadný: dobré čísla na oficiálnej
+vzorke nehovoria nič o presnosti na vlastných objektoch.
+
+\section{Predbežné experimenty s maskami}
+\label{sec:predbezne}
+
+Prvá verzia práce dokumentovala tri predbežné experimenty, ktoré mali
+overiť základnú myšlienku: masky možno použiť na obmedzenie rekonštrukcie
+na objekt. Tieto experimenty sa vykonávali na inej scéne (budova) a s
+inými parametrami než neskoršia masková vetva. V tejto práci sa preto
+uvádzajú ako motivácia, nie ako dôkaz funkčnosti aktuálneho kódu.
+
+\subsection{Generovanie masiek}
+
+Na snímkach budovy sa pomocou textového promptu vygenerovali masky, ktoré
+mali pokryť obrys budovy vrátane listov v popredí. Výsledok je na
+obrázku~\ref{fig:building-mask}. Kvalita je kvalitatívna: masky sedia na
+budovu, ale presnosť na hraniciach vegetácie sa nekvantifikovala.
+Podmienky behu (presný prompt, model, rozlíšenie) nie sú v repozitári
+jednoznačne zaznamenané. \todo{Doplniť presný prompt, model a rozlíšenie
+pre predbežný experiment s budovou.}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.45\textwidth]{images/colmap_building_mask_1.png}
+    \includegraphics[width=0.45\textwidth]{images/colmap_building_mask_2.png}
+    \caption{Príklad snímky budovy a zodpovedajúcej masky z prvého
+    predbežného experimentu. Obrázky sú prevzaté z pôvodnej verzie práce;
+    ich vytvorenie nebolo v tejto práci opakovane overené.}
+    \label{fig:building-mask}
+\end{figure}
+
+\subsection{Rekonštrukcia s maskami}
+
+Druhý experiment aplikoval masky na hotovú rekonštrukciu a odstránil
+body, ktoré nepatrili budove. Výsledok je na
+obrázku~\ref{fig:building-reconstruction}. Kvalitatívne sa pozadie a
+vegetácia stratili a zostali body budovy. Tento výsledok viedol k
+rozhodnutiu aplikovať masky až po SfM, nie počas neho: keby sa masky
+použili pri extrakcii príznakov, rekonštrukcia by mala málo pozadových
+bodov a mohla by zlyhať. Neskoršie merania na \texttt{coffee\_mask} však
+ukázali, že samotné poradie nestačí; záleží aj na tom, aké pravidlo
+príslušnosti k maske sa použije.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.36\textwidth]{images/colmap_building_reconstruction_mask_1.png}
+    \includegraphics[width=0.3\textwidth]{images/colmap_building_reconstruction_mask_2.png}
+    \caption{Rekonštrukcia bodov po aplikácii masiek v predbežnom
+    experimente s budovou. Obrázky sú prevzaté z pôvodnej verzie práce.}
+    \label{fig:building-reconstruction}
+\end{figure}
+
+\subsection{Objekt bez textúry}
+
+Tretí experiment testoval kovovú misku s odrazivým povrchom. Výsledok
+je na obrázkoch~\ref{fig:bowl} a~\ref{fig:bowl-reconstruction}. Miska je
+pre SfM ťažký prípad, pretože odrazy vytvárajú virtuálne body, ktoré sa
+pri pohybe kamery menia, a COLMAP predpokladá Lambertov povrch. Model
+preto zostal veľmi riedky. Pôvodný text uvádzal 257 bodov; toto číslo sa
+v tejto práci nepodarilo overiť z uloženého modelu, preto sa uvádza ako
+\todo{overiť presný počet bodov misky z uloženého modelu alebo z logu}.
+Kvalitatívny záver zostáva: odrazivé a málo texturované objekty sú pre
+túto rodinu metód problematické bez ohľadu na to, aké masky sa použijú.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.45\textwidth]{images/bowl.jpg}
+    \includegraphics[width=0.45\textwidth]{images/bowl_mask.png}
+    \caption{Kovová miska a jej maska v predbežnom experimente s
+    objektom bez výraznej textúry.}
+    \label{fig:bowl}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.31\textwidth]{images/colmap_bowl_reconstruction_1.png}
+    \includegraphics[width=0.31\textwidth]{images/colmap_bowl_reconstruction_2.png}
+    \includegraphics[width=0.31\textwidth]{images/colmap_bowl_reconstruction_3.png}
+    \caption{Vybrané pohľady na riedku rekonštrukciu odrazivej misky.
+    Ďalšie pohľady sú v pôvodnej verzii práce.}
+    \label{fig:bowl-reconstruction}
+\end{figure}
+
+\section{Referenčný beh OnePose}
+
+Na overenie, že modernizované prostredie nezdegenerovalo, sa spustila
+inferencia na oficiálnej vzorke s konfiguráciou
+\texttt{experiment/test\_sample.yaml}. Tá používa
+\texttt{GT\_present=True}, referenčné polohy a jednu sekvenciu
+\texttt{matchafranzzi-4} so 562 snímkami. Výsledok je v
+tabuľke~\ref{tab:cmd}.
+
+\input{tables/tab_cmd.tex}
+
+Hodnoty znamenajú, že pri tolerancii 1 cm a 1 stupňa je správne
+lokalizovaných 84,0\,\% snímok, pri 3 cm a 3 stupňoch 94,8\,\% a pri
+5 cm a 5 stupňoch 96,4\,\%. Je to zdravý výsledok a zároveň kontrola, že
+port nepoškodil inferenciu. Treba však zdôrazniť dve obmedzenia. Po
+prvé, vyhodnocuje sa iba jedna zo štyroch dostupných sekvencií, preto
+nejde o plný benchmark. Po druhé, ide o referenčný objekt, na ktorom
+bola metóda vyvíjaná; výsledok nevypovedá o zovšeobecnení na vlastné
+objekty.
+
+\section{Vlastná sekvencia \texttt{test\_coffee}}
+
+\subsection{Priebeh spracovania}
+
+Pre \texttt{test\_coffee} sa najprv spustilo parsovanie a SfM so známymi
+polohami. Vznikli anotačné súbory, ktoré inference vyžaduje. Ich veľkosti
+sú v tabuľke~\ref{tab:artefacts}. Následne sa spustila demonštračná
+inferencia bez referenčných polôh (\texttt{inference\_demo.py}). Z 426
+testovacích snímok vzniklo 425 vizualizácií v \texttt{pred\_vis/}; jedna
+snímka teda chýba. Samostatne sa spustil aj \texttt{inference.py} s
+konfiguráciou \texttt{test\_coffee.yaml}; jeho vyhodnotenie je predmetom
+nasledujúcej časti. Rozdiel 425 z 426 nebol v práci ďalej skúmaný a je
+uvedený v \texttt{TODO.md}.
+
+\input{tables/tab_artefacts.tex}
+
+\subsection{Výsledok vyhodnotenia}
+
+Súbor \texttt{runs/eval/test\_sample/sfm\_modeltest\_coffee-test.txt}
+obsahuje
+\begin{verbatim}
+cmd1: nan
+cmd3: nan
+cmd5: nan
+\end{verbatim}
+Hodnota \texttt{nan} nie je dôkazom zlyhania PnP ani nesprávnej mierky.
+Jej príčina je v rozhraní vstupov a bola overená nasledujúcim reťazcom.
+Konfigurácia \texttt{test\_coffee.yaml} nastavuje
+\texttt{object\_detect\_mode=GT\_box}, a preto \texttt{inference.py}
+hľadá snímky v adresári \texttt{<sekvencia>/color/}. Testovacia sekvencia
+\texttt{test\_coffee-test} pritom obsahuje \texttt{color\_full/}
+(426 snímok), \texttt{Frames.m4v}, \texttt{Frames.txt},
+\texttt{Initialization.txt}, \texttt{pred\_vis/}, \texttt{Depth/},
+\texttt{Confidence/} a niekoľko pomocných súborov, ale adresáre
+\texttt{color/}, \texttt{poses/} a \texttt{intrin\_ba/} v nej
+chýbajú. Parser
+\texttt{data\_process\_test} totiž zámerne vytvára iba
+\texttt{color\_full/} a súbory \texttt{Box.txt} a \texttt{ARposes.txt}
+z testovacieho adresára odstraňuje. Prázdny zoznam snímok znamená, že
+cyklus inferencie sa nevykoná a \texttt{Evaluator.summarize()} počíta
+priemer z prázdneho zoznamu, čo v NumPy vráti \texttt{nan}.
+
+Tento výsledok je teda očakávaný dôsledok nesprávne zvoleného vstupu,
+nie meranie presnosti. Na vlastnú sekvenciu bez referenčných polôh sa má
+použiť \texttt{inference\_demo.py}, ktorý pracuje s
+\texttt{color\_full/} a zapisuje \texttt{pred\_vis/}. Práve ten vytvoril
+425 vizualizácií. Zámena oboch skriptov je zdrojom mnohých nedorozumení:
+\texttt{inference.py} je určený na vyhodnotenie, keď existujú referenčné
+polohy a výrezy, kým \texttt{inference\_demo.py} je určený na
+demonštráciu bez referenčných hodnôt.
+
+\section{Masková vetva \texttt{coffee\_mask}}
+
+\subsection{Výber párov a rekonštrukcia}
+
+Na 858 plnorozlíšených snímkach sa vybralo 4\,331 párov pomocou DINOv2
+a z nich sa vytvorila rekonštrukcia pycolmap. Prehľad počtu párov je v
+tabuľke~\ref{tab:pairs}. Úplné párovanie by vyžadovalo 367\,653 párov;
+výber teda predstavuje 1,18\,\%. Na porovnanie je uvedená aj bežná
+vetva na 172 snímkach \texttt{test\_coffee}, ktorá použila 860 párov z
+14\,706 možných (5,85\,\%).
+
+\input{tables/tab_pairs.tex}
+
+Rekonštrukcia zaregistrovala všetkých 858 snímok. Podrobné štatistiky sú
+v tabuľke~\ref{tab:reconstruction}. Z hľadiska geometrie je to
+pozitívny výsledok: SfM našlo konzistentné riešenie pre celú sekvenciu
+a nevznikli izolované komponenty, ktoré by zostali nevyriešené. Z
+hľadiska použiteľnosti je však model nemetrický a bez anotácií, takže
+ho nemožno priamo použiť na inferenciu.
+
+\subsection{Kvalita masiek}
+
+Masky pokrývajú v priemere 9,90\,\% plochy snímky, medián je 10,11\,\%,
+maximum 16,25\,\% a minimum 0,00\,\%. Príklady sú na
+obrázkoch~\ref{fig:mask-quality} a~\ref{fig:mask-area}. Vizuálna
+kontrola ukázala, že masky sedia na nádobu a nezahŕňajú stôl. Jedna
+snímka (\texttt{128.png}) má prázdnu masku, čo je zlyhanie SAM3. Táto
+snímka je dôležitá pre interpretáciu filtrovania: pri pravidle „aspoň
+raz“ nevadí, ale pri pravidle „vždy“ by mohla spôsobiť nesprávne
+vyradenie bodov, ktoré sú viditeľné len na nej.
+
+\subsection{Filtrovanie bodov}
+
+Pri aplikácii aktuálneho pravidla na uložený model by neodstránilo
+žiadny bod: všetkých 99\,550 bodov bolo aspoň raz v maske. Tabuľka~\ref{tab:mask-rules} a
+obrázok~\ref{fig:mask-rules} ukazujú, čo by sa stalo pri prísnejších
+pravidlách. Pri väčšine projekcií by zostalo 94\,982 bodov, pri všetkých
+pozorovaniach 80\,074. Ani jedno z týchto pravidiel nie je v kóde
+implementované; ide o výpočet nad existujúcim modelom, ktorý slúži na
+odhad citlivosti.
+
+\subsection{Charakter vybraných párov}
+
+Počet párov sám o sebe nestačí. Obrázok~\ref{fig:pair-gap} ukazuje, že
+medián rozdielu indexov je 4 a 77,4\,\% párov má rozdiel najviac 15.
+DINOv2 teda vyberá prevažne susedné snímky. To je lacné, ale pre
+trianguláciu málo užitočné: malá základňa znamená malý paralax a väčšiu
+neistotu v hĺbke. Bežná vetva naopak vyberá snímky s väčším odstupom
+(medián 172,5), pretože ko-viditeľnosť zohľadňuje priestorovú blízkosť
+kamier, nie vzhľad. Tento rozdiel vysvetľuje, prečo samotné zníženie
+počtu párov nie je automaticky zrýchlením bez straty kvality.
+
+\section{Meranie efektívnosti}
+
+\subsection{Počet párov}
+
+Počet párov je najjednoduchšia miera efektívnosti, pretože priamo určuje
+počet volaní párovača. Na 858 snímkach sa počet znížil z 367\,653 na
+4\,331, teda o 98,8\,\%. Na 172 snímkach bežnej vetvy sa použilo 860
+párov namiesto 14\,706, teda 5,85\,\%. Tieto čísla nie sú priamo
+porovnateľné, pretože ide o rôzne dátové sady a rôzne metódy výberu.
+Tabuľka~\ref{tab:pairs} ich preto uvádza oddelene a s poznámkou.
+Grafické porovnanie v logaritmickej mierke je na
+obrázku~\ref{fig:pair-counts}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/pair_counts.png}
+    \caption{Počet párov potrebných pre SfM pri úplnom párovaní a pri
+    výbere. Os y má logaritmickú mierku; sivé stĺpce sú úplné párovanie,
+    farebné stĺpce sú výber.}
+    \label{fig:pair-counts}
+\end{figure}
+
+\subsection{Čas}
+
+Log z 2026-11-04 pre bežnú vetvu na 172 snímkach a 860 pároch obsahuje
+čas extrakcie SuperPoint 5 s a čas párovania SuperGlue 63 s.
+Triangulácia sa začala o 15:45:25, ale ďalší záznam už nie je, takže
+čas triangulácie nie je známy. Pre maskovú vetvu sa časovanie
+nezaznamenalo vôbec: pycolmap vypisuje priebeh na štandardný výstup, ale
+run.log neobsahuje časové značky. Preto nemožno tvrdiť, že masková vetva
+je rýchlejšia; možno tvrdiť iba to, že má menej párov. Meranie času je
+uvedené v \texttt{TODO.md} ako otvorená úloha.
+
+\subsection{Úspora pamäte a obmedzenie GPU}
+
+DINOv2 a SuperPoint sa nespúšťali v tom istom procese súčasne.
+Masková vetva používa pycolmap na CPU, takže GPU zaťažuje iba
+extrakciou DINOv2 embeddingov. Presnú špičku pamäte sa nepodarilo
+zmerať, pretože nebola zaznamenaná. Toto obmedzenie je
+relevantné pre reprodukciu: na menšej karte nemusí ísť o rýchlosť, ale
+o to, či beh vôbec prebehne.
+
+\section{Vlastná sada \texttt{my\_object2}}
+
+Zberač vytvoril 759 vzoriek z 881 video snímok. Každá vzorka má výrez
+512$\times$512, maticu kamery, polohu a projekciu boxu. Surové súbory
+\texttt{Frames.txt} a \texttt{ARposes.txt} majú 881 riadkov, čo
+zodpovedá video snímkam. Box je kocka 200$\times$200$\times$200 mm.
+Sada nebola v skúmanom stave repozitára skopírovaná do
+\texttt{OnePose/data/demo/}, preto sa v ňom nenachádza žiadny výsledok
+inferencie. Autor uvádza, že sada bola po auguste spustená a výsledky
+boli nestabilné, najmä pri rozmazaní alebo strate objektu. Keďže k tomu
+neexistuje artefakt v repozitári, práca to uvádza ako pozorovanie autora
+a nie ako zmeraný výsledok. \todo{Doplniť výsledok alebo odkaz na beh
+\texttt{my\_object2}, ak existuje.} Ako možné vysvetlenie sa v
+kapitole~\ref{chap:navrh} uvádza nekonzistencia indexov
+\texttt{reproj\_box/}; ide o hypotézu, ktorá sa má overiť.
+
+\section{Zhrnutie experimentov}
+
+Tabuľka~\ref{tab:status} zhŕňa, čo bolo spustené a čo z toho vyplýva.
+Dôležité je, že „prebehlo“ neznamená „vyhodnotené“. Väčšina nových
+komponentov má dôkaz o tom, že sa spustili a vytvorili výstup, ale iba
+oficiálna vzorka má kvantitatívnu presnosť.
+
+\input{tables/tab_status.tex}

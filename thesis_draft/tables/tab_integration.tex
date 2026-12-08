@@ -1,0 +1,22 @@
+% Zdroj: audit/A6, A7 a run.py.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{5.2cm}p{3.2cm}p{5.6cm}@{}}
+\toprule
+Komponent & Stav & Poznámka \\
+\midrule
+Výber párov DINOv2 & hotový & 4\,331 párov pre 858 snímok \\
+Rekonštrukcia pycolmap & hotová & 858 kamier, 99\,550 bodov \\
+Filtrovanie maskami & hotové & na \texttt{coffee\_mask} by odstránilo 0 bodov \\
+Obnovenie metrickej mierky & chýba & model je v ľubovoľných jednotkách \\
+Extrakcia SuperPoint pre maskovú vetvu & chýba & nevzniká \texttt{feats-superpoint.h5} \\
+Anotácie \texttt{anno/*} & chýbajú & inferencia ich vyžaduje \\
+Inferencia nad maskovou vetvou & nie je možná & chýba vstup pre \texttt{inference.py} \\
+\bottomrule
+\end{tabular}
+\caption{Stav integrácie maskovej vetvy. „Hotové“ znamená, že kód
+existuje a bol spustený na dátach; neznamená to, že výsledok je
+použiteľný na inferenciu.}
+\label{tab:integration}
+\end{table}

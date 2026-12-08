@@ -1,0 +1,111 @@
+% ============================================================
+% Kapitola 7 -- Záver a ďalšia práca
+% ============================================================
+
+\chapter{Záver a ďalšia práca}
+\label{chap:zaver}
+
+Práca sa venovala efektívnemu párovaniu 2D--3D lokálnych príznakov v
+systéme OnePose. Východiskom bol pôvodný systém, ktorý odhaduje 6D
+polohu objektu bez CAD modelu, ale je tesne previazaný s prostredím
+Apple a so známymi polohami kamier. Namiesto návrhu nového modelu
+párovania sa práca sústredila na päť praktických otázok: či je možné
+systém spustiť v súčasnom prostredí, či je možné získať vstupné dáta bez
+iOS zariadenia, či je možné vybrať páry lacnejšie ako pomocou známych
+pôz, či je možné obmedziť 3D model na objekt pomocou segmentačných
+masiek a či je možné výsledky vyhodnotiť a pomenovať ich obmedzenia.
+
+Prvý cieľ sa podarilo splniť. Kód bol portovaný do Pythonu 3.12 a
+súčasného PyTorch, boli opravené nekompatibilné volania a referenčný
+beh na oficiálnej vzorke dosiahol CMD 0,8399 / 0,9484 / 0,9644 na 562
+snímkach. Tento výsledok je kontrolou regresie, nie dôkazom
+zovšeobecnenia, pretože ide o jednu sekvenciu a o objekt, ktorý bol
+súčasťou vývoja OnePose.
+
+Druhý cieľ sa podarilo splniť na úrovni nástroja. Vznikol zberač, ktorý
+z videa a ArUco dosky vytvorí polohy kamier a 3D box v tvare, ktorý
+OnePose očakáva. Na sade \texttt{my\_object2} vytvoril 759 vzoriek z
+881 snímok a kocku 200 mm. Matematika súradnicových transformácií je
+odvodená a konzistentná s parserom. Chýba však vyhodnotenie end-to-end;
+sada nebola v skúmanom stave repozitára integrovaná do OnePose a
+neexistuje pre ňu výsledok inferencie.
+
+Tretí cieľ sa podarilo splniť merateľne. Výber párov pomocou DINOv2
+znížil počet párov na 858 snímkach z 367\,653 na 4\,331, teda na
+1,18\,\%. Zároveň sa ukázalo, že vybrané páry sú prevažne susedné
+snímky: medián rozdielu indexov je 4 a 77,4\,\% párov má rozdiel
+najviac 15. Samotné zníženie počtu párov preto nemožno stotožňovať so
+zrýchlením bez straty kvality. Globálny deskriptor hodnotí vzhľad, nie
+geometrickú prekrytosť, a centrovaný výrez 224 pixlov vidí iba časť
+plnorozlíšenej snímky.
+
+Štvrtý cieľ zostal na úrovni prototypu. Masky SAM3 sú vizuálne presné a
+pokrývajú objekt, ale pravidlo „aspoň raz v maske“ by na 858 snímkach
+neodstránilo žiadny bod, pretože všetkých 99\,550 bodov bolo aspoň raz
+v objekte. Prísnejšie pravidlá by mali väčší efekt, ale neboli
+implementované ani overené. Navyše masková vetva nevytvára anotácie
+\texttt{anno/*} a nemá metrickú mierku, takže ju nemožno použiť na
+inferenciu. Tento výsledok je negatívny, ale užitočný: ukazuje, že
+kvalitná maska sama o sebe nestačí a že rozhodujúce je pravidlo, ktoré
+z masky robí rozhodnutie o 3D bode.
+
+Piaty cieľ, teda vyhodnotenie a pomenovanie obmedzení, viedol k
+niekoľkým konkrétnym zisteniam. Vyhodnotenie \texttt{test\_coffee}
+vrátilo \texttt{nan} preto, že \texttt{inference.py} hľadal adresár
+\texttt{color/}, ktorý v testovacej sekvencii neexistuje, a nie preto,
+že by zlyhalo PnP alebo mierka. Masková vetva naopak zostala bez
+anotácií, a preto sa nedá vyhodnotiť vôbec. Integrácia príznakov XFeat,
+ktorá bola súčasťou pôvodného plánu, v repozitári neexistuje a v práci
+sa neuvádza ako vykonaná.
+
+Z týchto zistení vyplýva niekoľko konkrétnych úloh pre ďalšiu prácu.
+Zoradené sú podľa toho, čo najviac odblokuje ďalší postup.
+
+\begin{enumerate}
+    \item \textbf{Doplniť anotácie pre maskovú vetvu.} Rozhodnúť, či sa
+    použije rovnaké rozhranie ako v bežnej vetve
+    (\texttt{feats-superpoint.h5} a \texttt{anno/*}), alebo samostatný
+    skript, ktorý vytvorí 2D--3D páry priamo z filtrovaného modelu.
+    Bez tohto kroku nemožno maskovú vetvu vôbec vyhodnotiť.
+
+    \item \textbf{Obnoviť metrickú mierku.} Využiť ArUco dosku alebo
+    známy 3D box na podobnostnú transformáciu modelu. Tento krok je
+    nevyhnutný pre PnP s parametrom \texttt{scale=1000} a pre CMD v
+    centimetroch.
+
+    \item \textbf{Overiť pravidlá filtrovania.} Porovnať „aspoň raz“,
+    „väčšina“ a „vždy“ na rovnakom modeli a zmerať nielen počet
+    zachovaných bodov, ale aj presnosť výslednej polohy. Doplniť
+    ošetrenie prázdnych masiek a overiť formát 0/1 pri nových dátach.
+
+    \item \textbf{Zosymetriť výber párov a zlepšiť rozmanitosť.} Zvážiť
+    obojsmerný top-$k$, penalizáciu príliš blízkych snímok alebo
+    kombináciu globálneho deskriptora s lacnou geometrickou kontrolou.
+    Zmerať, koľko párov sa stratí súčasným smerovým výberom.
+
+    \item \textbf{Dokončiť vyhodnotenie vlastných dát.} Opraviť postup
+    pre \texttt{test\_coffee} tak, aby sa používal správny skript a
+    správny adresár, a doplniť referenčné polohy aspoň pre malú časť
+    snímok. Integrovať \texttt{my\_object2} do OnePose a overiť
+    hypotézu o nekonzistentných indexoch \texttt{reproj\_box/}.
+
+    \item \textbf{Zvážiť XFeat alebo LightGlue.} Ak zostávajú v rozsahu
+    práce, integrovať ich ako náhradu SuperPoint/SuperGlue a zmerať
+    presnosť aj čas na rovnakej sade. Bez implementácie a merania nemá
+    zmysel tvrdiť, že sú efektívnejšie v tomto konkrétnom reťazci.
+
+    \item \textbf{Uzamknúť prostredie.} Doplniť \texttt{pycolmap} do
+    závislostí, odstrániť zastaraný pin projektu v
+    \texttt{requirements\_locked.txt} a zjednotiť
+    \texttt{opencv-python} s headless variantom.
+\end{enumerate}
+
+Prínos práce teda nie je v tom, že by priniesla hotový a zrýchlený
+systém. Je v tom, že overila, ktoré časti pôvodného OnePose sa dajú
+nahradiť a za akých podmienok, a že pomenovala konkrétne prekážky, ktoré
+bránia dokončeniu. Modernizované prostredie a referenčný beh sú pevným
+základom. Zberač dát a výber párov sú funkčné komponenty s jasne
+merateľnými vlastnosťami. Masková vetva je prototyp, ktorý ukazuje
+smer, ale ešte nie je použiteľná ako náhrada bežnej vetvy. Práca preto
+zámerne nekončí tvrdením o všeobecnej efektívnosti, ale konkrétnym
+zoznamom krokov, ktoré treba vykonať, aby sa také tvrdenie dalo podložiť.

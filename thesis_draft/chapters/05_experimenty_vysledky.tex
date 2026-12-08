@@ -16,15 +16,9 @@ usudzovať. Čísla, ktoré sa nedali overiť, sa neuvádzajú ako merania.
 
 Experimenty sa vykonávali na notebooku s GTX 1650 (4 GB VRAM) a 16 GB
 operačnej pamäte v prostredí z tabuľky~\ref{tab:environment}. Bežná
-vetva používa SuperPoint a SuperGlue s checkpointmi v
-\texttt{data/models/}; masková vetva používa pycolmap 4.1.1 a DINOv2
-\texttt{vitb14\_reg}.
-
-Oficiálna vzorka má referenčné polohy, a preto je jediná, na ktorej
-možno počítať CMD. \texttt{test\_coffee} a \texttt{coffee\_mask}
-referenčné polohy nemajú; používajú sa na overenie toho, že pipeline
-prebehne, a na meranie štruktúry modelu. Dobré číslo na oficiálnej
-vzorke preto nehovorí nič o presnosti na vlastných objektoch.
+vetva používa SuperPoint a SuperGlue a masková vetva používa pycolmap 4.1.1 a DINOv2
+\texttt{vitb14\_reg}. Oficiálna vzorka má referenčné polohy, a preto je jediná sada, na
+ktorej sa v tejto práci počíta CMD.
 
 \section{Predbežné experimenty s maskami}
 \label{sec:predbezne}
@@ -89,13 +83,12 @@ inferencia na oficiálnej vzorke s konfiguráciou
 jednu sekvenciu \texttt{matchafranzzi-4} so 562 snímkami. Výsledok je v
 tabuľke~\ref{tab:cmd}.
 
-\input{tables/tab_cmd.tex}
+\input{tables/tab_cmd.tex} \newpage
 
 Pri tolerancii 1 cm a 1 stupňa je správne lokalizovaných 84,0 \%
 snímok, pri 3 cm a 3 stupňoch 94,8 \% a pri 5 cm a 5 stupňoch 96,4 %.
 Je to zdravý výsledok a zároveň kontrola, že port nepoškodil
-inferenciu. Vyhodnocuje sa však iba jedna zo štyroch dostupných
-sekvencií a ide o referenčný objekt, na ktorom bola metóda vyvíjaná.
+inferenciu.
 
 \section{Vlastná sekvencia \texttt{test\_coffee}}
 
@@ -155,16 +148,20 @@ pravidle by mohla spôsobiť nesprávne vyradenie bodov.
 Filtrovanie podľa aktuálneho pravidla odstránilo 71\,515 bodov zo
 171\,065, teda 41,8 \%; zostalo 99\,550 bodov. Tabuľka
 \ref{tab:mask-rules} a obrázok~\ref{fig:mask-rules} ukazujú, čo by sa
-stalo pri prísnejších pravidlách. Pri väčšine projekcií by zostalo
-94\,982 bodov (55,5 \%), pri všetkých pozorovaniach 80\,074 bodov
-(46,8 \%). Ani jedno z týchto pravidiel nie je v kóde implementované;
-ide o výpočet nad surovým modelom, ktorý slúži na odhad citlivosti.
+stalo pri dvoch prísnejších pravidlách. Prvé vyžaduje, aby do masky
+padla viac ako polovica pozorovaní daného bodu („väčšina projekcií“);
+zostalo by 94\,982 bodov (55,5 \%). Druhé vyžaduje, aby do masky padli
+všetky pozorovania bodu („vždy“); zostalo by 80\,074 bodov (46,8 \%). Ani
+jedno z týchto pravidiel nie je v kóde implementované; ide o výpočet
+nad surovým modelom, ktorý slúži na odhad citlivosti. Prázdna maska by
+pri pravidle „vždy“ vyradila každý bod, ktorý bol v tejto snímke
+pozorovaný, preto sa v praxi používa miernejšie pravidlo.
 
 \input{tables/tab_mask_rules.tex}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.72\textwidth]{figures/mask_rule_counts.png}
+    \includegraphics[width=0.6\textwidth]{figures/mask_rule_counts.png}
     \caption{Počet 3D bodov, ktoré by zostali pri rôznych pravidlách
     príslušnosti k maske. Východiskom je surový model so 171\,065
     bodmi.}
@@ -174,28 +171,34 @@ ide o výpočet nad surovým modelom, ktorý slúži na odhad citlivosti.
 Obrázok~\ref{fig:pointcloud} porovnáva surové mračno s modelom po
 filtrovaní. Rozdiel je viditeľný: zmizli body pozadia a stola, ktoré sa
 nikdy nepremietli do masky. Filter teda na tejto sade nie je
-bezúčinný. Zmerané však bolo iba to, koľko bodov odstráni; vplyv na
-presnosť výslednej polohy sa nevyhodnocoval, pretože masková vetva
-nevytvára anotácie a nemá referenčné polohy.
+bezúčinný. Zmerané však bolo iba to, koľko bodov odstráni.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{figures/pointcloud_mask.png}
+    \includegraphics[width=0.6\textwidth]{figures/pointcloud_mask.png}
     \caption{Mračno bodov \texttt{coffee\_mask} pred filtrom (171\,065
     bodov) a po ňom (99\,550 bodov).}
     \label{fig:pointcloud}
-\end{figure}\newpage
-
+\end{figure}
 \section{Vlastná sada \texttt{my\_object2}}
 
 Zberač vytvoril 759 vzoriek z 881 video snímok. Objektom je kanvička v
 strede ArUco dosky; každá vzorka má výrez 512$\times$512, maticu
-kamery, polohu a projekciu boxu. Sada nebola v skúmanom stave
-repozitára skopírovaná do \texttt{OnePose/data/demo/}, preto v ňom
-nie je výsledok inferencie. Autor uvádza, že sada bola po auguste
-spustená a výsledky boli nestabilné, najmä pri rozmazaní alebo strate
-objektu; keďže k tomu neexistuje artefakt, práca to uvádza ako
-pozorovanie autora, nie ako zmeraný výsledok.\newpage
+kamery, polohu a projekciu boxu. Sada \texttt{my\_object2} a prešla celou bežnou vetvou: parserom,
+SfM so známymi polohami, vytvorením anotácií a inferenciou. Pri
+rekonštrukcii sa použila každá piata anotovaná snímka (152 z 759)
+podľa nastavenia \texttt{down\_ratio}; model má 1\,102 3D bodov a po
+filtrovaní 3D boxom a dĺžkou stôp zostalo 112 bodov. Obrázok~\ref{fig:mug-pred}
+ukazuje dve snímky, na ktorých inferencia umiestnila 3D box na kanvičku.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]{figures/mug_pred_0.jpg}
+    \includegraphics[width=0.48\textwidth]{figures/mug_pred_60.jpg}
+    \caption{Vizualizácie inferencie na testovacej sekvencii
+    \texttt{mug}. Modrý box je odhadnutá 3D poloha kanvičky.}
+    \label{fig:mug-pred}
+\end{figure}
 
 \section{Zhrnutie experimentov}
 

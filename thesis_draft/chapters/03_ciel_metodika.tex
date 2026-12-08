@@ -5,8 +5,7 @@
 \chapter{Rozsah práce a metodika}
 \label{chap:ciel}
 
-Táto práca je správou o rozpracovanom riešení, nie finálnou verziou
-diplomovej práce. Opisuje, ktoré časti pôvodného systému OnePose sa
+Táto práca je správou o rozpracovanom riešení a opisuje, ktoré časti pôvodného systému OnePose sa
 podarilo oživiť, ktoré experimenty sa skúsili a čo z nich zatiaľ
 vyplýva. Rozsah zodpovedá približne polovici plánovanej práce; viaceré
 časti sú preto prototypmi alebo experimentmi, ktorých výsledok ešte
@@ -70,8 +69,10 @@ referenčných hodnôt (tabuľka~\ref{tab:datasets}).
     filtrovanie.
     \item \textbf{\texttt{my\_object2}} je vlastná sada vytvorená
     zberačom s ArUco doskou. Objektom je kanvička umiestnená v strede
-    dosky. Sada má 759 vzoriek z 881 video snímok a do OnePose nebola
-    integrovaná.
+    dosky. Sada má 759 vzoriek z 881 video snímok; anotovaná časť má
+    759 snímok a po spracovaní na každú piatu snímku 152 z nich
+    vstúpilo do rekonštrukcie. Testovacia časť má 126 snímok a nemá
+    referenčné polohy. Sada bola spracovaná bežnou vetvou OnePose.
 \end{itemize}
 
 \input{tables/tab_datasets.tex}

@@ -86,7 +86,7 @@ Pôvodný repozitár bol napísaný pre Python 3.7 a PyTorch 1.8 z roku
 2021. V takom prostredí sa už nedajú nainštalovať závislosti ani
 ovládače pre novšie grafické karty, takže prvým krokom nebolo meniť
 algoritmy, ale dostať kód do spustiteľného stavu. Prostredie sa
-vytvorilo v Anaconda ako conda prostredie \texttt{onepose312}; PyTorch
+vytvorilo v Anaconda ako conda prostredie; PyTorch
 s CUDA sa inštaloval samostatne a zvyšok závislostí sa zapísal do
 projektového súboru.
 
@@ -98,6 +98,13 @@ OpenCV; vyriešil ho headless balík a nastavenie platformy. Po týchto
 opravách sa podarilo spustiť extrakciu príznakov, párovanie aj
 inferenciu na oficiálnej vzorke. Výsledok je uvedený v
 kapitole~\ref{chap:vysledky}.
+
+Upravovať sa nemusel iba hlavný balík OnePose. Modul
+sledovania používa podprojekt \texttt{OnePose/DeepLM}, teda CUDA
+rozšírenie pre bundle adjustment metódu. Jeho pôvodná verzia predpokladala
+staršie CMake a staré rozhranie PyTorch, takže sa so súčasným
+prostredím nedala skompilovať. Podprojekt sa preto upravil pre súčasné
+CMake, C++ a PyTorch a doplnilo sa jeho balenie cez \texttt{pyproject.toml}.
 
 
 \section{Zber vlastných dát pomocou ArUco dosky}
@@ -122,10 +129,11 @@ jej stredu. Vytvorená sada \texttt{my\_object2} obsahuje kanvičku,
 majú rovnakú štruktúru ako vstup z iOS, takže ich parser dokáže
 spracovať bez úprav.
 
-Zberač je mechanicky funkčný, ale do maskovej vetvy sa neintegroval.
-Jeho úlohou bolo overiť, či sa pôvodná vetva dá rozbehnúť bez Apple
-zariadenia. Výstupy sú v milimetroch, kým oficiálne dáta OnePose sú v
-metroch; pri prípadnom vyhodnotení by ich bolo treba prepočítať.
+Zberač sa overil na celej bežnej vetve, nielen na úrovni exportu.
+Anotovaná sekvencia kanvičky prešla parserom, rekonštrukciou so známymi
+polohami aj vytvorením anotácií a na samostatnej testovacej sekvencii sa
+spustila inferencia. Do maskovej vetvy sa nezapojil, pretože tá polohy
+kamier nepoužíva.
 
 \section{Generovanie masiek objektu pomocou SAM3}
 \label{sec:sam3}
@@ -142,7 +150,7 @@ všetkých 858 plnorozlíšených snímkach. Výstupom je binárna maska s
 hodnotami 0 a 1, ktorá má rovnaké rozlíšenie a orientáciu ako snímka.
 Masky sa neukladali do repozitára ako trénované dáta; sú iba
 medzivýsledkom pre filtrovanie. Kvalita je dostatočná na to, aby maska
-kopírovala obrys nádoby, ale nie je dokonalá: jedna snímka má prázdnu
+kopírovala obrys nádoby, ale nie je dokonalá: niketory snimky majú prázdnu
 masku, čo je ojedinelé zlyhanie modelu.
 
 \section{Výber párov obrázkov pomocou DINOv2}
@@ -162,8 +170,11 @@ celkový vzhľad snímky, nie geometrickú prekrytosť. Pri sekvenčnom videu
 sú si susedné snímky vizuálne najpodobnejšie, takže výber sa zvrhne na
 krátke časové okno. To je lacné, ale na trianguláciu málo užitočné.
 Prirodzenou lacnejšou alternatívou by bolo pevné okno niekoľkých
-susedných snímok (napríklad 5–10). Také okno by bolo treba porovnať s
-DINOv2; v tejto fáze sa to nestihlo.
+susedných snímok (napríklad 10–15). Také okno by bolo treba porovnať s
+DINOv2; v tejto fáze sa to nerobilo. Ani náhrada SuperPointu a SuperGlue
+extraktorom XFeat sa v práci nerealizovala, pretože by si vyžiadala
+pretrénovanie modelu GATsSPG; dôvod je opísaný v
+kapitole~\ref{chap:diskusia}.
 
 \section{Rekonštrukcia bez známych pôz}
 \label{sec:pycolmap}
@@ -171,9 +182,11 @@ DINOv2; v tejto fáze sa to nestihlo.
 Ak polohy kamier nie sú známe, musí sa rekonštrukcia vyriešiť
 inkrementálnym SfM. Knižnica pycolmap poskytuje Python rozhranie k
 COLMAP-u: extrahuje príznaky, spáruje vybrané dvojice a postupne
-registruje snímky do rastúceho modelu. V maskovej vetve nahrádza
-kombináciu extrakcie príznakov, párovania, prázdneho modelu a
-triangulácie, ktorú používa pôvodná vetva.
+registruje snímky do rastúceho modelu. V tomto stave používa pycolmap
+predvolený SIFT extraktor; SuperPoint a SuperGlue sa v
+tejto vetve nepoužívajú. V maskovej vetve pycolmap nahrádza kombináciu
+extrakcie príznakov, párovania, prázdneho modelu a triangulácie, ktorú
+používa pôvodná vetva.
 
 Na 858 snímkach sa zaregistrovali všetky kamery a vznikol model so
 171\,065 bodmi. Každá snímka má vlastnú kameru, pretože sa nezdieľali
@@ -189,8 +202,7 @@ presnejšia: pre každé 2D pozorovanie sa zistí, či padlo do masky
 objektu, a každý 3D bod dostane počet hlasov. Bod, ktorý nebol v maske
 ani raz, sa odstráni; bod, ktorý bol v maske aspoň raz, zostane.
 
-Toto pravidlo je mierne, ale na rozdiel od pôvodného podozrenia nie je
-neúčinné. Na surovom modeli so 171\,065 bodmi odstránilo 71\,515 bodov,
+Na surovom modeli so 171\,065 bodmi odstránilo 71\,515 bodov,
 teda 41,8\,\%; zostalo 99\,550 bodov.
 
 Masky sa aplikujú až po SfM zámerne. Keby sa použili pri extrakcii

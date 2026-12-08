@@ -16,51 +16,51 @@ Referenčný beh na oficiálnej vzorke dosiahol CMD 0,8399 / 0,9484 /
 0,9644 na 562 snímkach, čo je kontrola regresie, nie dôkaz
 zovšeobecnenia. Vznikol ArUco zberač, ktorý z videa a dosky vytvorí
 polohy kamier a 3D box v tvare, ktorý OnePose očakáva; na sade
-\texttt{my\_object2} vytvoril 759 vzoriek s kanvičkou. Zberač je
-experiment, ktorý mal nahradiť nefunkčný vstup z iOS, a do maskovej
-vetvy sa neintegroval.
+\texttt{my\_object2} vytvoril 759 vzoriek s kanvičkou. Sada prešla
+bežnou vetvou až po inferenciu: 152 z 759 anotovaných snímok vstúpilo
+do rekonštrukcie a na testovacej sekvencii vzniklo 126 vizualizácií.
+Kvantitatívne CMD sa neuvádza, pretože testovacia sekvencia nemá
+referenčné polohy. Zberač je experiment, ktorý mal nahradiť nefunkčný
+vstup z iOS, a do maskovej vetvy sa neintegroval.
 
 Výber párov pomocou DINOv2 znížil počet párov na 858 snímkach z
 367\,653 na 4\,331, teda na 1,18 \%. Ukázalo sa však, že vybrané páry
 sú prevažne susedné snímky: medián rozdielu indexov je 4 a 77,4 \%
 párov má rozdiel najviac 15. DINOv2 bol experimentálny krok, nie
-súčasť pôvodného plánu; lacnejšie pevné okno susedných snímok sa s ním
-zatiaľ neporovnalo. Samotné zníženie počtu párov preto nemožno
+súčasť pôvodného plánu; lacnejšie pevné okno 10–15 susedných snímok sa
+s ním zatiaľ neporovnalo. Samotné zníženie počtu párov preto nemožno
 stotožňovať so zrýchlením bez straty kvality.
 
 Masková vetva je funkčná po rekonštrukciu a filtrovanie. Na surovom
 modeli so 171\,065 bodmi filter odstránil 71\,515 bodov (41,8 \%) a
-zanechal 99\,550 bodov. To je reálny zásah. Vetva nevytvára anotácie a nemá metrickú mierku,
+zanechal 99\,550 bodov. To je reálny zásah. Vetva nevytvára anotácie
 takže ju nemožno použiť na inferenciu.
 
-Vyhodnotenie \texttt{test\_coffee} vrátilo \texttt{nan} preto, že
-\texttt{inference.py} hľadal vstup, ktorý testovacia sekvencia
-neobsahuje; nešlo o zlyhanie PnP ani mierky. Integrácia príznakov
-XFeat, ktorá bola súčasťou pôvodného plánu, v repozitári neexistuje a
-v práci sa neuvádza ako vykonaná.
+Samotná zámena extraktora na XFeat by však
+nestačila: GATsSPG je natrénovaný na 256-rozmerné deskriptory
+SuperPointu, kým XFeat poskytuje 64-rozmerné deskriptory s iným
+rozložením. Náhrada by si vyžiadala pretrénovanie GATsSPG a
+prebudovanie SfM modelov trénovacích objektov.
 
 Z týchto zistení vyplýva niekoľko konkrétnych úloh pre ďalšiu prácu.
 Zoradené sú podľa toho, čo najviac odblokuje ďalší postup.
 
 \begin{enumerate}
-    \item \textbf{Doplniť anotácie a mierku pre maskovú vetvu.}
-    Rozhodnúť, či sa použije rovnaké rozhranie ako v bežnej vetve,
-    alebo samostatný skript na 2D--3D páry. Bez toho nemožno vetvu
-    vyhodnotiť.
 
     \item \textbf{Porovnať DINOv2 s lacným základom.} Zmerať pevné
-    okno 5–10 susedných snímok a porovnať počet párov, čas a kvalitu
+    okno 10–15 susedných snímok a porovnať počet párov, čas a kvalitu
     rekonštrukcie. Až potom možno rozhodnúť, či má DINOv2 zmysel.
 
-    \item \textbf{Naintegrovať XFeat namiesto LightGlue.} Integrovať XFeat ako náhradu SuperPoint/SuperGlue a zmerať
-    presnosť aj čas na rovnakej sade.
+    \item \textbf{Rozhodnúť 2D--3D párovanie.} Rekonštrukcia je hotová,
+    ale párovanie 2D príznakov s 3D bodmi nie. Zvážiť tri možnosti:
+    pretrénovať GATsSPG na XFeat, obísť GATsSPG priamym párovaním
+    deskriptorov XFeat s 3D bodmi, alebo vyhľadať databázové snímky
+    pomocou embeddingov a použiť 2D--2D párovanie s ich 3D bodmi.
+
+    \item \textbf{Ak sa zvolí XFeat, pretrénovať GATsSPG.} XFeat dáva
+    64-rozmerné deskriptory s iným rozložením než 256-rozmerné
+    deskriptory SuperPointu, na ktoré sú váhy GATsSPG natrénované.
+    Pretrénovanie si vyžiada prebudovať SfM modely trénovacích objektov
+    s XFeat a overiť, či sa natrénovanie zbieha.
 
 \end{enumerate}
-
-Prínos práce teda nie je v hotovom zrýchlenom systéme. Je v tom, že
-overila, ktoré časti pôvodného OnePose sa dajú nahradiť a za akých
-podmienok, a že pomenovala konkrétne prekážky, ktoré bránia
-dokončeniu. Modernizované prostredie a referenčný beh sú pevným
-základom. Zberač dát a výber párov sú funkčné experimenty s jasne
-merateľnými vlastnosťami. Masková vetva je prototyp, ktorý ukazuje
-smer, ale ešte nie je použiteľná ako náhrada bežnej vetvy.

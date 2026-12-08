@@ -19,9 +19,9 @@ the file/measurement that produced it) or avoided. "Overview" =
 | `coffee_mask` = 10 frames, 45 pairs, 30 KB model | **stale** | 858 images, 4 331 pairs, 171 065 raw / 99 550 filtered points |
 | `test_coffee`: 858 annotated frames, 426 test frames | confirmed | measured file counts |
 | `test_coffee`: 425 `pred_vis` | confirmed | 425 files in `test_coffee-test/pred_vis/` |
-| `my_object2` was never run through OnePose | **disputed** | author says it was run after August with unstable results; no artefact in repo |
+| `my_object2` was never run through OnePose | **stale** | `data/demo/mug/` exists: annotation, SfM model, 126 `pred_vis` |
 | `my_object2`: 759 samples / 881 frames, object is a mug | confirmed | measured; author statement |
-| `my_object2` was not copied into `data/demo/` | confirmed | only `coffee_mask`, `test_coffee` exist |
+| `my_object2` was not copied into `data/demo/` | **stale** | `data/demo/mug/mug-annotate`, `mug-test`, `sfm_model` exist |
 
 ## Mask pipeline
 
@@ -91,3 +91,28 @@ All from `thesis_draft/tables/measurements.json` (produced by
 |---|---|---|
 | Collector outputs use the same units as official OnePose | **wrong** | `my_object2/Box.txt` extents 200 (mm), poses ~10³; official data ~0.1–0.3 (m) |
 | Integrating `my_object2` without unit conversion is ready for CMD | **not demonstrated** | PnP `scale=1000` and CMD `*100` assume metres; mm data would give CMD 10× larger |
+
+## Custom object `mug` / `my_object2`
+
+| claim | verdict | evidence |
+|---|---|---|
+| Annotated sequence has 759 usable frames, test sequence 126 frames | confirmed | file counts `mug-annotate/color`, `mug-test/color_full` |
+| Known-pose SfM used 152 of 759 annotated frames | confirmed | `sfm_empty`/`sfm_ws/model` contain frames 0,5,10,…,755; config `down_ratio: 5` (not a detection failure) |
+| SfM model before box/track filtering | confirmed | 1 102 3D points (`pycolmap` on `sfm_ws/model`) |
+| Annotations after filtering | confirmed | 112 keypoints3d in `anno_3d_collect.npz` |
+| Test inference produced 126 `pred_vis` | confirmed | file count in `mug-test/pred_vis` |
+| Test sequence has reference poses | **wrong** | `mug-test` has no `poses/`; `Frames.txt` borrowed from annotated (author statement) |
+| Pilot CMD on annotated sequence 0.0277 / 0.1120 / 0.1765 | confirmed (pilot, not used in text) | `inference.py` on 759 frames, 2026-12-08, mm→m conversion; 152 frames were in the SfM, so this is not a clean benchmark |
+| `mug-test` `Frames.txt` is a valid test metadata | **wrong** | copied from `mug-annotate` only to smoke-test the pipeline (author statement) |
+
+## Implementation / future work
+
+| claim | verdict | evidence |
+|---|---|---|
+| DeepLM fork was altered for modern PyTorch/CUDA | confirmed | `git diff a5536cb..HEAD` in `DeepLM/`: CMake ≥3.15, C++17, `data_ptr<T>()`, `torch_python`, scikit-build-core, RPATH |
+| DeepLM is needed only by the tracking module | confirmed | `src/tracker/ba_tracker.py:4` imports `DeepLM.TorchLM.solver` |
+| Mask-branch SfM uses SIFT | confirmed | `pycolmap.extract_features` / `match_image_pairs` defaults in `colmap_reconstruction.py` |
+| XFeat can directly replace SuperPoint without retraining GAT | **wrong** | GATsSPG trained on 256-d SuperPoint descriptors; XFeat gives 64-d descriptors (author statement) |
+| XFeat retraining requires rebuilding SfM models for all training objects | confirmed (author statement) | no XFeat code in repo; retraining pipeline not built |
+| Cheap pair-selection baseline is a fixed 10–15 frame window | author statement | replaces the earlier 5–10 note |
+| 2D–3D matching is the open blocker; three options considered | author statement | mask SfM reaches filtered model; no `anno/` or inference path |

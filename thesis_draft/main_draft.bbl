@@ -348,60 +348,6 @@
       \field{pages}{4938\bibrangedash 4947}
       \range{pages}{10}
     \endentry
-    \entry{he2022oneposeplusplus}{inproceedings}{}{}
-      \name{author}{6}{}{%
-        {{hash=4dee387591619b865a34e50caa4e753c}{%
-           family={He},
-           familyi={H\bibinitperiod},
-           given={Xingyi},
-           giveni={X\bibinitperiod}}}%
-        {{hash=4fc7ae9932207ed9a614716dc9d793e9}{%
-           family={Sun},
-           familyi={S\bibinitperiod},
-           given={Jiaming},
-           giveni={J\bibinitperiod}}}%
-        {{hash=56c31b9e2fe4b89c41c2650c3f422809}{%
-           family={Wang},
-           familyi={W\bibinitperiod},
-           given={Yuang},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=977b16f1d0eb33f2722445956333a999}{%
-           family={Huang},
-           familyi={H\bibinitperiod},
-           given={Di},
-           giveni={D\bibinitperiod}}}%
-        {{hash=c384a68d4495c23c2753e5bbbad04be0}{%
-           family={Bao},
-           familyi={B\bibinitperiod},
-           given={Hujun},
-           giveni={H\bibinitperiod}}}%
-        {{hash=be8a2554d7774ac70de3e36b1251df1a}{%
-           family={Zhou},
-           familyi={Z\bibinitperiod},
-           given={Xiaowei},
-           giveni={X\bibinitperiod}}}%
-      }
-      \strng{namehash}{a308c8a73831b3036ce4e16d2dcc1752}
-      \strng{fullhash}{95593c95f71345a4f110bb04e72800ac}
-      \strng{fullhashraw}{95593c95f71345a4f110bb04e72800ac}
-      \strng{bibnamehash}{a308c8a73831b3036ce4e16d2dcc1752}
-      \strng{authorbibnamehash}{a308c8a73831b3036ce4e16d2dcc1752}
-      \strng{authornamehash}{a308c8a73831b3036ce4e16d2dcc1752}
-      \strng{authorfullhash}{95593c95f71345a4f110bb04e72800ac}
-      \strng{authorfullhashraw}{95593c95f71345a4f110bb04e72800ac}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Advances in Neural Information Processing Systems 35 (NeurIPS 2022)}
-      \field{title}{{OnePose++}: Keypoint-Free One-Shot Object Pose Estimation Without {CAD} Models}
-      \field{year}{2022}
-      \field{pages}{35103\bibrangedash 35115}
-      \range{pages}{13}
-      \verb{doi}
-      \verb 10.52202/068431-2544
-      \endverb
-    \endentry
     \entry{oquab2023dinov2}{misc}{}{}
       \true{moreauthor}
       \true{morelabelname}
@@ -524,37 +470,6 @@
       \verb https://arxiv.org/abs/2511.16719
       \endverb
     \endentry
-    \entry{zhang2000flexible}{article}{}{}
-      \name{author}{1}{}{%
-        {{hash=bdc0f902bd5651d491e1d2e1f9b442fc}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Zhengyou},
-           giveni={Z\bibinitperiod}}}%
-      }
-      \strng{namehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{fullhash}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{fullhashraw}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{bibnamehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{authorbibnamehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{authornamehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{authorfullhash}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{authorfullhashraw}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
-      \field{number}{11}
-      \field{title}{A Flexible New Technique for Camera Calibration}
-      \field{volume}{22}
-      \field{year}{2000}
-      \field{pages}{1330\bibrangedash 1334}
-      \range{pages}{5}
-      \verb{doi}
-      \verb 10.1109/34.888718
-      \endverb
-    \endentry
     \entry{garrido2014aruco}{article}{}{}
       \name{author}{4}{}{%
         {{hash=44ec790ad0d8d1885f7025ca564916b7}{%
@@ -586,8 +501,8 @@
       \strng{authornamehash}{a0957b64bab4f989b66c12008954b0b0}
       \strng{authorfullhash}{6b32e1bf9c7e7852ddf0c09f63d04590}
       \strng{authorfullhashraw}{6b32e1bf9c7e7852ddf0c09f63d04590}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Pattern Recognition}
@@ -615,8 +530,8 @@
       \strng{authornamehash}{8b36e9207c24c76e6719268e49201d94}
       \strng{authorfullhash}{8b36e9207c24c76e6719268e49201d94}
       \strng{authorfullhashraw}{8b36e9207c24c76e6719268e49201d94}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{note}{Accessed: 2026-04-14}
@@ -647,7 +562,7 @@
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{note}{Použité s modelom DeepSeek V4.1 Flash pri audite kódu a príprave textu; presnú verziu a dátum doplní autor.}
+      \field{note}{Použité s modelom DeepSeek V4.1 Flash pri audite kódu.}
       \field{title}{{OpenCode}: An Open-Source {AI} Coding Agent}
       \field{year}{2026}
       \verb{urlraw}

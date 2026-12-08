@@ -9,12 +9,14 @@ Dátová sada & Snímky & Rozlíšenie & GT & Použitie \\
 Oficiálna vzorka & 562 & -- & áno & CMD, kontrola pipeline \\
 \texttt{test\_coffee} & 858 + 426 & 512$\times$512 / plné & nie & SfM, inferencia \\
 \texttt{coffee\_mask} & 858 & 1440$\times$1920 & nie & masky, pycolmap \\
-\texttt{my\_object2} & 759 / 881 & 512$\times$512 / 4K & nie & zber dát (experiment) \\
+\texttt{my\_object2} & 759 / 126 & 512$\times$512 / 4K & nie & zber, SfM, inferencia \\
 \bottomrule
 \end{tabular}
 \caption{Prehľad dátových sád. Pri \texttt{test\_coffee} je 858
 anotovaných snímok a 426 testovacích snímok; pri \texttt{my\_object2}
-je 759 uložených vzoriek z 881 video snímok. Oficiálna vzorka obsahuje
-štyri sekvencie, ale konfigurácia vyhodnocuje iba jednu z nich.}
+je 759 anotovaných vzoriek a 126 snímok testovacej
+sekvencie. Testovacia sekvencia nemá referenčné polohy. Oficiálna
+vzorka obsahuje štyri sekvencie, ale konfigurácia vyhodnocuje iba jednu
+z nich.}
 \label{tab:datasets}
 \end{table}

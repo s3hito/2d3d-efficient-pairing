@@ -17,7 +17,11 @@ pip install pycolmap==4.1.1
 \end{verbatim}
 
 Checkpointy patria do \texttt{data/models/}. Prvý beh DINOv2 potrebuje
-sieť alebo cache pre \texttt{torch.hub}.
+sieť alebo cache pre \texttt{torch.hub}. Pre modul sledovania treba
+zostaviť aj podprojekt \texttt{DeepLM/}:
+\begin{verbatim}
+pip install -e ./DeepLM/ --no-build-isolation
+\end{verbatim}
 
 \paragraph{Dátová štruktúra.}
 Pre každý objekt sa očakáva adresár

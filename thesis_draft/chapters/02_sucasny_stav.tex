@@ -141,11 +141,6 @@ odhadovanie polohy kamery a spresňovanie modelu pomocou zväzkovej úpravy
 Výsledkom SfM je riedke mračno 3D bodov a odhadnuté polohy kamier. Ak sú
 polohy kamier známe vopred, napríklad z ARKit, možno krok odhadu pôz
 vynechať a body iba triangulovať. Takýto postup používa aj pôvodný OnePose.
-Výhodou je, že rekonštrukcia dedí metrickú mierku zo vstupných pôz. Naopak,
-ak sa používa inkrementálne SfM bez známych pôz, mierka zostáva voľná a
-výsledné súradnice sú určené len do ľubovoľnej podobnostnej transformácie.
-Tento rozdiel je pre prácu podstatný, pretože ovplyvňuje použiteľnosť
-rekonštrukcie v nadväzných krokoch.
 
 \section{Párovanie 2D--3D príznakov}
 
@@ -186,7 +181,7 @@ CAD modeli a dobre sa zovšeobecňuje na nové každodenné objekty. Podľa auto
 je 2D--3D prístup stabilnejší voči výrazným zmenám uhla pohľadu, osvetlenia
 a mierky v porovnaní s metódami na úrovni kategórie alebo s 2D--2D metódami,
 pretože sa spolieha na konzistentnosť 3D geometrie \cite{sun2022onepose}.
-Celá pipeline je schematicky znázornený na
+Celá pipeline je schematicky znázornená na
 obrázku~\ref{fig:onepose-pipeline}. \newpage
 
 \begin{figure}[htbp]
@@ -196,14 +191,6 @@ obrázku~\ref{fig:onepose-pipeline}. \newpage
     \label{fig:onepose-pipeline}
 \end{figure}
 
-Závislosť na ARKit nie je len implementačný detail. ARKit dodáva dve
-informácie, ktoré sú pre pôvodný postup kritické: polohy kamier v metrickom
-súradnicovom systéme a počiatočný 3D box objektu. Bez nich sa musí
-rekonštrukcia vyriešiť inak a mierka sa musí obnoviť dodatočne. Práve tu
-vzniká priestor pre náhradu: polohy možno získať inkrementálnym SfM a box
-možno nahradiť segmentačnou maskou, ktorá určí, ktoré body patria objektu.
-Ani jedna z týchto náhrad však automaticky neposkytuje metrickú mierku, čo
-je potrebné mať na pamäti pri interpretácii výsledkov.
 
 \section{Globálne deskriptory a výber párov}
 
@@ -299,7 +286,7 @@ architektúru OnePose a dá sa vypnúť konfiguračným príznakom.
 \section{Kalibrácia kamery a ArUco značky}
 
 Kalibrácia kamery určuje vnútorné parametre, ktoré spájajú súradnice v
-obraze so súradnicami v priestore. Pre model dierkovej komory (pinhole)
+obraze so súradnicami v priestore. Pre model dierkovej komory
 (\emph{pinhole}) platí
 \begin{equation}
     \begin{bmatrix} u \\ v \\ 1 \end{bmatrix}
@@ -310,9 +297,7 @@ obraze so súradnicami v priestore. Pre model dierkovej komory (pinhole)
 \end{equation}
 kde $f_x, f_y$ sú ohniskové vzdialenosti v pixloch, $c_x, c_y$ sú
 súradnice hlavného bodu
-a $(X,Y,Z)$ je bod v súradnicovom systéme kamery. Vnútorné parametre sa
-zvyčajne odhadujú z niekoľkých snímok šachovnice metódou, ktorú opísal
-Zhang \cite{zhang2000flexible}. Použitie viacerých pohľadov je dôležité,
+a $(X,Y,Z)$ je bod v súradnicovom systéme kamery. Použitie viacerých pohľadov je dôležité,
 pretože samotná rovnica \eqref{eq:pinhole} neobsahuje skreslenie; model sa
 preto rozširuje o koeficienty radiálneho a tangenciálneho skreslenia.
 

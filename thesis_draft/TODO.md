@@ -22,9 +22,11 @@ diplomová práca.
   číslo v novej verzii neuvádza ako výsledok.
 - Predbežné experimenty s budovou: presný prompt, model a parametre sa
   nezachovali; text to priznáva.
-- `my_object2`: autor uvádza nestabilné výsledky po auguste, ale v
-  repozitári nie je výsledok ani log. Text to uvádza ako pozorovanie
-  autora, nie ako meranie.
+- `my_object2`/`mug`: sada je v `data/demo/mug`; SfM použil 152 z 759
+  anotovaných snímok (`down_ratio: 5`), model má 1 102 bodov a po
+  filtrovaní 112. Testovacia sekvencia má 126 snímok a `pred_vis`, ale
+  nemá GT. Pilotný CMD na anotovanej sekvencii je 0,028 / 0,112 /
+  0,177; nie je to čistý benchmark.
 - `test_coffee`: 425 z 426 snímok má `pred_vis`. Chýba vysvetlenie,
   prečo jedna snímka chýba.
 - Presný model kamery pre kalibráciu (3840$\times$2160) nie je
@@ -54,7 +56,7 @@ diplomová práca.
   počtom bodov, ale aj presnosťou výslednej polohy.
 - Ošetriť prázdne masky pri sprísnenom pravidle.
 - Overiť formát masiek 0/1 pri nových dátach; kód testuje `== 1`.
-- Porovnať DINOv2 s lacným pevným oknom 5--10 susedných snímok
+- Porovnať DINOv2 s lacným pevným oknom 10--15 susedných snímok
   (počet párov, čas, kvalita rekonštrukcie).
 - Zjednotiť jednotky zberača a OnePose: zberač vytvára milimetre,
   oficiálne dáta metre. Pred vyhodnotením `my_object2` treba polohy a
@@ -67,7 +69,14 @@ diplomová práca.
 - Zjednotiť `opencv-python` a `opencv-python-headless`.
 - Opraviť alebo odstrániť zastarané skripty v `scripts/`.
 - Zvážiť integráciu XFeat alebo LightGlue a zmerať ju; bez merania
-  netvrdiť, že je efektívnejšia.
+  netvrdiť, že je efektívnejšia. XFeat nahrádza SuperPoint, nie
+  LightGlue. GATsSPG je natrénovaný na 256-d deskriptory SuperPointu;
+  XFeat dáva 64-d deskriptory, takže bez pretrénovania GATsSPG a
+  prebudovania SfM modelov ho nemožno len tak vymeniť.
+- Rozhodnúť 2D--3D párovanie: (1) pretrénovať GATsSPG na XFeat,
+  (2) priame párovanie XFeat deskriptorov s 3D bodmi + PnP,
+  (3) retrieval databázových snímok + 2D--2D + PnP. Súčasná masková
+  rekonštrukcia používa SIFT.
 
 ## 4. Text a štruktúra
 

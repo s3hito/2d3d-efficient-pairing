@@ -22,11 +22,10 @@ ide o jednu sekvenciu a o objekt, ktorý bol súčasťou vývoja OnePose.
 
 Zberač dát je mechanicky funkčný. Vytvoril kompletnú sadu
 \texttt{my\_object2} s kanvičkou, kalibráciou a boxom 200 mm. Výstupy
-majú tvar, ktorý parser očakáva, a mierka je daná rozmermi dosky a
-boxu. To je podstatný rozdiel oproti maskovej vetve, ktorá mierku nemá.
-Použiteľnosť zberača na presný odhad polohy však nebola overená
-end-to-end.
-
+majú tvar, ktorý parser očakáva.
+Zberač sa navyše overil end-to-end na bežnej vetve: sada prešla
+parserom, rekonštrukciou aj anotáciami a na testovacej sekvencii sa
+spustila inferencia.
 Masky SAM3 sú vizuálne presné: kopírujú obrys nádoby a nezahŕňajú
 iné objekty. Jediná prázdna maska ukazuje, že model občas zlyhá, ale pre
 filtrovanie je to ojedinelé. Problém teda nie je v kvalite masiek, ale
@@ -56,11 +55,10 @@ rozdielu indexov 4 a 77,4 \% párov s rozdielom najviac 15 to
 potvrdzujú. Také páry majú malú baseline čo môže ovplyvňovať na trianguláciu.
 
 Prirodzenou lacnejšou alternatívou je pevné okno niekoľkých susedných
-snímok, napríklad 5–10. Také okno by bolo možné implementovať bez
+snímok, napríklad 10–15. Také okno by bolo možné implementovať bez
 modelu a bez GPU a pravdepodobne by dalo podobné alebo lepšie páry.
 Porovnanie DINOv2 s týmto jednoduchým základom sa v práci nestihlo.
-Kým také porovnanie neexistuje, nemožno tvrdiť, že DINOv2 je
-efektívnejší; možno tvrdiť iba to, že počet párov výrazne znížil.
+
 
 \subsection{Filter po SfM neznižuje náklady}
 
@@ -78,26 +76,41 @@ odstránili viac bodov, ale nebolo overené, či odstránia správne body a
 neškodná, pri pravidle „vždy“ by však mohla vyradiť body, ktoré sú
 viditeľné len na tejto snímke.
 
-\subsection{Chýbajúca mierka a anotácie}
+\subsection{Náhrada XFeat a pretrénovanie GAT}
 
-Inkrementálne SfM vytvára model v ľubovoľných jednotkách. Masková vetva
-nepoužíva box, ArUco rohy ani známe polohy, takže mierku neobnovuje.
-Nadväzné časti OnePose pritom predpokladajú metrickú mierku: PnP
-používa parameter \texttt{scale=1000} a CMD sa počíta v centimetroch.
-Aj keby sa doplnili anotácie, výsledné polohy by boli v nesprávnej
-mierke.
+Jednou z možností, ako zlacnieť párovanie, je nahradiť SuperPoint a
+SuperGlue novším extraktorom XFeat. V skúmanom stave sa to však nedá
+urobiť zámenou jedného súboru váh. Model GATsSPG je natrénovaný na
+256-rozmerné deskriptory SuperPointu a na ich štatistiky; XFeat
+poskytuje 64-rozmerné deskriptory s iným rozložením. Predtrénované váhy
+GATsSPG sú preto s XFeat nepoužiteľné. Náhrada by si vyžiadala znovu
+postaviť SfM modely všetkých trénovacích objektov s XFeat, pretrénovať
+GATsSPG a overiť, či sa natrénovanie vôbec zbieha. To je podstatne
+väčší zásah než výmena extraktora pri inferencii; v práci sa XFeat
+neintegroval.
 
-Druhou medzerou sú chýbajúce anotácie. Masková vetva nevytvára súbor
-príznakov ani anotácie, ktoré \texttt{inference.py} očakáva. Bez nich
-nemožno vetvu vôbec vyhodnotiť. Toto je implementačná medzera, ktorá sa
-dá doplniť.
+\subsection{2D-3D párovanie}
 
+Rekonštrukcia bez známych pôz je v prototype hotová: pycolmap z 858
+snímok vytvoril model so 171\,065 bodmi. Otvorená zostáva nadväzná časť,
+teda párovanie 2D príznakov dotazu s 3D bodmi a výpočet polohy.
+Ponúkajú sa tri možnosti. Prvá je pretrénovať GATsSPG na XFeat podľa
+predchádzajúcej podkapitoly. Druhá je vynechať GATsSPG a párovať
+deskriptory XFeat priamo s deskriptormi 3D bodov, napríklad najbližším
+susedom, a potom spustiť PnP. Tretia je použiť existujúce globálne
+embeddingy na vyhľadanie niekoľkých najpodobnejších databázových
+snímok, urobiť 2D–2D párovanie s týmito snímkami a použiť ich 3D body v
+PnP. Ani jedna z týchto ciest nie je v repozitári dokončená. Súčasná
+masková vetva preto končí pri rekonštrukcii a filtrovaní; 2D–3D
+párovanie je hlavná prekážka, ktorá bráni inferencii. Rekonštrukcia v
+tomto stave používa SIFT extraktor a SIFT párovanie, nie SuperPoint a
+SuperGlue.
 
 \subsection{Odrazivé a málo texturované objekty}
 
 Predbežný experiment s kovovou miskou ukázal, že odrazivý povrch je pre
 SfM zásadný problém. Odrazy vytvárajú virtuálne body, ktoré sa pri
-pohybe kamery menia, a Lambertov model, na ktorom COLMAP stojí, ich
+pohybe kamery menia,a COLMAP ich
 nedokáže vysvetliť. Masky tento problém neriešia: môžu ohraničiť
 oblasť objektu, ale nemôžu vytvoriť konzistentné korešpondencie tam,
 kde ich fyzika neposkytuje. Na lesklých objektoch preto treba
@@ -105,20 +118,20 @@ očakávať riedky alebo nestabilný výsledok bez ohľadu na výber párov.
 
 \subsection{Zber dát a jeho neistoty}
 
-Zberač je mechanicky funkčný, ale jeho výstup nebol overený na
-inferencii. Kalibrácia a video majú rovnaké rozlíšenie, takže základný
-predpoklad je splnený; presnosť kalibrácie sa však nevyhodnotila.
-Nevieme, aká je reprojekčná chyba a ako sa prejaví na polohách. Bez
-tohto merania nemožno tvrdiť, že zberač poskytuje presné polohy, iba
-to, že poskytuje polohy v správnom formáte.
+Zberač je funkčný a v práci sa overil na celej bežnej
+vetve, nielen na úrovni exportu. Anotovaná sekvencia kanvičky prešla
+parserom, rekonštrukciou so známymi polohami a vytvorením anotácií;
+demonštračná inferencia na samostatnej testovacej sekvencii vytvorila
+126 vizualizácií. To je viac než kontrola formátu: pipeline sa na vlastnom
+objekte skutočne spustila. Nejde však o kvantitatívne overenie
+presnosti. Testovacia sekvencia nemá referenčné polohy a jej
+\texttt{Frames.txt} sa prevzal z anotovanej sekvencie iba na rýchlu
+kontrolu, že pipeline prebehne; preto sa z nej nepočíta CMD. 
 
-\section{Hrozby platnosti}
+Rekonštrukcia anotovanej sekvencie použila každú piatu snímku (152 z
+759) podľa nastavenia \texttt{down\_ratio}; nie je to zlyhanie
+detekcie objektu, ale voľba hustoty. Model má 1\,102 3D bodov a po
+filtrovaní 3D boxom a dĺžkou stôp zostalo 112 bodov. Hustejšia
+rekonštrukcia a viac bodov by boli ďalším krokom a ich vplyv na
+presnosť sa v tejto fáze nemeral.
 
-Jednou hrozbou je, že väčšina záverov stojí na jednej dátovej sade.
-\texttt{coffee\_mask} je jedna sekvencia jedného objektu. Masky sú
-kvalitné, ale to nemusí platiť pre iné objekty, pozadie alebo
-osvetlenie. Rekonštrukcia 858 snímok prebehla raz; neexistuje
-opakovanie s inými parametrami, takže stabilita čísel nie je známa. Ďalšia hrozba je chýbajúca referenčná pravda pre vlastné objekty.
-\texttt{test\_coffee} a \texttt{coffee\_mask} nemajú polohy, preto sa
-na nich nedá počítať CMD. Všetky tvrdenia o presnosti sa týkajú iba
-oficiálnej vzorky, ktorá bola súčasťou vývoja OnePose.

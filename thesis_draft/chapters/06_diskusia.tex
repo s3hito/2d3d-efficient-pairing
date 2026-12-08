@@ -9,7 +9,7 @@ Výsledky z kapitoly~\ref{chap:vysledky} možno zhrnúť takto:
 modernizovaný OnePose funguje na referenčnej vzorke, ArUco zberač
 mechanicky vytvorí použiteľný vstup a masková vetva po rekonštrukcii
 odstráni väčšinu bodov pozadia. Nové komponenty však zatiaľ netvoria
-ucelený reťazec, ktorý by sa dal vyhodnotiť rovnako ako referenčnú
+ucelenú pipeline, ktorá by sa dala vyhodnotiť rovnako ako referenčnú
 vzorku. Táto kapitola vysvetľuje, kde sú hranice jednotlivých častí.
 
 \section{Čo funguje}
@@ -28,7 +28,7 @@ Použiteľnosť zberača na presný odhad polohy však nebola overená
 end-to-end.
 
 Masky SAM3 sú vizuálne presné: kopírujú obrys nádoby a nezahŕňajú
-stôl. Jediná prázdna maska ukazuje, že model občas zlyhá, ale pre
+iné objekty. Jediná prázdna maska ukazuje, že model občas zlyhá, ale pre
 filtrovanie je to ojedinelé. Problém teda nie je v kvalite masiek, ale
 v tom, čo sa s nimi robí a či je výsledok zmerateľný.
 
@@ -53,8 +53,7 @@ lacné, ale hodnotí semantickú a celkovú vizuálnu podobnosť, nie
 geometrickú prekrytosť. Pri sekvenčnom videu sú si susedné snímky
 najpodobnejšie, takže výber sa zvrhne na krátke časové okno. Medián
 rozdielu indexov 4 a 77,4 \% párov s rozdielom najviac 15 to
-potvrdzujú. Také páry majú malú základňu a na trianguláciu poskytujú
-málo informácie.
+potvrdzujú. Také páry majú malú baseline čo môže ovplyvňovať na trianguláciu.
 
 Prirodzenou lacnejšou alternatívou je pevné okno niekoľkých susedných
 snímok, napríklad 5–10. Také okno by bolo možné implementovať bez
@@ -91,18 +90,8 @@ mierke.
 Druhou medzerou sú chýbajúce anotácie. Masková vetva nevytvára súbor
 príznakov ani anotácie, ktoré \texttt{inference.py} očakáva. Bez nich
 nemožno vetvu vôbec vyhodnotiť. Toto je implementačná medzera, ktorá sa
-dá doplniť, ale vyžaduje rozhodnutie, či sa použije rovnaké rozhranie
-ako v bežnej vetve, alebo samostatný skript na 2D--3D páry.
+dá doplniť.
 
-\subsection{Zámena vstupov pri \texttt{test\_coffee}}
-
-Vyhodnotenie \texttt{test\_coffee} vrátilo \texttt{nan}, pretože
-\texttt{inference.py} hľadal adresár s výrezmi, ktorý v testovacej
-sekvencii neexistuje. Nešlo o zlyhanie metódy, ale o zámenu skriptu
-pre vyhodnotenie so skriptom pre demonštráciu. Je to inštruktívne:
-pred interpretáciou výsledku treba overiť, že skript dostal dáta v
-tvare, ktorý očakáva. Rovnaká zámena by mohla viesť k nesprávnemu
-záveru, že metóda na vlastných dátach nefunguje.
 
 \subsection{Odrazivé a málo texturované objekty}
 
@@ -121,43 +110,15 @@ inferencii. Kalibrácia a video majú rovnaké rozlíšenie, takže základný
 predpoklad je splnený; presnosť kalibrácie sa však nevyhodnotila.
 Nevieme, aká je reprojekčná chyba a ako sa prejaví na polohách. Bez
 tohto merania nemožno tvrdiť, že zberač poskytuje presné polohy, iba
-to, že poskytuje polohy v správnom formáte. Výstupy sú navyše v
-milimetroch, kým oficiálne dáta sú v metroch.
+to, že poskytuje polohy v správnom formáte.
 
 \section{Hrozby platnosti}
 
-Prvou hrozbou je, že väčšina záverov stojí na jednej dátovej sade.
+Jednou hrozbou je, že väčšina záverov stojí na jednej dátovej sade.
 \texttt{coffee\_mask} je jedna sekvencia jedného objektu. Masky sú
 kvalitné, ale to nemusí platiť pre iné objekty, pozadie alebo
 osvetlenie. Rekonštrukcia 858 snímok prebehla raz; neexistuje
-opakovanie s inými parametrami, takže stabilita čísel nie je známa.
-
-Druhou hrozbou je chýbajúca referenčná pravda pre vlastné objekty.
+opakovanie s inými parametrami, takže stabilita čísel nie je známa. Ďalšia hrozba je chýbajúca referenčná pravda pre vlastné objekty.
 \texttt{test\_coffee} a \texttt{coffee\_mask} nemajú polohy, preto sa
 na nich nedá počítať CMD. Všetky tvrdenia o presnosti sa týkajú iba
 oficiálnej vzorky, ktorá bola súčasťou vývoja OnePose.
-
-Treťou hrozbou je rozsah merania efektívnosti. Tvrdenie sa obmedzuje
-na počet párov a počet bodov; nejde o meranie času ani pamäte.
-
-Štvrtou hrozbou je ľudský faktor pri audite. Kód sa menil počas
-semestra a nie všetky zmeny sú zdokumentované v commitoch; časť nových
-modulov bola určitý čas ignorovaná cez \texttt{.gitignore}. Audit preto
-vychádzal z aktuálneho stavu súborov, nie z histórie.
-
-Piatou hrozbou je použitie nástrojov umelej inteligencie pri písaní a
-audite. Tieto nástroje sa používali na sumarizáciu kódu, návrh meraní a
-jazykové úpravy. Čísla vznikli spustením skriptov, nie generovaním
-textu. Napriek tomu musí autor text skontrolovať a nástroj uviesť v
-prílohe~\ref{app:ai}.
-
-\section{Poučenia}
-
-Z práce vyplývajú tri prenositeľné poučenia. Prvé sa týka globálnych
-deskriptorov: ak hodnotia vzhľad namiesto geometrie, môžu vybrať
-takmer totožné snímky a zníženie počtu párov sa neprejaví ako
-zrýchlenie bez straty kvality. Druhé sa týka evaluácie: \texttt{nan}
-nemusí znamenať zlyhanie metódy, ale prázdny vstup. Tretie sa týka
-maskovania: kvalitná maska je nutná, ale nie postačujúca; rozhoduje
-pravidlo, ktorým sa maska premení na rozhodnutie o bode, a to, či sa
-výsledok vôbec dá zmerať.

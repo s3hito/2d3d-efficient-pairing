@@ -38,6 +38,12 @@
 
 \usepackage[hidelinks]{hyperref}
 
+\renewcommand{\topfraction}{0.85}       
+\renewcommand{\bottomfraction}{0.7}    
+\renewcommand{\textfraction}{0.15}      
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt} % space above/below [h]/[H] figures
+\renewcommand{\bottomfraction}{0.5}
 \usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
 \IfFileExists{../literatura.bib}{\addbibresource{../literatura.bib}}{%
   \IfFileExists{literatura.bib}{\addbibresource{literatura.bib}}{}}
@@ -60,6 +66,8 @@
 \newcommand{\titulprace}{Efektívne Párovanie 2D-3D Lokálnych Príznakov}
 \newcommand{\skolitel}{doc. Ing. Viktor Kocur, PhD.}
 \newcommand{\rok}{2026}
+
+
 
 % ============================================================
 

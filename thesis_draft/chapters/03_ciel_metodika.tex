@@ -15,7 +15,7 @@ nemožno považovať za uzavretý.
 \section{Čo bolo predmetom práce}
 
 Nešlo o vopred pevne stanovené ciele, ktoré by sa mali za každú cenu
-splniť. Skúšalo sa, ktoré z nasledujúcich zásahov do pôvodného reťazca
+splniť. Skúšalo sa, ktoré z nasledujúcich zásahov do pôvodnéj pipeliny
 sú v praxi použiteľné a čo sa pri nich pokazí.
 
 \begin{itemize}
@@ -47,7 +47,7 @@ sú v praxi použiteľné a čo sa pri nich pokazí.
 \end{itemize}
 
 Výsledkom nie je ucelený systém, ale prehľad toho, čo v skúmanom stave
-funguje a kde zostávajú medzery. Tie sa nezakrývajú; sú zhrnuté v
+funguje a kde zostávajú medzery ktoré sú zhrnuté v
 kapitole~\ref{chap:diskusia} a v zozname ďalších krokov.
 
 \section{Dátové sady}
@@ -82,15 +82,13 @@ Na oficiálnej vzorke sa používa metrika CMD (\emph{cm-degree}) pre
 prahy 1, 3 a 5. Ide o podiel snímok, pri ktorých je chyba translácie
 menšia ako prah v centimetroch a súčasne chyba rotácie menšia ako ten
 istý prah v stupňoch. Keďže ide o jedinú sadu s referenčnými polohami,
-slúži ako kontrola, že modernizovaný reťazec nezdegeneroval.
+slúži ako kontrola, že modernizovaná pipelina nezdegenerovala.
 
 Pre výber párov sa meria počet párov a podiel vzhľadom na úplné
 párovanie. Pre rekonštrukciu sa zaznamenáva počet registrovaných
 snímok, počet 3D bodov a pozorovaní a dĺžka stôp. Pri maskách sa meria
 podiel pixlov masky z plochy snímky a počet bodov, ktoré prežijú rôzne
-pravidlá filtrovania. Časové údaje sa uvádzajú len tam, kde ich
-zachytil log; inak sa neuvádzajú vôbec.
-
+pravidlá filtrovania.
 \section{Hardvér a softvér}
 
 Experimenty sa vykonávali na notebooku s grafickou kartou NVIDIA GTX

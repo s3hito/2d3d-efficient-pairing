@@ -7,11 +7,10 @@
 \contentsline {chapter}{\numberline {2}Súčasný stav problematiky}{9}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Lokálne príznaky}{9}{section.2.1}%
 \contentsline {subsection}{\numberline {2.1.1}SuperPoint a LightGlue}{9}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.1.2}XFeat}{10}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.2}XFeat}{11}{subsection.2.1.2}%
 \contentsline {section}{\numberline {2.2}Structure from Motion}{12}{section.2.2}%
 \contentsline {section}{\numberline {2.3}Párovanie 2D--3D príznakov}{13}{section.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}OnePose a závislosť na ARKit}{13}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}OnePose++}{14}{subsection.2.3.2}%
 \contentsline {section}{\numberline {2.4}Globálne deskriptory a výber párov}{14}{section.2.4}%
 \contentsline {subsection}{\numberline {2.4.1}DINOv2}{15}{subsection.2.4.1}%
 \contentsline {section}{\numberline {2.5}Segmentácia objektov}{15}{section.2.5}%
@@ -23,43 +22,40 @@
 \contentsline {section}{\numberline {3.3}Metriky}{20}{section.3.3}%
 \contentsline {section}{\numberline {3.4}Hardvér a softvér}{20}{section.3.4}%
 \contentsline {chapter}{\numberline {4}Návrh a implementácia riešenia}{21}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Pôvodný reťazec a miesto zmien}{21}{section.4.1}%
+\contentsline {section}{\numberline {4.1}Pôvodná pipeline a miesto zmien}{21}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Modernizácia prostredia}{22}{section.4.2}%
 \contentsline {section}{\numberline {4.3}Zber vlastných dát pomocou ArUco dosky}{22}{section.4.3}%
 \contentsline {section}{\numberline {4.4}Generovanie masiek objektu pomocou SAM3}{23}{section.4.4}%
 \contentsline {section}{\numberline {4.5}Výber párov obrázkov pomocou DINOv2}{23}{section.4.5}%
 \contentsline {section}{\numberline {4.6}Rekonštrukcia bez známych pôz}{24}{section.4.6}%
 \contentsline {section}{\numberline {4.7}Filtrovanie 3D bodov segmentačnými maskami}{24}{section.4.7}%
-\contentsline {section}{\numberline {4.8}Súčasný stav integrácie}{24}{section.4.8}%
-\contentsline {chapter}{\numberline {5}Experimenty a výsledky}{26}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Podmienky experimentov}{26}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Predbežné experimenty s maskami}{26}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Referenčný beh OnePose}{28}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Vlastná sekvencia \texttt {test\_coffee}}{28}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Masková vetva \texttt {coffee\_mask}}{28}{section.5.5}%
-\contentsline {subsection}{\numberline {5.5.1}Výber párov a rekonštrukcia}{28}{subsection.5.5.1}%
-\contentsline {subsection}{\numberline {5.5.2}Kvalita masiek}{29}{subsection.5.5.2}%
-\contentsline {subsection}{\numberline {5.5.3}Filtrovanie bodov}{30}{subsection.5.5.3}%
-\contentsline {section}{\numberline {5.6}Vlastná sada \texttt {my\_object2}}{32}{section.5.6}%
-\contentsline {section}{\numberline {5.7}Zhrnutie experimentov}{32}{section.5.7}%
-\contentsline {chapter}{\numberline {6}Diskusia: kedy metóda funguje a kedy nie}{33}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Čo funguje}{33}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Kedy metóda zlyháva}{34}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}DINOv2 je experiment, nie hotová náhrada}{34}{subsection.6.2.1}%
-\contentsline {subsection}{\numberline {6.2.2}Filter po SfM neznižuje náklady}{34}{subsection.6.2.2}%
-\contentsline {subsection}{\numberline {6.2.3}Chýbajúca mierka a anotácie}{34}{subsection.6.2.3}%
-\contentsline {subsection}{\numberline {6.2.4}Zámena vstupov pri \texttt {test\_coffee}}{35}{subsection.6.2.4}%
-\contentsline {subsection}{\numberline {6.2.5}Odrazivé a málo texturované objekty}{35}{subsection.6.2.5}%
-\contentsline {subsection}{\numberline {6.2.6}Zber dát a jeho neistoty}{35}{subsection.6.2.6}%
-\contentsline {section}{\numberline {6.3}Hrozby platnosti}{35}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Poučenia}{36}{section.6.4}%
-\contentsline {chapter}{\numberline {7}Záver a ďalšia práca}{37}{chapter.7}%
-\contentsline {chapter}{\numberline {A}Stručný návod na spustenie}{39}{appendix.A}%
-\contentsline {paragraph}{Prostredie.}{39}{section*.6}%
-\contentsline {paragraph}{Dátová štruktúra.}{39}{section*.7}%
-\contentsline {paragraph}{Bežná vetva.}{39}{section*.8}%
-\contentsline {paragraph}{Masková vetva.}{39}{section*.9}%
-\contentsline {paragraph}{Zber dát.}{40}{section*.10}%
-\contentsline {paragraph}{Poznámky.}{40}{section*.11}%
-\contentsline {chapter}{\numberline {B}Použitie nástrojov umelej inteligencie}{41}{appendix.B}%
-\contentsline {chapter}{Literatúra}{43}{appendix*.15}%
+\contentsline {chapter}{\numberline {5}Experimenty a výsledky}{25}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Podmienky experimentov}{25}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Predbežné experimenty s maskami}{25}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Referenčný beh OnePose}{26}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Vlastná sekvencia \texttt {test\_coffee}}{27}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Masková vetva \texttt {coffee\_mask}}{27}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Výber párov a rekonštrukcia}{27}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Kvalita masiek}{28}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}Filtrovanie bodov}{29}{subsection.5.5.3}%
+\contentsline {section}{\numberline {5.6}Vlastná sada \texttt {my\_object2}}{30}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Zhrnutie experimentov}{31}{section.5.7}%
+\contentsline {chapter}{\numberline {6}Diskusia: kedy metóda funguje a kedy nie}{32}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Čo funguje}{32}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Kedy metóda zlyháva}{33}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}DINOv2 je experiment, nie hotová náhrada}{33}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Filter po SfM neznižuje náklady}{33}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}Chýbajúca mierka a anotácie}{33}{subsection.6.2.3}%
+\contentsline {subsection}{\numberline {6.2.4}Odrazivé a málo texturované objekty}{34}{subsection.6.2.4}%
+\contentsline {subsection}{\numberline {6.2.5}Zber dát a jeho neistoty}{34}{subsection.6.2.5}%
+\contentsline {section}{\numberline {6.3}Hrozby platnosti}{34}{section.6.3}%
+\contentsline {chapter}{\numberline {7}Záver a ďalšia práca}{35}{chapter.7}%
+\contentsline {chapter}{\numberline {A}Stručný návod na spustenie}{37}{appendix.A}%
+\contentsline {paragraph}{Prostredie.}{37}{section*.6}%
+\contentsline {paragraph}{Dátová štruktúra.}{37}{section*.7}%
+\contentsline {paragraph}{Bežná vetva.}{37}{section*.8}%
+\contentsline {paragraph}{Masková vetva.}{37}{section*.9}%
+\contentsline {paragraph}{Zber dát.}{38}{section*.10}%
+\contentsline {paragraph}{Poznámky.}{38}{section*.11}%
+\contentsline {chapter}{\numberline {B}Použitie nástrojov umelej inteligencie}{39}{appendix.B}%
+\contentsline {chapter}{Literatúra}{41}{appendix*.15}%

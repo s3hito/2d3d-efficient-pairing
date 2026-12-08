@@ -10,7 +10,7 @@ pokazilo pri prechode na súčasné prostredie a aké experimenty sa naň
 nadviazali. Nejde o úplný opis kódu; cieľom je ukázať rozhodnutia,
 ktoré ovplyvňujú správanie systému, a miesta, kde zostávajú medzery.
 
-\section{Pôvodný reťazec a miesto zmien}
+\section{Pôvodná pipeline a miesto zmien}
 \label{sec:baseline}
 
 Pôvodný OnePose má štyri etapy. V prvej sa z videa a zo súborov, ktoré
@@ -23,7 +23,7 @@ snímke nájdu korešpondencie s 3D bodmi a z nich sa pomocou PnP a
 RANSAC vypočíta 6D poloha.
 
 Obrázok~\ref{fig:pipeline} znázorňuje dve vetvy, ktoré sa v práci
-skúšali. Horná vetva je pôvodný reťazec; jediná zmena je, že vstup z
+skúšali. Horná vetva je pôvodná pipeline; jediná zmena je, že vstup z
 iOS zariadenia bolo možné nahradiť ArUco zberačom. Dolná vetva je
 experiment bez známych pôz: namiesto polôh z ARKit sa páry vyberajú
 pomocou DINOv2, rekonštrukciu robí pycolmap a body sa filtrujú
@@ -44,14 +44,14 @@ zatiaľ nedá spustiť inferencia.
 \node[mod, right=of arkit] (parse) {Parsovanie};
 \node[mod, right=of parse] (sfm) {SfM so\\známymi pózami};
 \node[mod, right=of sfm] (post) {Postprocessing\\a 3D box};
-\node[box, right=of post] (inf) {Inferencia};
+\node[box, below=4mm of post] (inf) {Inferencia};
 
 \node[new, above=9mm of parse] (aruco) {ArUco zberač\\(experiment)};
-\node[new, below=13mm of arkit] (masks) {Plné snímky\\+ masky SAM3};
-\node[new, below=13mm of parse] (dino) {DINOv2\\výber párov};
-\node[new, below=13mm of sfm] (colmap) {pycolmap\\SfM};
-\node[new, below=13mm of post] (filter) {Filtrácia\\maskami};
-\node[new, below=13mm of inf] (anno) {Anotácie\\chýbajú};
+\node[new, below=17mm of arkit] (masks) {Plné snímky\\+ masky SAM3};
+\node[new, below=17mm of parse] (dino) {DINOv2\\výber párov};
+\node[new, below=17mm of sfm] (colmap) {pycolmap\\SfM};
+\node[new, below=17mm of post] (filter) {Filtrácia\\maskami};
+
 
 \draw[arr] (arkit) -- (parse);
 \draw[arr] (parse) -- (sfm);
@@ -62,8 +62,8 @@ zatiaľ nedá spustiť inferencia.
 \draw[arr] (masks) -- (dino);
 \draw[arr] (dino) -- (colmap);
 \draw[arr] (colmap) -- (filter);
-\draw[arr, dashed] (filter) -- (anno);
-\draw[arr, dashed] (anno) -- (inf);
+\draw[arr, dashed] (filter) -- (inf);
+
 \end{tikzpicture}
 \caption{Dve skúšané vetvy. Horná vetva je pôvodný OnePose s
 experimentálnou náhradou iOS vstupu (ArUco zberač). Dolná vetva je
@@ -99,11 +99,6 @@ opravách sa podarilo spustiť extrakciu príznakov, párovanie aj
 inferenciu na oficiálnej vzorke. Výsledok je uvedený v
 kapitole~\ref{chap:vysledky}.
 
-Prostredie zostáva spustiteľné, ale nie úplne uzamknuté. Knižnica
-pycolmap, ktorú používa masková vetva, nie je deklarovaná v
-závislostiach a zámok obsahuje odkaz na starší commit projektu. Tieto
-veci nebránia behu v aktuálnom prostredí, ale sťažujú reprodukciu na
-inom stroji.
 
 \section{Zber vlastných dát pomocou ArUco dosky}
 \label{sec:zber}
@@ -182,10 +177,8 @@ triangulácie, ktorú používa pôvodná vetva.
 
 Na 858 snímkach sa zaregistrovali všetky kamery a vznikol model so
 171\,065 bodmi. Každá snímka má vlastnú kameru, pretože sa nezdieľali
-parametre; to je pri sekvencii z jedného zariadenia zbytočne
-konzervatívne, ale pre experiment postačujúce. Inkrementálne SfM
-nevytvára metrickú mierku. Model je preto určený len do podobnostnej
-transformácie a bez ďalšieho kroku sa nedá použiť na PnP v metroch.
+parametre. To je pri sekvencii z jedného zariadenia zbytočne
+konzervatívne, ale pre experiment postačujúce.
 
 \section{Filtrovanie 3D bodov segmentačnými maskami}
 \label{sec:filtrovanie}
@@ -198,9 +191,7 @@ ani raz, sa odstráni; bod, ktorý bol v maske aspoň raz, zostane.
 
 Toto pravidlo je mierne, ale na rozdiel od pôvodného podozrenia nie je
 neúčinné. Na surovom modeli so 171\,065 bodmi odstránilo 71\,515 bodov,
-teda 41,8\,\%; zostalo 99\,550 bodov. Prísnejšie pravidlo „väčšina
-projekcií“ by odstránilo 44,5\,\% a pravidlo „vždy“ 53,2\,\%. Presné
-čísla a porovnanie sú v kapitole~\ref{chap:vysledky}.
+teda 41,8\,\%; zostalo 99\,550 bodov.
 
 Masky sa aplikujú až po SfM zámerne. Keby sa použili pri extrakcii
 príznakov alebo pri párovaní, rekonštrukcia by videla iba objekt a
@@ -208,15 +199,3 @@ nemala by dosť pozadia na odhad geometrie; pri málo texturovanom
 objekte by mohla zlyhať. Nevýhodou je, že masky neznižujú náklady na
 SfM, iba počet bodov vo výslednom modeli. To je dôležité rozlíšenie:
 filter čistí model, ale nezrýchľuje rekonštrukciu.
-
-\section{Súčasný stav integrácie}
-\label{sec:integracia}
-
-Masková vetva je funkčná po rekonštrukciu a filtrovanie. Nevytvára však
-súbor príznakov ani anotácie, ktoré vyžaduje inferencia, a nemá
-metrickú mierku. Preto ju nemožno použiť ako alternatívu bežnej vetvy.
-Doplnenie by vyžadovalo buď rovnaké rozhranie ako v bežnej vetve
-(extrakcia a spriemerovanie deskriptorov pre body, ktoré prežili
-filter), alebo samostatný skript, ktorý z filtrovaného modelu vytvorí
-2D--3D páry priamo. Ani jeden spôsob nie je v tejto fáze
-implementovaný.

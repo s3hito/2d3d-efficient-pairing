@@ -53,7 +53,7 @@ podmienkach. V kombinácii s LightGlue SuperPoint zabezpečuje extrakciu
 lokálnych príznakov a LightGlue ich následné párovanie. Porovnanie s
 inými technikami je na obrázku~\ref{fig:superpoint}.
 
-\begin{figure}[htbp]
+\begin{figure}[ht]
     \centering
     \includegraphics[width=0.55\textwidth]{images/Superpoin_comparison.png}
     \caption{Porovnanie SuperPoint s inými technikami extrakcie lokálnych
@@ -72,14 +72,13 @@ nároky na pamäť a potreba GPU na dosiahnutie výkonu v reálnom čase, hoci
 LightGlue je optimalizovaný pre výrazne nižšiu latenciu. Jeho adaptívne
 správanie je znázornené na obrázku~\ref{fig:lightglue}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.55\textwidth]{images/Lightglue_performace.png}
+    \includegraphics[width=0.6\textwidth]{images/Lightglue_performace.png}
     \caption{Adaptívna účinnosť LightGlue. Párovanie obrázkov v hornej časti
     trvalo menej času než párovanie obrázkov v dolnej časti.}
     \label{fig:lightglue}
 \end{figure}
-
 \subsection{XFeat}
 
 XFeat (\emph{Accelerated Features for Lightweight Image Matching})
@@ -87,7 +86,7 @@ XFeat (\emph{Accelerated Features for Lightweight Image Matching})
 lokálnych príznakov navrhnutá s dôrazom na minimálnu výpočtovú náročnosť. Na
 rozdiel od metód, ako je SuperPoint, ktoré sú optimalizované pre presnosť za
 predpokladu dostupnosti GPU, XFeat cieli na nasadenie aj na bežnom CPU bez
-hardvérovo špecifických optimalizácií.
+hardvérovo špecifických optimalizácií. 
 
 \begin{figure}[htbp]
     \centering
@@ -117,7 +116,7 @@ a~\ref{chap:diskusia}.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.4\textwidth]{images/xfeat_quality_comparison.png}
+    \includegraphics[width=0.8\textwidth]{images/xfeat_quality_comparison.png}
     \caption{Porovnanie kvality XFeat s inými metódami.}
     \label{fig:xfeat-quality}
 \end{figure}
@@ -134,7 +133,7 @@ odhadovanie polohy kamery a spresňovanie modelu pomocou zväzkovej úpravy
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.5\textwidth]{images/colmap_reconstruction.png}
+    \includegraphics[width=0.8\textwidth]{images/colmap_reconstruction.png}
     \caption{Príklad rekonštrukcie mesta Rím z 75 tisíc obrázkov.}
     \label{fig:colmap-rome}
 \end{figure}
@@ -187,13 +186,13 @@ CAD modeli a dobre sa zovšeobecňuje na nové každodenné objekty. Podľa auto
 je 2D--3D prístup stabilnejší voči výrazným zmenám uhla pohľadu, osvetlenia
 a mierky v porovnaní s metódami na úrovni kategórie alebo s 2D--2D metódami,
 pretože sa spolieha na konzistentnosť 3D geometrie \cite{sun2022onepose}.
-Celý reťazec je schematicky znázornený na
-obrázku~\ref{fig:onepose-pipeline}.
+Celá pipeline je schematicky znázornený na
+obrázku~\ref{fig:onepose-pipeline}. \newpage
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{images/onepose_pipeline.png}
-    \caption{Reťazec spracovania systému OnePose.}
+    \caption{Pipelina spracovania systému OnePose.}
     \label{fig:onepose-pipeline}
 \end{figure}
 
@@ -205,17 +204,6 @@ vzniká priestor pre náhradu: polohy možno získať inkrementálnym SfM a box
 možno nahradiť segmentačnou maskou, ktorá určí, ktoré body patria objektu.
 Ani jedna z týchto náhrad však automaticky neposkytuje metrickú mierku, čo
 je potrebné mať na pamäti pri interpretácii výsledkov.
-
-\subsection{OnePose++}
-
-OnePose++ \cite{he2022oneposeplusplus} nadväzuje na OnePose a odstraňuje
-potrebu anotácie kľúčových bodov pri vytváraní 2D--3D korešpondencií. Namiesto
-riedkych kľúčových bodov používa hustejšiu reprezentáciu povrchu a navrhuje
-postup, ktorý je menej citlivý na opakujúce sa a málo texturované povrchy.
-Pre túto prácu je relevantný ako doklad toho, že smerovanie k menšej
-závislosti na špeciálnom hardvéri a k hustejším alebo objektovo
-obmedzeným reprezentáciám má oporu v literatúre. Jeho implementácia však
-nie je súčasťou skúmaného repozitára a práca ho nevyhodnocuje.
 
 \section{Globálne deskriptory a výber párov}
 
@@ -234,13 +222,13 @@ podobnosti je lacný a nezávisí od počtu lokálnych príznakov. Nevýhodou je
 že globálny deskriptor zachytáva najmä semantickú a celkovú vizuálnu
 podobnosť, nie nevyhnutne geometrickú prekrytosť potrebnú na trianguláciu.
 Dve snímky toho istého objektu z takmer rovnakého pohľadu môžu byť pre
-deskriptor veľmi podobné, hoci ich vzájomná základňa je príliš malá na
+deskriptor veľmi podobné, hoci ich baseline je príliš malá na
 presnú trianguláciu.
 
 \subsection{DINOv2}
 
 DINOv2 \cite{oquab2023dinov2} je model vizuálnych príznakov trénovaný
-samostatne bez učiteľa na veľkej kurátorovanej množine snímok. Poskytuje
+samostatne bez učiteľa na veľkej množine snímok. Poskytuje
 univerzálne deskriptory, ktoré možno použiť bez doladenia na konkrétnu
 úlohu. Model je dostupný vo viacerých veľkostiach; v tejto práci sa používa
 variant \texttt{dinov2\_vitb14\_reg}, teda ViT-B s veľkosťou patchu 14 a s
@@ -266,17 +254,16 @@ zjednodušiť reprezentáciu obrazu. To umožňuje klasifikáciu na úrovni pixl
 a presnú detekciu hraníc objektov. Segmentácia presne určuje, ktoré pixly
 patria ktorým objektom, napríklad pri oddelení popredia od pozadia, pri
 detekcii nádorov v lekárskych snímkach alebo pri identifikácii jazdných
-pruhov pre autonómne vozidlá. Príklad je na
-obrázku~\ref{fig:segmentation}.
+pruhov pre autonómne vozidlá.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{images/cats_segmented.jpg}
+    \includegraphics[width=0.6\textwidth]{images/cats_segmented.jpg}
     \caption{Segmentácia objektov na fotografii.}
     \label{fig:segmentation}
-\end{figure}
+\end{figure}\newpage
 
-\subsection{SAM3}
+\subsection{SAM3} 
 
 SAM3 (\emph{Segment Anything Model 3}) \cite{carion2025sam3} je model na
 detekciu, segmentáciu a sledovanie objektov v obrázkoch a videách pomocou
@@ -284,8 +271,7 @@ textových alebo vizuálnych promptov. Umožňuje tzv. \emph{Promptable Concept
 Segmentation} (PCS), ktorá používateľovi dovoľuje nájsť všetky inštancie
 objektu prostredníctvom otvorenej slovnej zásoby namiesto pevného súboru
 tried. Podľa autorov tým prekonáva predchádzajúce systémy najmä v presnosti
-segmentácie nových konceptov. Príklad promptovej segmentácie je na
-obrázku~\ref{fig:sam3}.
+segmentácie nových konceptov. 
 
 \begin{figure}[htbp]
     \centering
@@ -298,9 +284,7 @@ obrázku~\ref{fig:sam3}.
 Kľúčovou vlastnosťou je, že model namiesto segmentácie na základe kliknutia
 identifikuje, o aký objekt ide, čo umožňuje textovým dotazom maskovať
 špecifické kategórie vo videách. V rámci jedného modelu SAM3 spracúva
-detekciu na úrovni obrazu a sledovanie na úrovni videa, pričom využíva
-hlavu prítomnosti na redukciu halucinácií, teda na overenie existencie
-objektu pred jeho segmentáciou. Model je trénovaný na množine SA-Co
+detekciu na úrovni obrazu a sledovanie na úrovni videa. Model je trénovaný na množine SA-Co
 (\emph{Segment Anything with Concepts}), ktorá obsahuje milióny jedinečných
 označení. Je navrhnutý tak, aby bol interaktívny a umožňoval zdokonaľovanie
 masiek, a je vydaný pod licenciou, ktorá je prístupná pre výskum a vývoj
@@ -315,7 +299,7 @@ architektúru OnePose a dá sa vypnúť konfiguračným príznakom.
 \section{Kalibrácia kamery a ArUco značky}
 
 Kalibrácia kamery určuje vnútorné parametre, ktoré spájajú súradnice v
-obraze so súradnicami v priestore. Pre dierkový model kamery
+obraze so súradnicami v priestore. Pre model dierkovej komory (pinhole)
 (\emph{pinhole}) platí
 \begin{equation}
     \begin{bmatrix} u \\ v \\ 1 \end{bmatrix}

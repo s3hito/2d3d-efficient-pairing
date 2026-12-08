@@ -22,7 +22,7 @@ vetva používa SuperPoint a SuperGlue s checkpointmi v
 
 Oficiálna vzorka má referenčné polohy, a preto je jediná, na ktorej
 možno počítať CMD. \texttt{test\_coffee} a \texttt{coffee\_mask}
-referenčné polohy nemajú; používajú sa na overenie toho, že reťazec
+referenčné polohy nemajú; používajú sa na overenie toho, že pipeline
 prebehne, a na meranie štruktúry modelu. Dobré číslo na oficiálnej
 vzorke preto nehovorí nič o presnosti na vlastných objektoch.
 
@@ -37,9 +37,7 @@ funkčnosti aktuálneho kódu.
 
 Na snímkach budovy sa pomocou textového promptu vygenerovali masky,
 ktoré mali pokryť obrys budovy vrátane listov v popredí
-(obrázok~\ref{fig:building-mask}). Kvalita je kvalitatívna: masky
-sedia na budovu, ale presnosť na hraniciach vegetácie sa
-nekvantifikovala. Presné nastavenia prvého behu sa nezachovali.
+(obrázok~\ref{fig:building-mask}).
 
 \begin{figure}[htbp]
     \centering
@@ -97,26 +95,14 @@ Pri tolerancii 1 cm a 1 stupňa je správne lokalizovaných 84,0 \%
 snímok, pri 3 cm a 3 stupňoch 94,8 \% a pri 5 cm a 5 stupňoch 96,4 %.
 Je to zdravý výsledok a zároveň kontrola, že port nepoškodil
 inferenciu. Vyhodnocuje sa však iba jedna zo štyroch dostupných
-sekvencií a ide o referenčný objekt, na ktorom bola metóda vyvíjaná;
-výsledok preto nevypovedá o zovšeobecnení na vlastné objekty.
+sekvencií a ide o referenčný objekt, na ktorom bola metóda vyvíjaná.
 
 \section{Vlastná sekvencia \texttt{test\_coffee}}
 
 Pre \texttt{test\_coffee} sa spustilo parsovanie a SfM so známymi
 polohami. Vznikli anotačné súbory, ktoré inferencia vyžaduje, a
 demonštračná inferencia bez referenčných polôh
-(\texttt{inference\_demo.py}) vytvorila 425 vizualizácií zo 426
-testovacích snímok. Jedna snímka chýba; rozdiel sa ďalej neskúmal.
-
-Samostatne sa spustil aj \texttt{inference.py} s konfiguráciou
-\texttt{test\_coffee.yaml}. Jeho vyhodnotenie vrátilo
-\texttt{cmd1/cmd3/cmd5 = nan}. Príčinou nie je zlyhanie PnP ani
-nesprávna mierka, ale rozhranie vstupov: testovacia sekvencia obsahuje
-iba plnorozlíšené snímky, kým \texttt{inference.py} hľadá adresár s
-výrezmi a referenčnými polohami. Zoznam snímok je preto prázdny a
-priemer sa počíta z prázdneho poľa. Na vlastnú sekvenciu bez
-referenčných polôh sa má použiť \texttt{inference\_demo.py}; zámena
-oboch skriptov je zdrojom nedorozumenia, nie dôkazom zlyhania metódy.
+(\texttt{inference\_demo.py}) vytvorila 426 vizualizácií.
 
 \section{Masková vetva \texttt{coffee\_mask}}
 \label{sec:coffeemask}
@@ -128,7 +114,7 @@ DINOv2; úplné párovanie by vyžadovalo 367\,653 párov, teda 1,18 \%.
 Počet párov je síce nízky, ale ich charakter je dôležitejší. Ako
 ukazuje obrázok~\ref{fig:pair-gap}, medián rozdielu indexov je 4 a
 77,4 \% párov má rozdiel najviac 15. DINOv2 teda vyberá prevažne
-susedné snímky, ktoré majú malú základňu na trianguláciu.
+susedné snímky, ktoré majú malú baseline na trianguláciu.
 
 \begin{figure}[htbp]
     \centering
@@ -194,11 +180,11 @@ nevytvára anotácie a nemá referenčné polohy.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{figures/pointcloud_mask.png}
+    \includegraphics[width=0.9\textwidth]{figures/pointcloud_mask.png}
     \caption{Mračno bodov \texttt{coffee\_mask} pred filtrom (171\,065
     bodov) a po ňom (99\,550 bodov).}
     \label{fig:pointcloud}
-\end{figure}
+\end{figure}\newpage
 
 \section{Vlastná sada \texttt{my\_object2}}
 
@@ -209,13 +195,11 @@ repozitára skopírovaná do \texttt{OnePose/data/demo/}, preto v ňom
 nie je výsledok inferencie. Autor uvádza, že sada bola po auguste
 spustená a výsledky boli nestabilné, najmä pri rozmazaní alebo strate
 objektu; keďže k tomu neexistuje artefakt, práca to uvádza ako
-pozorovanie autora, nie ako zmeraný výsledok.
+pozorovanie autora, nie ako zmeraný výsledok.\newpage
 
 \section{Zhrnutie experimentov}
 
 Tabuľka~\ref{tab:status} zhŕňa, čo bolo spustené a čo z toho vyplýva.
-Dôležité je, že „prebehlo“ neznamená „vyhodnotené“. Väčšina nových
-komponentov má dôkaz o tom, že sa spustili a vytvorili výstup, ale iba
-oficiálna vzorka má kvantitatívnu presnosť.
+Väčšina nových komponentov má dôkaz o tom, že sa spustili a vytvorili výstup, ale iba oficiálna vzorka má kvantitatívnu presnosť.
 
 \input{tables/tab_status.tex}

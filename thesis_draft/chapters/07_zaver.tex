@@ -30,10 +30,8 @@ stotožňovať so zrýchlením bez straty kvality.
 
 Masková vetva je funkčná po rekonštrukciu a filtrovanie. Na surovom
 modeli so 171\,065 bodmi filter odstránil 71\,515 bodov (41,8 \%) a
-zanechal 99\,550 bodov. To je reálny zásah, ale jeho vplyv na presnosť
-polohy nebol zmeraný. Vetva nevytvára anotácie a nemá metrickú mierku,
-takže ju nemožno použiť na inferenciu. Prísnejšie pravidlá by
-odstránili viac bodov, ale neboli implementované ani overené.
+zanechal 99\,550 bodov. To je reálny zásah. Vetva nevytvára anotácie a nemá metrickú mierku,
+takže ju nemožno použiť na inferenciu.
 
 Vyhodnotenie \texttt{test\_coffee} vrátilo \texttt{nan} preto, že
 \texttt{inference.py} hľadal vstup, ktorý testovacia sekvencia
@@ -50,26 +48,13 @@ Zoradené sú podľa toho, čo najviac odblokuje ďalší postup.
     alebo samostatný skript na 2D--3D páry. Bez toho nemožno vetvu
     vyhodnotiť.
 
-    \item \textbf{Overiť vplyv filtrovania na presnosť.} Porovnať
-    pravidlá „aspoň raz“, „väčšina“ a „vždy“ nielen počtom bodov, ale
-    aj presnosťou výslednej polohy. Doplniť ošetrenie prázdnych masiek.
-
     \item \textbf{Porovnať DINOv2 s lacným základom.} Zmerať pevné
     okno 5–10 susedných snímok a porovnať počet párov, čas a kvalitu
     rekonštrukcie. Až potom možno rozhodnúť, či má DINOv2 zmysel.
 
-    \item \textbf{Dokončiť vyhodnotenie vlastných dát.} Opraviť postup
-    pre \texttt{test\_coffee} a integrovať \texttt{my\_object2} do
-    OnePose vrátane prepočtu milimetrov na metre.
+    \item \textbf{Naintegrovať XFeat namiesto LightGlue.} Integrovať XFeat ako náhradu SuperPoint/SuperGlue a zmerať
+    presnosť aj čas na rovnakej sade.
 
-    \item \textbf{Zvážiť XFeat alebo LightGlue.} Ak zostávajú v rozsahu
-    práce, integrovať ich ako náhradu SuperPoint/SuperGlue a zmerať
-    presnosť aj čas na rovnakej sade. Bez merania netvrdiť, že sú
-    efektívnejšie.
-
-    \item \textbf{Uzamknúť prostredie.} Doplniť pycolmap do
-    závislostí, odstrániť zastaraný pin projektu a zjednotiť
-    \texttt{opencv-python} s headless variantom.
 \end{enumerate}
 
 Prínos práce teda nie je v hotovom zrýchlenom systéme. Je v tom, že

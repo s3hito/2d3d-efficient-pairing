@@ -1,6 +1,3 @@
-% ============================================================
-% Kapitola 4 -- Návrh a implementácia riešenia
-% ============================================================
 
 \chapter{Návrh a implementácia riešenia}
 \label{chap:navrh}
@@ -47,10 +44,10 @@ zatiaľ nedá spustiť inferencia.
 \node[box, below=4mm of post] (inf) {Inferencia};
 
 \node[new, above=9mm of parse] (aruco) {ArUco zberač\\(experiment)};
-\node[new, below=17mm of arkit] (masks) {Plné snímky\\+ masky SAM3};
+\node[new, below=17mm of arkit] (masks) {Plné snímky};
 \node[new, below=17mm of parse] (dino) {DINOv2\\výber párov};
 \node[new, below=17mm of sfm] (colmap) {pycolmap\\SfM};
-\node[new, below=17mm of post] (filter) {Filtrácia\\maskami};
+\node[new, below=17mm of post] (filter) {Filtrácia\\ (masky SAM3)};
 
 
 \draw[arr] (arkit) -- (parse);
@@ -150,7 +147,7 @@ všetkých 858 plnorozlíšených snímkach. Výstupom je binárna maska s
 hodnotami 0 a 1, ktorá má rovnaké rozlíšenie a orientáciu ako snímka.
 Masky sa neukladali do repozitára ako trénované dáta; sú iba
 medzivýsledkom pre filtrovanie. Kvalita je dostatočná na to, aby maska
-kopírovala obrys nádoby, ale nie je dokonalá: niketory snimky majú prázdnu
+kopírovala obrys nádoby, ale nie je dokonalá: jedna snimka má prázdnu
 masku, čo je ojedinelé zlyhanie modelu.
 
 \section{Výber párov obrázkov pomocou DINOv2}
@@ -189,9 +186,7 @@ extrakcie príznakov, párovania, prázdneho modelu a triangulácie, ktorú
 používa pôvodná vetva.
 
 Na 858 snímkach sa zaregistrovali všetky kamery a vznikol model so
-171\,065 bodmi. Každá snímka má vlastnú kameru, pretože sa nezdieľali
-parametre. To je pri sekvencii z jedného zariadenia zbytočne
-konzervatívne, ale pre experiment postačujúce.
+171,065 bodmi. Pycolmap odhadol pre každú snímku vlastnú kameru (model SIMPLE\_RADIAL), hoci všetky snímky pochádzajú z jedného zariadenia. Odhady sa pritom líšia: ohnisková vzdialenosť sa pohybuje od 1 520 do 1 609 px (medián 1 553 px). Spoločné vnútorné parametre by boli fyzikálne správnejšie a znížili by počet voľných parametrov modelu; ich vplyv na rekonštrukciu sa nevyhodnotil.
 
 \section{Filtrovanie 3D bodov segmentačnými maskami}
 \label{sec:filtrovanie}

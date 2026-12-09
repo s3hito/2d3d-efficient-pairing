@@ -409,10 +409,10 @@
       \verb https://arxiv.org/abs/2304.07193
       \endverb
     \endentry
-    \entry{carion2025sam3}{misc}{}{}
+    \entry{carion2025sam3}{article}{}{}
       \true{moreauthor}
       \true{morelabelname}
-      \name{author}{6}{}{%
+      \name{author}{10}{}{%
         {{hash=0cb223da593b5653feac6f6eabcbe82d}{%
            family={Carion},
            familyi={C\bibinitperiod},
@@ -443,31 +443,72 @@
            familyi={S\bibinitperiod},
            given={Didac},
            giveni={D\bibinitperiod}}}%
+        {{hash=83e13f54ab022aa655b26c9010b1d40a}{%
+           family={Ryali},
+           familyi={R\bibinitperiod},
+           given={Chaitanya},
+           giveni={C\bibinitperiod}}}%
+        {{hash=31b49c6a8ac57b864a8f786dbd352066}{%
+           family={Alwala},
+           familyi={A\bibinitperiod},
+           given={Kalyan\bibnamedelima Vasudev},
+           giveni={K\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=ef266bf11aefb1b744d9c035c88f8c07}{%
+           family={Khedr},
+           familyi={K\bibinitperiod},
+           given={Haitham},
+           giveni={H\bibinitperiod}}}%
+        {{hash=dd6afcdc39a3b4f63d722e23450c1d48}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Andrew},
+           giveni={A\bibinitperiod}}}%
       }
       \strng{namehash}{4963c2a11ef1b07108a62832acac80e9}
-      \strng{fullhash}{33716e18bebd0a319073a0fafc07949c}
-      \strng{fullhashraw}{33716e18bebd0a319073a0fafc07949c}
+      \strng{fullhash}{3c9cf8358fc70652c358815c4315afb9}
+      \strng{fullhashraw}{3c9cf8358fc70652c358815c4315afb9}
       \strng{bibnamehash}{4963c2a11ef1b07108a62832acac80e9}
       \strng{authorbibnamehash}{4963c2a11ef1b07108a62832acac80e9}
       \strng{authornamehash}{4963c2a11ef1b07108a62832acac80e9}
-      \strng{authorfullhash}{33716e18bebd0a319073a0fafc07949c}
-      \strng{authorfullhashraw}{33716e18bebd0a319073a0fafc07949c}
+      \strng{authorfullhash}{3c9cf8358fc70652c358815c4315afb9}
+      \strng{authorfullhashraw}{3c9cf8358fc70652c358815c4315afb9}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{eprintclass}{cs.CV}
-      \field{eprinttype}{arXiv}
-      \field{title}{{SAM} 3: Segment Anything with Concepts}
+      \field{journaltitle}{arXiv preprint arXiv:2511.16719}
+      \field{title}{Sam 3: Segment anything with concepts}
       \field{year}{2025}
-      \verb{eprint}
-      \verb 2511.16719
-      \endverb
-      \verb{urlraw}
-      \verb https://arxiv.org/abs/2511.16719
-      \endverb
-      \verb{url}
-      \verb https://arxiv.org/abs/2511.16719
+    \endentry
+    \entry{zhang2000flexible}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=bdc0f902bd5651d491e1d2e1f9b442fc}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Zhengyou},
+           giveni={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{fullhash}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{fullhashraw}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{bibnamehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{authorbibnamehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{authornamehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{authorfullhash}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{authorfullhashraw}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
+      \field{number}{11}
+      \field{title}{A Flexible New Technique for Camera Calibration}
+      \field{volume}{22}
+      \field{year}{2000}
+      \field{pages}{1330\bibrangedash 1334}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1109/34.888718
       \endverb
     \endentry
     \entry{garrido2014aruco}{article}{}{}
@@ -530,8 +571,8 @@
       \strng{authornamehash}{8b36e9207c24c76e6719268e49201d94}
       \strng{authorfullhash}{8b36e9207c24c76e6719268e49201d94}
       \strng{authorfullhashraw}{8b36e9207c24c76e6719268e49201d94}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{note}{Accessed: 2026-04-14}

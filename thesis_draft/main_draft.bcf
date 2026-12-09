@@ -2391,9 +2391,10 @@
     <bcf:citekey order="15" intorder="1">sarlin2019coarse</bcf:citekey>
     <bcf:citekey order="16" intorder="1">carion2025sam3</bcf:citekey>
     <bcf:citekey order="17" intorder="1">carion2025sam3</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">garrido2014aruco</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">NotebookLM</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">opencode2026</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">zhang2000flexible</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">garrido2014aruco</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">NotebookLM</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">opencode2026</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

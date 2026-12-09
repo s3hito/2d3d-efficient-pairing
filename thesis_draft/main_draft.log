@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.7)  8 DEC 2026 23:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.7)  9 DEC 2026 03:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1004,24 +1004,24 @@ Package babel Info: 'slovak' activates 'slovak' shorthands.
 )
 \openout1 = `main_draft.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 74.
-LaTeX Font Info:    ... okay on input line 74.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 74.
-LaTeX Font Info:    ... okay on input line 74.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 74.
-LaTeX Font Info:    ... okay on input line 74.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 74.
-LaTeX Font Info:    ... okay on input line 74.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 74.
-LaTeX Font Info:    ... okay on input line 74.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 74.
-LaTeX Font Info:    ... okay on input line 74.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 74.
-LaTeX Font Info:    ... okay on input line 74.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 74.
-LaTeX Font Info:    ... okay on input line 74.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 74.
-LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1083,7 +1083,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 g
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 74.
+Package hyperref Info: Link coloring OFF on input line 57.
  (main_draft.out) (main_draft.out)
 \@outlinefile=\write5
 \openout5 = `main_draft.out'.
@@ -1102,8 +1102,8 @@ Package biblatex Info: Automatic encoding selection.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main_draft.bbl' found.
 (main_draft.bbl)
-Package biblatex Info: Reference section=0 on input line 74.
-Package biblatex Info: Reference segment=0 on input line 74.
+Package biblatex Info: Reference section=0 on input line 57.
+Package biblatex Info: Reference segment=0 on input line 57.
 Package babel Info: Main language set to 'slovak'.
  [1
 
@@ -1112,8 +1112,8 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.118 \chapter
-              *{Abstract} [1
+l.89 \chapter
+             *{Abstract} [1
 
 ] [2
 
@@ -1135,196 +1135,212 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 \openout6 = `main_draft.toc'.
 
 Package babel Info: 'slovak' activates 'slovak' shorthands.
-(babel)             Reported on input line 141.
+(babel)             Reported on input line 99.
  [4] (chapters/01_uvod.tex
 Kapitola 1.
-[5
-
-]) (chapters/02_sucasny_stav.tex [6]
-Kapitola 2.
-[7
+) (chapters/02_sucasny_stav.tex [5
 
 ]
-<images/Superpoin_comparison.png, id=311, 835.923pt x 496.254pt>
+Kapitola 2.
+[6
+
+]
+<images/Superpoin_comparison.png, id=314, 835.923pt x 496.254pt>
 File: images/Superpoin_comparison.png Graphic file (type png)
 <use images/Superpoin_comparison.png>
-Package pdftex.def Info: images/Superpoin_comparison.png  used on input line 58
+Package pdftex.def Info: images/Superpoin_comparison.png  used on input line 52
 .
 (pdftex.def)             Requested size: 234.73654pt x 139.35149pt.
-<images/Lightglue_performace.png, id=316, 622.7265pt x 460.119pt>
+<images/Lightglue_performace.png, id=319, 622.7265pt x 460.119pt>
 File: images/Lightglue_performace.png Graphic file (type png)
 <use images/Lightglue_performace.png>
-Package pdftex.def Info: images/Lightglue_performace.png  used on input line 77
+Package pdftex.def Info: images/Lightglue_performace.png  used on input line 71
 .
 (pdftex.def)             Requested size: 256.07741pt x 189.21167pt.
- [8 <./images/Superpoin_comparison.png>]
-<images/xfeat_performace_comparison.png, id=326, 602.25pt x 403.5075pt>
+ [7 <./images/Superpoin_comparison.png>]
+<images/xfeat_performace_comparison.png, id=329, 602.25pt x 403.5075pt>
 File: images/xfeat_performace_comparison.png Graphic file (type png)
 <use images/xfeat_performace_comparison.png>
 Package pdftex.def Info: images/xfeat_performace_comparison.png  used on input 
-line 93.
+line 87.
 (pdftex.def)             Requested size: 213.39568pt x 142.97833pt.
- [9 <./images/Lightglue_performace.png> <./images/xfeat_performace_comparison.p
+ [8 <./images/Lightglue_performace.png> <./images/xfeat_performace_comparison.p
 ng>]
-<images/xfeat_quality_comparison.png, id=340, 950.95274pt x 314.3745pt>
+<images/xfeat_quality_comparison.png, id=343, 950.95274pt x 314.3745pt>
 File: images/xfeat_quality_comparison.png Graphic file (type png)
 <use images/xfeat_quality_comparison.png>
 Package pdftex.def Info: images/xfeat_quality_comparison.png  used on input lin
-e 119.
+e 113.
 (pdftex.def)             Requested size: 341.43437pt x 112.87251pt.
-<images/colmap_reconstruction.png, id=343, 790.75426pt x 284.262pt>
+<images/colmap_reconstruction.png, id=346, 790.75426pt x 284.262pt>
 File: images/colmap_reconstruction.png Graphic file (type png)
 <use images/colmap_reconstruction.png>
 Package pdftex.def Info: images/colmap_reconstruction.png  used on input line 1
-36.
+30.
 (pdftex.def)             Requested size: 341.43437pt x 122.73775pt.
- [10 <./images/xfeat_quality_comparison.png> <./images/colmap_reconstruction.pn
-g>] [11]
-<images/onepose_pipeline.png, id=366, 393.2145pt x 209.583pt>
+ [9 <./images/xfeat_quality_comparison.png> <./images/colmap_reconstruction.png
+>] [10]
+<images/onepose_pipeline.png, id=369, 393.2145pt x 209.583pt>
 File: images/onepose_pipeline.png Graphic file (type png)
 <use images/onepose_pipeline.png>
-Package pdftex.def Info: images/onepose_pipeline.png  used on input line 189.
+Package pdftex.def Info: images/onepose_pipeline.png  used on input line 183.
 (pdftex.def)             Requested size: 426.79135pt x 227.49432pt.
- [12 <./images/onepose_pipeline.png>]
-<images/cats_segmented.jpg, id=380, 424.58624pt x 258.9675pt>
+ [11 <./images/onepose_pipeline.png>]
+<images/cats_segmented.jpg, id=382, 424.58624pt x 258.9675pt>
 File: images/cats_segmented.jpg Graphic file (type jpg)
 <use images/cats_segmented.jpg>
-Package pdftex.def Info: images/cats_segmented.jpg  used on input line 248.
+Package pdftex.def Info: images/cats_segmented.jpg  used on input line 242.
 (pdftex.def)             Requested size: 256.07741pt x 156.1957pt.
- [13 <./images/cats_segmented.jpg>]
-<images/sam_demo.png, id=387, 411.78844pt x 207.77625pt>
+ [12 <./images/cats_segmented.jpg>]
+<images/sam_demo.png, id=390, 411.78844pt x 207.77625pt>
 File: images/sam_demo.png Graphic file (type png)
 <use images/sam_demo.png>
-Package pdftex.def Info: images/sam_demo.png  used on input line 265.
+Package pdftex.def Info: images/sam_demo.png  used on input line 259.
 (pdftex.def)             Requested size: 341.43437pt x 172.27985pt.
- [14 <./images/sam_demo.png>])
-(chapters/03_ciel_metodika.tex [15]
+ [13 <./images/sam_demo.png>])
+(chapters/03_ciel_metodika.tex [14]
 Kapitola 3.
-[16
+[15
 
 ]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 62.
- (tables/tab_datasets.tex) [17] (tables/tab_environment.tex))
-(chapters/04_navrh_implementacia.tex [18]
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 58.
+ (tables/tab_datasets.tex) [16] (tables/tab_environment.tex))
+(chapters/04_navrh_implementacia.tex [17]
 Kapitola 4.
-[19
+[18
 
-] [20] [21]) (chapters/05_experimenty_vysledky.tex [22]
+] [19] [20]
+Overfull \hbox (26.06535pt too wide) in paragraph at lines 188--190
+\T1/cmr/m/n/12 bodmi. Py-col-map od-ha-dol pre kaºdú snímku vlastnú ka-meru (mo
+-del SIM-PLE_RADIAL),
+ []
+
+) (chapters/05_experimenty_vysledky.tex [21]
 Kapitola 5.
-<images/colmap_building_mask_1.png, id=451, 487.8225pt x 179.16937pt>
+<images/colmap_building_mask_1.png, id=455, 487.8225pt x 179.16937pt>
 File: images/colmap_building_mask_1.png Graphic file (type png)
 <use images/colmap_building_mask_1.png>
 Package pdftex.def Info: images/colmap_building_mask_1.png  used on input line 
-38.
+35.
 (pdftex.def)             Requested size: 192.0548pt x 70.53737pt.
-<images/colmap_building_mask_2.png, id=452, 490.83376pt x 179.92218pt>
+<images/colmap_building_mask_2.png, id=456, 490.83376pt x 179.92218pt>
 File: images/colmap_building_mask_2.png Graphic file (type png)
 <use images/colmap_building_mask_2.png>
 Package pdftex.def Info: images/colmap_building_mask_2.png  used on input line 
-39.
+36.
 (pdftex.def)             Requested size: 192.0548pt x 70.39998pt.
-<images/colmap_building_reconstruction_mask_1.png, id=454, 775.698pt x 430.0065
+<images/colmap_building_reconstruction_mask_1.png, id=458, 775.698pt x 430.0065
 pt>
 File: images/colmap_building_reconstruction_mask_1.png Graphic file (type png)
 <use images/colmap_building_reconstruction_mask_1.png>
 Package pdftex.def Info: images/colmap_building_reconstruction_mask_1.png  used
- on input line 54.
+ on input line 51.
 (pdftex.def)             Requested size: 153.64514pt x 85.17303pt.
-<images/colmap_building_reconstruction_mask_2.png, id=455, 952.7595pt x 546.240
+<images/colmap_building_reconstruction_mask_2.png, id=459, 952.7595pt x 546.240
 75pt>
 File: images/colmap_building_reconstruction_mask_2.png Graphic file (type png)
 <use images/colmap_building_reconstruction_mask_2.png>
 Package pdftex.def Info: images/colmap_building_reconstruction_mask_2.png  used
- on input line 55.
+ on input line 52.
 (pdftex.def)             Requested size: 128.0387pt x 73.40591pt.
-[23
+[22
 
 ]
-<images/bowl.jpg, id=464, 214.5105pt x 126.4725pt>
+<images/bowl.jpg, id=468, 214.5105pt x 126.4725pt>
 File: images/bowl.jpg Graphic file (type jpg)
 <use images/bowl.jpg>
-Package pdftex.def Info: images/bowl.jpg  used on input line 71.
+Package pdftex.def Info: images/bowl.jpg  used on input line 67.
 (pdftex.def)             Requested size: 192.0548pt x 113.23752pt.
-<images/bowl_mask.png, id=465, 207.77625pt x 127.97812pt>
+<images/bowl_mask.png, id=469, 207.77625pt x 127.97812pt>
 File: images/bowl_mask.png Graphic file (type png)
 <use images/bowl_mask.png>
-Package pdftex.def Info: images/bowl_mask.png  used on input line 72.
+Package pdftex.def Info: images/bowl_mask.png  used on input line 68.
 (pdftex.def)             Requested size: 192.0548pt x 118.29979pt.
- (tables/tab_cmd.tex) [24 <./images/colmap_building_mask_1.png> <./images/colma
+ (tables/tab_cmd.tex) [23 <./images/colmap_building_mask_1.png> <./images/colma
 p_building_mask_2.png> <./images/colmap_building_reconstruction_mask_1.png> <./
 images/colmap_building_reconstruction_mask_2.png> <./images/bowl.jpg> <./images
 /bowl_mask.png>]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <17.28> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 93.
-<figures/pair_gap_hist.png, id=479, 469.755pt x 231.264pt>
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 89.
+<figures/pair_gap_hist.png, id=482, 469.755pt x 231.264pt>
 File: figures/pair_gap_hist.png Graphic file (type png)
 <use figures/pair_gap_hist.png>
-Package pdftex.def Info: figures/pair_gap_hist.png  used on input line 114.
+Package pdftex.def Info: figures/pair_gap_hist.png  used on input line 110.
 (pdftex.def)             Requested size: 307.29028pt x 151.27965pt.
- (tables/tab_reconstruction.tex [25 <./figures/pair_gap_hist.png>])
-<figures/mask_quality.png, id=489, 939.51pt x 505.89pt>
+ (tables/tab_reconstruction.tex [24 <./figures/pair_gap_hist.png>])
+<figures/mask_quality.png, id=493, 939.51pt x 505.89pt>
 File: figures/mask_quality.png Graphic file (type png)
 <use figures/mask_quality.png>
-Package pdftex.def Info: figures/mask_quality.png  used on input line 139.
+Package pdftex.def Info: figures/mask_quality.png  used on input line 135.
 (pdftex.def)             Requested size: 307.29028pt x 165.46211pt.
- [26 <./figures/mask_quality.png>] (tables/tab_mask_rules.tex)
-<figures/mask_rule_counts.png, id=500, 469.755pt x 231.264pt>
+ [25 <./figures/mask_quality.png>] (tables/tab_mask_rules.tex)
+<figures/mask_rule_counts.png, id=504, 469.755pt x 231.264pt>
 File: figures/mask_rule_counts.png Graphic file (type png)
 <use figures/mask_rule_counts.png>
-Package pdftex.def Info: figures/mask_rule_counts.png  used on input line 164.
+Package pdftex.def Info: figures/mask_rule_counts.png  used on input line 160.
 (pdftex.def)             Requested size: 256.07741pt x 126.0699pt.
-<figures/pointcloud_mask.png, id=502, 650.43pt x 578.16pt>
+<figures/pointcloud_mask.png, id=506, 650.43pt x 578.16pt>
 File: figures/pointcloud_mask.png Graphic file (type png)
 <use figures/pointcloud_mask.png>
-Package pdftex.def Info: figures/pointcloud_mask.png  used on input line 178.
+Package pdftex.def Info: figures/pointcloud_mask.png  used on input line 174.
 (pdftex.def)             Requested size: 256.07741pt x 227.62523pt.
- [27 <./figures/mask_rule_counts.png>]
-<figures/mug_pred_0.jpg, id=512, 3854.4pt x 2168.1pt>
+ [26 <./figures/mask_rule_counts.png>]
+<figures/mug_pred_0.jpg, id=516, 3854.4pt x 2168.1pt>
 File: figures/mug_pred_0.jpg Graphic file (type jpg)
 <use figures/mug_pred_0.jpg>
-Package pdftex.def Info: figures/mug_pred_0.jpg  used on input line 196.
+Package pdftex.def Info: figures/mug_pred_0.jpg  used on input line 192.
 (pdftex.def)             Requested size: 204.85802pt x 115.22633pt.
-<figures/mug_pred_60.jpg, id=513, 3854.4pt x 2168.1pt>
+<figures/mug_pred_60.jpg, id=517, 3854.4pt x 2168.1pt>
 File: figures/mug_pred_60.jpg Graphic file (type jpg)
 <use figures/mug_pred_60.jpg>
-Package pdftex.def Info: figures/mug_pred_60.jpg  used on input line 197.
+Package pdftex.def Info: figures/mug_pred_60.jpg  used on input line 193.
 (pdftex.def)             Requested size: 204.85802pt x 115.22633pt.
- [28 <./figures/pointcloud_mask.png> <./figures/mug_pred_0.jpg> <./figures/mug_
+ [27 <./figures/pointcloud_mask.png> <./figures/mug_pred_0.jpg> <./figures/mug_
 pred_60.jpg>] (tables/tab_status.tex))
-(chapters/06_diskusia.tex [29]
+(chapters/06_diskusia.tex [28]
 Kapitola 6.
-[30
+[29
 
-] [31] [32]) (chapters/07_zaver.tex [33]
+] [30] [31]) (chapters/07_zaver.tex [32]
 Kapitola 7.
-[34
+[33
 
-]) (chapters/B_ai_nastroje.tex [35]
+]) (chapters/A_navod.tex [34]
 Dodatok A.
-) [36
+[35
 
-] [37
+]) (chapters/B_ai_nastroje.tex [36]
+Dodatok B.
+) [37
 
-] [38] (main_draft.aux)
+] [38
+
+]
+Overfull \hbox (1.45393pt too wide) in paragraph at lines 113--113
+\T1/cmr/m/it/12 IEEE Trans-ac-ti-ons on Pat-tern Ana-ly-sis and Ma-chine In-tel
+-li-gence \T1/cmr/m/n/12 22.11 (2000),
+ []
+
+[39] (main_draft.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-26>
  ***********
 Package rerunfilecheck Info: File `main_draft.out' has not changed.
-(rerunfilecheck)             Checksum: 25DC73BC74ED41751F7CA44945137E93;9224.
+(rerunfilecheck)             Checksum: 67A81960C9FEB6A0EE1CEA4D56216819;9418.
 Package logreq Info: Writing requests to 'main_draft.run.xml'.
 \openout1 = `main_draft.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 32067 strings out of 467230
- 617282 string characters out of 5401300
- 1446924 words of memory out of 5000000
- 60950 multiletter control sequences out of 15000+600000
+ 32087 strings out of 467230
+ 617815 string characters out of 5401300
+ 1447046 words of memory out of 5000000
+ 60960 multiletter control sequences out of 15000+600000
  649350 words of font info for 92 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 92i,12n,94p,701b,2156s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 92i,11n,94p,938b,2156s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1
 200.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
 ectt1000.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
@@ -1333,11 +1349,11 @@ ec/dpi600\ectt1728.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jkna
 ppen/ec/dpi600\ecrm0800.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour
 /jknappen/ec/dpi600\ectt1095.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts/pk/l
 jfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\hiro\AppData\Local\MiKTeX\fonts
-/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\hiro\AppData\Local\MiKTeX\
-fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\hiro\AppData\Local\Mi
-KTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\hiro\AppData\Loc
-al\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\hiro\AppDat
-a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\hiro\A
+/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\hiro\AppData\Local\MiKTeX\
+fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\hiro\AppData\Local\Mi
+KTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\hiro\AppData\Loc
+al\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\hiro\AppDat
+a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\hiro\A
 ppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\h
 iro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Us
 ers\hiro\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <
@@ -1350,9 +1366,9 @@ s/cm/cmex10.pfb><C:/Users/hiro/AppData/Local/Programs/MiKTeX/fonts/type1/public
 nts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/hiro/AppData/Local/Programs/Mi
 KTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/hiro/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on main_draft.pdf (39 pages, 14448877 bytes).
+Output written on main_draft.pdf (40 pages, 14458322 bytes).
 PDF statistics:
- 1430 PDF objects out of 1440 (max. 8388607)
- 135 named destinations out of 1000 (max. 500000)
- 521 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1465 PDF objects out of 1728 (max. 8388607)
+ 142 named destinations out of 1000 (max. 500000)
+ 529 words of extra memory for PDF output out of 10000 (max. 10000000)
 

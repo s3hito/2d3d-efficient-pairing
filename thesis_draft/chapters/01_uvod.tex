@@ -1,7 +1,3 @@
-% ============================================================
-% Kapitola 1 -- Úvod
-% Nový text; nadväzuje na pôvodný úvod v main.txt.
-% ============================================================
 
 \chapter{Úvod}
 \label{chap:uvod}
@@ -34,24 +30,5 @@ hardvérom. Ďalším obmedzením je spôsob výberu párov snímok a
 spracovanie celého pozadia, ktoré sa do 3D modelu dostáva spolu s
 objektom.
 
-Táto práca je správou o rozpracovanom riešení, nie finálnou verziou
-diplomovej práce. Zodpovedá približne polovici plánovaného rozsahu a
-opisuje, ktoré zásahy do pôvodného OnePose sa skúsili a čo z nich
-zatiaľ vyplýva. Prvým je port do Pythonu 3.12 a súčasného PyTorch.
-Druhým je experimentálny zberač dát s ArUco doskou: pôvodná aplikácia
-pre iOS v čase práce nefungovala, pretože jej servery boli nedostupné,
-a zberač mal overiť, či sa pôvodná vetva dá rozbehnúť bez Apple
-zariadenia. Tretím je experimentálny výber párov pomocou DINOv2, ktorý
-nahradil chýbajúce známe polohy. Štvrtým je masková vetva: segmentačné
-masky SAM3 a rekonštrukcia pycolmap bez známych pôz. Piatym je
-vyhodnotenie a pomenovanie obmedzení.
-
-Práca zámerne nepredstiera, že všetky časti sú dokončené. Referenčný beh je overený, zberač je mechanicky funkčný a masková
-vetva po rekonštrukcii odstráni väčšinu bodov pozadia. Masková vetva
-však nevytvára anotácie a nedá sa z nej spustiť
-inferencia. Integrácia príznakov XFeat, ktorá bola pôvodne plánovaná,
-v repozitári neexistuje a v texte sa neuvádza ako vykonaná. Práve
-tento rozdiel medzi plánom a stavom je dôvodom, prečo práca venuje
-samostatnú kapitolu interpretácii výsledkov.
-
+Práca zasahuje do pôvodného systému v štyroch miestach: port do Pythonu 3.12 a súčasného PyTorch, zberač dát s ArUco doskou namiesto aplikácie pre iOS (jej servery boli v čase práce nedostupné), výber párov snímok pomocou DINOv2 a maskovú vetvu so segmentáciou SAM3 a rekonštrukciou pycolmap bez známych pôz. Port je overený na oficiálnej vzorke a zberač vytvoril sadu, ktorá prešla celou pôvodnou vetvou. Výber párov a masková vetva sú prototypy: vetva končí pred anotáciami, a preto sa z nej zatiaľ nedá spustiť inferencia. Dôsledky popisuje kapitola~\ref{chap:diskusia}.
 

@@ -1,9 +1,3 @@
-% ============================================================
-% Kapitola 2 -- Súčasný stav problematiky
-% Pôvodný text z main.txt (kap. 2 a 3) je zachovaný a doplnený
-% o časti potrebné pre novú prácu. Jazykové chyby pôvodného
-% textu boli opravené; vecné zmeny sú vyznačené v patches/.
-% ============================================================
 
 \chapter{Súčasný stav problematiky}
 \label{chap:stav}
@@ -215,7 +209,7 @@ presnú trianguláciu.
 \subsection{DINOv2}
 
 DINOv2 \cite{oquab2023dinov2} je model vizuálnych príznakov trénovaný
-samostatne bez učiteľa na veľkej množine snímok. Poskytuje
+samoučením na veľkej množine snímok. Poskytuje
 univerzálne deskriptory, ktoré možno použiť bez doladenia na konkrétnu
 úlohu. Model je dostupný vo viacerých veľkostiach; v tejto práci sa používa
 variant \texttt{dinov2\_vitb14\_reg}, teda ViT-B s veľkosťou patchu 14 a s
@@ -268,14 +262,7 @@ segmentácie nových konceptov.
     \label{fig:sam3}
 \end{figure}
 
-Kľúčovou vlastnosťou je, že model namiesto segmentácie na základe kliknutia
-identifikuje, o aký objekt ide, čo umožňuje textovým dotazom maskovať
-špecifické kategórie vo videách. V rámci jedného modelu SAM3 spracúva
-detekciu na úrovni obrazu a sledovanie na úrovni videa. Model je trénovaný na množine SA-Co
-(\emph{Segment Anything with Concepts}), ktorá obsahuje milióny jedinečných
-označení. Je navrhnutý tak, aby bol interaktívny a umožňoval zdokonaľovanie
-masiek, a je vydaný pod licenciou, ktorá je prístupná pre výskum a vývoj
-\cite{carion2025sam3}.
+SAM3 (\emph{Segment Anything Model 3}) \cite{carion2025sam3} segmentuje objekty v obrázkoch a videách podľa textového alebo vizuálneho promptu. Novinkou je \emph{Promptable Concept Segmentation} (PCS): z krátkeho textu, napríklad „coffee jar“, model nájde a vysegmentuje všetky inštancie daného konceptu, nielen jeden objekt vybraný klikom.
 
 V tejto práci SAM3 nevystupuje ako predmet výskumu. Používa sa ako hotový
 nástroj, ktorý pre každú snímku vstupnej sekvencie vytvorí binárnu masku
@@ -297,9 +284,7 @@ obraze so súradnicami v priestore. Pre model dierkovej komory
 \end{equation}
 kde $f_x, f_y$ sú ohniskové vzdialenosti v pixloch, $c_x, c_y$ sú
 súradnice hlavného bodu
-a $(X,Y,Z)$ je bod v súradnicovom systéme kamery. Použitie viacerých pohľadov je dôležité,
-pretože samotná rovnica \eqref{eq:pinhole} neobsahuje skreslenie; model sa
-preto rozširuje o koeficienty radiálneho a tangenciálneho skreslenia.
+a $(X,Y,Z)$ je bod v súradnicovom systéme kamery. Rovnica \eqref{eq:pinhole} nezahŕňa skreslenie objektívu. Reálne kamery ho vykazujú, preto sa model rozširuje o koeficienty radiálneho a tangenciálneho skreslenia. Spolu s ostatnými parametrami sa odhadujú z viacerých snímok kalibračného vzoru \cite{zhang2000flexible}.
 
 ArUco značky sú štvorcové fiduciálne markery s jednoznačným identifikátorom
 \cite{garrido2014aruco}. Z ich štyroch rohov v obraze a známej geometrie

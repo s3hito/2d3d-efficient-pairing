@@ -1,19 +1,17 @@
 [0] Config.pm:344> INFO - This is Biber 2.24
 [0] Config.pm:347> INFO - Logfile is 'main_draft.blg'
-[118] biber-MSWIN64:357> INFO - === 
-[208] Biber.pm:434> INFO - Reading 'main_draft.bcf'
-[366] Biber.pm:1017> INFO - Found 13 citekeys in bib section 0
-[387] Biber.pm:4507> INFO - Processing section 0
-[400] Biber.pm:4700> INFO - Looking for bibtex file 'literatura.bib' for section 0
-[486] bibtex.pm:1752> INFO - LaTeX decoding ...
-[502] bibtex.pm:1558> INFO - Found BibTeX data source 'literatura.bib'
-[567] Biber.pm:4700> INFO - Looking for bibtex file 'literatura_additions.bib' for section 0
-[658] bibtex.pm:1752> INFO - LaTeX decoding ...
-[678] bibtex.pm:1558> INFO - Found BibTeX data source 'literatura_additions.bib'
-[733] UCollate.pm:95> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[734] UCollate.pm:95> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
-[734] Biber.pm:4336> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'sk-SK'
-[751] bbl.pm:707> INFO - Writing 'main_draft.bbl' with encoding 'UTF-8'
-[763] bbl.pm:810> INFO - Output to main_draft.bbl
-[765] Biber.pm:133> WARN - Duplicate entry key: 'sarlin2020superglue' in file 'literatura_additions.bib', skipping ...
-[765] Biber.pm:135> INFO - WARNINGS: 1
+[121] biber-MSWIN64:357> INFO - === 
+[226] Biber.pm:434> INFO - Reading 'main_draft.bcf'
+[390] Biber.pm:1017> INFO - Found 14 citekeys in bib section 0
+[415] Biber.pm:4507> INFO - Processing section 0
+[429] Biber.pm:4700> INFO - Looking for bibtex file 'literatura.bib' for section 0
+[532] bibtex.pm:1752> INFO - LaTeX decoding ...
+[554] bibtex.pm:1558> INFO - Found BibTeX data source 'literatura.bib'
+[632] Biber.pm:4700> INFO - Looking for bibtex file 'literatura_additions.bib' for section 0
+[717] bibtex.pm:1752> INFO - LaTeX decoding ...
+[729] bibtex.pm:1558> INFO - Found BibTeX data source 'literatura_additions.bib'
+[778] UCollate.pm:95> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
+[778] UCollate.pm:95> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[779] Biber.pm:4336> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'sk-SK'
+[797] bbl.pm:707> INFO - Writing 'main_draft.bbl' with encoding 'UTF-8'
+[811] bbl.pm:810> INFO - Output to main_draft.bbl

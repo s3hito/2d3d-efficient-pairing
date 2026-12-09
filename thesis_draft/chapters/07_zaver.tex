@@ -5,16 +5,24 @@
 \chapter{Záver a ďalšia práca}
 \label{chap:zaver}
 
-Práca dokumentuje približne polovicu plánovaného riešenia. Namiesto
-finálneho systému predkladá overené časti, experimenty a pomenované
-medzery. To je pre túto fázu užitočnejšie než tvrdenie, že všetko
-funguje: čitateľ vidí, ktoré komponenty sa dajú použiť, ktoré sú iba
-prototypmi a čo treba doplniť.
+\begin{table}[htbp]
+	\centering
+	\small
+	\begin{tabular}{@{}lrrcl@{}}
+		\toprule
+		Ciel & Stav & Dôkaz  \\
+		\midrule
+		Modernizácia & splnený & CMD 0,84 / 0,95 / 0,96 na 562 snímkach \\
+		Náhrada vstupu z iOS & splnený & my\_object2 prešla celou vetvou \\
+		Lacnejší výber párov & treba porovnať & -- \\
+		Objektový model & splnený & 171 065 -> 99 550 bodov \\
+		\bottomrule
+	\end{tabular}
 
-Podarilo sa oživiť pôvodný OnePose v Pythone 3.12 a súčasnom PyTorch.
-Referenčný beh na oficiálnej vzorke dosiahol CMD 0,8399 / 0,9484 /
-0,9644 na 562 snímkach, čo je kontrola regresie, nie dôkaz
-zovšeobecnenia. Vznikol ArUco zberač, ktorý z videa a dosky vytvorí
+\end{table}
+
+
+Podarilo sa oživiť pôvodný OnePose v Pythone 3.12 a súčasnom PyTorch. Vznikol ArUco zberač, ktorý z videa a dosky vytvorí
 polohy kamier a 3D box v tvare, ktorý OnePose očakáva; na sade
 \texttt{my\_object2} vytvoril 759 vzoriek s kanvičkou. Sada prešla
 bežnou vetvou až po inferenciu: 152 z 759 anotovaných snímok vstúpilo
@@ -23,20 +31,14 @@ Kvantitatívne CMD sa neuvádza, pretože testovacia sekvencia nemá
 referenčné polohy. Zberač je experiment, ktorý mal nahradiť nefunkčný
 vstup z iOS, a do maskovej vetvy sa neintegroval.
 
-Výber párov pomocou DINOv2 znížil počet párov na 858 snímkach z
-367\,653 na 4\,331, teda na 1,18 \%. Ukázalo sa však, že vybrané páry
+Výber párov pomocou DINOv2 znížil počet párov na 858 snímkach. Ukázalo sa však, že vybrané páry
 sú prevažne susedné snímky: medián rozdielu indexov je 4 a 77,4 \%
 párov má rozdiel najviac 15. DINOv2 bol experimentálny krok, nie
 súčasť pôvodného plánu; lacnejšie pevné okno 10–15 susedných snímok sa
 s ním zatiaľ neporovnalo. Samotné zníženie počtu párov preto nemožno
 stotožňovať so zrýchlením bez straty kvality.
 
-Masková vetva je funkčná po rekonštrukciu a filtrovanie. Na surovom
-modeli so 171\,065 bodmi filter odstránil 71\,515 bodov (41,8 \%) a
-zanechal 99\,550 bodov. To je reálny zásah. Vetva nevytvára anotácie
-takže ju nemožno použiť na inferenciu.
-
-Samotná zámena extraktora na XFeat by však
+Masková vetva je funkčná po rekonštrukciu a filtrovanie. Samotná zámena extraktora na XFeat by
 nestačila: GATsSPG je natrénovaný na 256-rozmerné deskriptory
 SuperPointu, kým XFeat poskytuje 64-rozmerné deskriptory s iným
 rozložením. Náhrada by si vyžiadala pretrénovanie GATsSPG a

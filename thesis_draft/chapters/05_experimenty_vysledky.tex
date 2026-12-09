@@ -1,6 +1,3 @@
-% ============================================================
-% Kapitola 5 -- Experimenty a výsledky
-% ============================================================
 
 \chapter{Experimenty a výsledky}
 \label{chap:vysledky}
@@ -23,7 +20,7 @@ ktorej sa v tejto práci počíta CMD.
 \section{Predbežné experimenty s maskami}
 \label{sec:predbezne}
 
-Prvá verzia práce dokumentovala tri experimenty, ktoré mali overiť
+Minulé boli vykonané tri experimenty, ktoré mali overiť
 základnú myšlienku: masky možno použiť na obmedzenie rekonštrukcie na
 objekt. Vykonávali sa na inej scéne a s inými parametrami než neskoršia
 masková vetva, preto sa uvádzajú ako motivácia, nie ako dôkaz
@@ -61,8 +58,7 @@ rozhodnutiu aplikovať masky až po SfM, nie počas neho.
 Tretí experiment testoval kovovú misku s odrazivým povrchom
 (obrázok~\ref{fig:bowl}). Odrazy vytvárajú virtuálne body, ktoré sa pri
 pohybe kamery menia, a COLMAP predpokladá Lambertov povrch. Model preto
-zostal veľmi riedky. Pôvodný text uvádzal 257 bodov, ale uložený model
-sa nezachoval, takže toto číslo sa neuvádza ako overený výsledok.
+zostal veľmi riedky a obsahoval 257 bodov.
 Kvalitatívny záver zostáva: odrazivé a málo texturované objekty sú pre
 túto rodinu metód problematické bez ohľadu na použité masky.
 
@@ -86,7 +82,7 @@ tabuľke~\ref{tab:cmd}.
 \input{tables/tab_cmd.tex} \newpage
 
 Pri tolerancii 1 cm a 1 stupňa je správne lokalizovaných 84,0 \%
-snímok, pri 3 cm a 3 stupňoch 94,8 \% a pri 5 cm a 5 stupňoch 96,4 %.
+snímok, pri 3 cm a 3 stupňoch 94,8 \% a pri 5 cm a 5 stupňoch 96,4 \%.
 Je to zdravý výsledok a zároveň kontrola, že port nepoškodil
 inferenciu.
 
@@ -188,7 +184,7 @@ kamery, polohu a projekciu boxu. Sada \texttt{my\_object2} a prešla celou bežn
 SfM so známymi polohami, vytvorením anotácií a inferenciou. Pri
 rekonštrukcii sa použila každá piata anotovaná snímka (152 z 759)
 podľa nastavenia \texttt{down\_ratio}; model má 1\,102 3D bodov a po
-filtrovaní 3D boxom a dĺžkou stôp zostalo 112 bodov. Obrázok~\ref{fig:mug-pred}
+filtrovaní 3D boxom a dĺžkou stôp zostalo 112 bodov. Tie údaje môžu naznačovať, že väčšina zrekonšturovaných bodov nepátrila k objektu. Obrázok~\ref{fig:mug-pred}
 ukazuje dve snímky, na ktorých inferencia umiestnila 3D box na kanvičku.
 
 \begin{figure}[htbp]

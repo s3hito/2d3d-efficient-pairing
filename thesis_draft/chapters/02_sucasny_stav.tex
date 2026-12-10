@@ -209,6 +209,18 @@ podobných snímok (\emph{image retrieval}): každá snímka sa zhrnie do jedné
 
 \section{Odhad polohy z korešpondencií 2D--3D}
 \label{sec:pnp}
+
+Kalibrácia kamery určuje vnútorné parametre, ktoré spájajú súradnice v
+obraze so súradnicami v priestore. Pre model dierkovej komory
+(\emph{pinhole}) platí
+\begin{equation}
+	\begin{bmatrix} u \\ v \\ 1 \end{bmatrix}
+	\sim
+	\begin{bmatrix} f_x & 0 & c_x \\ 0 & f_y & c_y \\ 0 & 0 & 1 \end{bmatrix}
+	\begin{bmatrix} X \\ Y \\ Z \end{bmatrix},
+	\label{eq:pinhole}
+\end{equation}
+
 Rovnica kamery nezahŕňa skreslenie objektívu. Reálne kamery ho
 vykazujú, preto sa model rozširuje o koeficienty radiálneho a
 tangenciálneho skreslenia, ktoré sa spolu s ostatnými parametrami
@@ -242,7 +254,7 @@ zlepšiť.
 \section{Segmentácia objektov}
 \label{sec:segm}
 Pôvodný OnePose odfiltruje body mimo objektu 3D boxom, ktorý dodá
-ARKit. Bez ARKit treba iný spôsob, ako v 3D modeli oddeliť objekt od pozadia. Používa sa na to segmentácia. Maska je binárny obraz, v ktorom
+ARKit. Bez ARKit je potrebné použiť iný spôsob, ako v 3D modeli oddeliť objekt od pozadia. Používa sa na to segmentácia. Maska je binárny obraz, v ktorom
 1 označuje pixle objektu. Ak je maska známa pre každú snímku, dá sa
 pre každý 3D bod zistiť, či sa v snímkach premieta do objektu
 (kapitola~\ref{chap:modely}).

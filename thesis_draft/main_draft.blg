@@ -1,17 +1,19 @@
 [0] Config.pm:344> INFO - This is Biber 2.24
 [0] Config.pm:347> INFO - Logfile is 'main_draft.blg'
-[121] biber-MSWIN64:357> INFO - === 
-[226] Biber.pm:434> INFO - Reading 'main_draft.bcf'
-[390] Biber.pm:1017> INFO - Found 14 citekeys in bib section 0
-[415] Biber.pm:4507> INFO - Processing section 0
-[429] Biber.pm:4700> INFO - Looking for bibtex file 'literatura.bib' for section 0
-[532] bibtex.pm:1752> INFO - LaTeX decoding ...
-[554] bibtex.pm:1558> INFO - Found BibTeX data source 'literatura.bib'
-[632] Biber.pm:4700> INFO - Looking for bibtex file 'literatura_additions.bib' for section 0
-[717] bibtex.pm:1752> INFO - LaTeX decoding ...
-[729] bibtex.pm:1558> INFO - Found BibTeX data source 'literatura_additions.bib'
-[778] UCollate.pm:95> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
-[778] UCollate.pm:95> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[779] Biber.pm:4336> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'sk-SK'
-[797] bbl.pm:707> INFO - Writing 'main_draft.bbl' with encoding 'UTF-8'
-[811] bbl.pm:810> INFO - Output to main_draft.bbl
+[141] biber-MSWIN64:357> INFO - === 
+[257] Biber.pm:434> INFO - Reading 'main_draft.bcf'
+[424] Biber.pm:1017> INFO - Found 19 citekeys in bib section 0
+[447] Biber.pm:4507> INFO - Processing section 0
+[462] Biber.pm:4700> INFO - Looking for bibtex file 'literatura.bib' for section 0
+[580] bibtex.pm:1752> INFO - LaTeX decoding ...
+[597] bibtex.pm:1558> INFO - Found BibTeX data source 'literatura.bib'
+[680] Biber.pm:4700> INFO - Looking for bibtex file 'literatura_additions.bib' for section 0
+[775] bibtex.pm:1752> INFO - LaTeX decoding ...
+[799] bibtex.pm:1558> INFO - Found BibTeX data source 'literatura_additions.bib'
+[882] UCollate.pm:95> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[883] UCollate.pm:95> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
+[884] Biber.pm:4336> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'sk-SK'
+[904] bbl.pm:707> INFO - Writing 'main_draft.bbl' with encoding 'UTF-8'
+[922] bbl.pm:810> INFO - Output to main_draft.bbl
+[923] Biber.pm:133> WARN - Duplicate entry key: 'lowe2004distinctive' in file 'literatura_additions.bib', skipping ...
+[924] Biber.pm:135> INFO - WARNINGS: 1

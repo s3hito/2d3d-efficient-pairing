@@ -7,8 +7,7 @@ jednotlivým častiam práce: predbežné overenie masiek, referenčný beh
 OnePose, vlastnú sekvenciu \texttt{test\_coffee}, maskovú vetvu
 \texttt{coffee\_mask} a vlastnú sadu \texttt{my\_object2}. Pri každom
 výsledku sa uvádza, na akých dátach vznikol a čo z neho možno
-usudzovať. Čísla, ktoré sa nedali overiť, sa neuvádzajú ako merania.
-
+usudzovať.
 \section{Podmienky experimentov}
 
 Experimenty sa vykonávali na notebooku s GTX 1650 (4 GB VRAM) a 16 GB
@@ -73,7 +72,7 @@ túto rodinu metód problematické bez ohľadu na použité masky.
 
 \section{Referenčný beh OnePose}
 
-Na overenie, že modernizované prostredie nezdegenerovalo, sa spustila
+Na overenie, že modernizované prostredie funguje, sa spustila
 inferencia na oficiálnej vzorke s konfiguráciou
 \texttt{experiment/test\_sample.yaml}. Tá používa referenčné polohy a
 jednu sekvenciu \texttt{matchafranzzi-4} so 562 snímkami. Výsledok je v
@@ -120,6 +119,13 @@ filtrovaní 99\,550 bodov a 824\,678 pozorovaní. Prehľad je v
 tabuľke~\ref{tab:reconstruction}.
 
 \input{tables/tab_reconstruction.tex}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.7\textwidth]{figures/coffee_jar_after_masks.png}
+	\caption{Vysledný poincloud pre objekt \texttt{coffee\_mask}}
+	\label{fig:resulting_pointcloud}
+\end{figure}
+
 
 \subsection{Kvalita masiek}
 
@@ -138,6 +144,7 @@ pravidle by mohla spôsobiť nesprávne vyradenie bodov.
     prázdnu masku, iná najväčšiu plochu.}
     \label{fig:mask-quality}
 \end{figure}
+
 
 \subsection{Filtrovanie bodov}
 

@@ -21,10 +21,10 @@ RANSAC vypočíta 6D poloha.
 
 Obrázok~\ref{fig:pipeline} znázorňuje dve vetvy, ktoré sa v práci
 skúšali. Horná vetva je pôvodná pipeline; jediná zmena je, že vstup z
-iOS zariadenia bolo možné nahradiť ArUco zberačom. Dolná vetva je
-experiment bez známych pôz: namiesto polôh z ARKit sa páry vyberajú
-pomocou DINOv2, rekonštrukciu robí pycolmap a body sa filtrujú
-maskami SAM3. Táto vetva sa zastaví pred anotáciami, takže sa z nej
+iOS zariadenia bolo možné nahradiť ArUco zberačom \cite{liu2026robust}. Dolná vetva je
+experiment bez známych pôz: namiesto polôh z ARKit \cite{ji2025arkit} sa páry vyberajú
+pomocou DINOv2 \cite{oquab2023dinov2}, rekonštrukciu robí pycolmap a body sa filtrujú
+maskami SAM3 \cite{carion2025sam3}. Táto vetva sa zastaví pred anotáciami, takže sa z nej
 zatiaľ nedá spustiť inferencia.
 
 \begin{figure}[htbp]
@@ -118,6 +118,7 @@ rozšírila o vstup zo súboru, prechádzanie videa, automatické ukladanie
 úspešných detekcií a export surových súborov v tvare, ktorý očakáva
 parser OnePose.
 
+
 Kalibrácia kamery bola tiež experiment. Použila sa šachovnica a
 niekoľko snímok; výsledkom je matica vnútorných parametrov, ktorá sa
 odovzdá zberaču. Doska má štyri ArUco značky a objekt sa umiestňuje do
@@ -125,6 +126,14 @@ jej stredu. Vytvorená sada \texttt{my\_object2} obsahuje kanvičku,
 759 vzoriek z 881 video snímok a box s rozmermi 200 mm. Surové výstupy
 majú rovnakú štruktúru ako vstup z iOS, takže ich parser dokáže
 spracovať bez úprav.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.4\textwidth]{figures/mug_aruco_1.png}
+	\includegraphics[width=0.4\textwidth]{figures/mug_aruco_2.png}
+	\caption{Setup pre pipeline s použitím ArUco board}
+	\label{fig:arucoboard}
+\end{figure}
 
 Zberač sa overil na celej bežnej vetve, nielen na úrovni exportu.
 Anotovaná sekvencia kanvičky prešla parserom, rekonštrukciou so známymi
@@ -142,13 +151,22 @@ pixly patria objektu. Myšlienka je preto jednoduchá: ak máme pre každú
 snímku masku, môžeme po rekonštrukcii rozhodnúť, či sa daný 3D bod
 premieta do objektu alebo do pozadia.
 
-Masky sa generovali modelom SAM3 s textovým promptom „Coffee jar“ na
+Masky sa generovali modelom SAM3 \cite{carion2025sam3} s textovým promptom „Coffee jar“ na
 všetkých 858 plnorozlíšených snímkach. Výstupom je binárna maska s
 hodnotami 0 a 1, ktorá má rovnaké rozlíšenie a orientáciu ako snímka.
 Masky sa neukladali do repozitára ako trénované dáta; sú iba
 medzivýsledkom pre filtrovanie. Kvalita je dostatočná na to, aby maska
 kopírovala obrys nádoby, ale nie je dokonalá: jedna snimka má prázdnu
 masku, čo je ojedinelé zlyhanie modelu.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.4\textwidth]{figures/coffee_jar_color.png}
+	\includegraphics[width=0.45\textwidth]{figures/coffee_jar_mask.png}
+	\caption{Setup pre pipeline s použitím ArUco board}
+	\label{fig:sam3masks}
+\end{figure}
+
 
 \section{Výber párov obrázkov pomocou DINOv2}
 \label{sec:dinov2}
@@ -178,9 +196,9 @@ kapitole~\ref{chap:diskusia}.
 
 Ak polohy kamier nie sú známe, musí sa rekonštrukcia vyriešiť
 inkrementálnym SfM. Knižnica pycolmap poskytuje Python rozhranie k
-COLMAP-u: extrahuje príznaky, spáruje vybrané dvojice a postupne
+COLMAP-u \cite{schonberger2016colmap}: extrahuje príznaky, spáruje vybrané dvojice a postupne
 registruje snímky do rastúceho modelu. V tomto stave používa pycolmap
-predvolený SIFT extraktor; SuperPoint a SuperGlue sa v
+predvolený SIFT \cite{lowe2004distinctive} extraktor; SuperPoint a SuperGlue sa v
 tejto vetve nepoužívajú. V maskovej vetve pycolmap nahrádza kombináciu
 extrakcie príznakov, párovania, prázdneho modelu a triangulácie, ktorú
 používa pôvodná vetva.
@@ -196,6 +214,15 @@ predmety. Bežná vetva takéto body odstraňuje 3D boxom. Maska je
 presnejšia: pre každé 2D pozorovanie sa zistí, či padlo do masky
 objektu, a každý 3D bod dostane počet hlasov. Bod, ktorý nebol v maske
 ani raz, sa odstráni; bod, ktorý bol v maske aspoň raz, zostane.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.4\textwidth]{figures/coffee_jar_before_masks.png}
+	\includegraphics[width=0.4\textwidth]{figures/coffee_jar_after_masks.png}
+	\caption{Mračno bodov pred a po aplikácii segmentačných masiek}
+	\label{fig:pcmasks}
+\end{figure}
+
 
 Na surovom modeli so 171\,065 bodmi odstránilo 71\,515 bodov,
 teda 41,8\,\%; zostalo 99\,550 bodov.

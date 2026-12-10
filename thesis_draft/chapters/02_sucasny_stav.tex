@@ -16,7 +16,7 @@ napríklad pri 3D rekonštrukcii, sledovaní pohybu a robotickej navigácii.
 
 Historicky sa metódy detekcie lokálnych príznakov delia na dve generácie.
 Tradičné metódy, ku ktorým patrí aj SIFT (\emph{Scale-Invariant Feature
-Transform}), definujú celý postup extrakcie príznakov explicitne, teda
+Transform}) \cite{lowe2004distinctive}, definujú celý postup extrakcie príznakov explicitne, teda
 prostredníctvom vopred navrhnutých matematických postupov detekcie a
 deskripcie. Moderné prístupy naopak využívajú strojové učenie, konkrétne
 neurónové siete, na priame naučenie sa optimálnej extrakcie príznakov z
@@ -43,7 +43,7 @@ takto anotovaných reálnych dát je následne natrénovaný finálny model
 SuperPoint, ktorý používa jediný zdieľaný kódovač a dve samostatné
 dekódovacie hlavy, jednu pre kľúčové body a jednu pre deskriptory. Tým
 dosahuje rýchlosť a konzistenciu pri rôznych uhloch pohľadu a svetelných
-podmienkach. V kombinácii s LightGlue SuperPoint zabezpečuje extrakciu
+podmienkach. V kombinácii s LightGlue \cite{lindenberger2023lightglue} SuperPoint zabezpečuje extrakciu
 lokálnych príznakov a LightGlue ich následné párovanie. Porovnanie s
 inými technikami je na obrázku~\ref{fig:superpoint}.
 
@@ -78,7 +78,7 @@ správanie je znázornené na obrázku~\ref{fig:lightglue}.
 XFeat (\emph{Accelerated Features for Lightweight Image Matching})
 \cite{potje2024xfeat} je konvolučná metóda na detekciu, extrakciu a párovanie
 lokálnych príznakov navrhnutá s dôrazom na minimálnu výpočtovú náročnosť. Na
-rozdiel od metód, ako je SuperPoint, ktoré sú optimalizované pre presnosť za
+rozdiel od metód, ako je SuperPoint \cite{detone2018superpoint}, ktoré sú optimalizované pre presnosť za
 predpokladu dostupnosti GPU, XFeat cieli na nasadenie aj na bežnom CPU bez
 hardvérovo špecifických optimalizácií. 
 
@@ -168,7 +168,7 @@ nového pohľadu priamo s príznakmi priradenými k bodom tohto 3D modelu. Na
 efektívne prepojenie informácií medzi 2D kľúčovými bodmi z obrazu a 3D bodmi
 modelu OnePose využíva grafové neurónové siete (GNN) s mechanizmom
 pozornosti, ktoré obohacujú reprezentáciu každého bodu o globálny kontext
-oboch vstupov. Pôvodná implementácia využíva Apple ARKit na získanie
+oboch vstupov \cite{zhou2020graph}. Pôvodná implementácia využíva Apple ARKit na získanie
 počiatočných ohraničujúcich boxov a polôh kamier. Vďaka priradeniu k
 rekonštruovanému 3D modelu sa OnePose vyhýba potrebe trénovať na konkrétnom
 CAD modeli a dobre sa zovšeobecňuje na nové každodenné objekty. Podľa autorov
@@ -288,7 +288,7 @@ a $(X,Y,Z)$ je bod v súradnicovom systéme kamery. Rovnica \eqref{eq:pinhole} n
 
 ArUco značky sú štvorcové fiduciálne markery s jednoznačným identifikátorom
 \cite{garrido2014aruco}. Z ich štyroch rohov v obraze a známej geometrie
-dosky možno pomocou riešiča PnP vypočítať polohu dosky voči kamere. Ak je
+dosky možno pomocou riešiča PnP \cite{lepetit2009ep} vypočítať  polohu dosky voči kamere. Ak je
 doska pevne spojená so scénou alebo ak sa objekt nachádza v známej polohe
 voči doske, získame metrickú polohu kamery. Presnosť závisí od presnosti
 kalibrácie, od rozlíšenia snímky a od toho, aká veľká je doska v obraze.

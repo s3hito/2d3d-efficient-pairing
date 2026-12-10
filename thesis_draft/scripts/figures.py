@@ -108,27 +108,41 @@ plt.close(fig)
 # ---------------------------------------------------------------------------
 raw = pycolmap.Reconstruction(str(ONEPOSE / "data/demo/coffee_mask/sfm_model/raw"))
 filt = pycolmap.Reconstruction(str(ONEPOSE / "data/demo/coffee_mask/sfm_model/0"))
-raw_xyz = np.array([p.xyz for p in raw.points3D.values()])
-filt_xyz = np.array([p.xyz for p in filt.points3D.values()])
-rng = np.random.default_rng(0)
+raw_pts = list(raw.points3D.values())
+filt_pts = list(filt.points3D.values())
+
+raw_xyz = np.array([p.xyz for p in raw_pts])
+raw_rgb = np.clip(np.array([p.color for p in raw_pts], dtype=np.float32) / 255.0, 0.0, 1.0)
+
+filt_xyz = np.array([p.xyz for p in filt_pts])
+filt_rgb = np.clip(np.array([p.color for p in filt_pts], dtype=np.float32) / 255.0, 0.0, 1.0)
 
 
-def panel(ax, pts, title, axis):
-    idx = rng.choice(len(pts), size=min(30000, len(pts)), replace=False)
-    ax.scatter(pts[idx, axis[0]], pts[idx, axis[1]], s=0.3, c=pts[idx, 2],
-               cmap="viridis", alpha=0.5, linewidths=0)
-    ax.set_title(title, fontsize=9)
+def panel(ax, xyz, rgb, title, dims, max_points=50000, rng=None):
+    if len(xyz) == 0:
+        ax.set_title(title)
+        return
+
+    if rng is not None and len(xyz) > max_points:
+        idx = rng.choice(len(xyz), size=max_points, replace=False)
+        xyz = xyz[idx]
+        rgb = rgb[idx]
+
+    d0, d1 = dims
+    ax.scatter(xyz[:, d0], xyz[:, d1], c=rgb, s=1.5, linewidths=0, alpha=0.85)
+    ax.set_title(title)
     ax.set_aspect("equal", adjustable="datalim")
-    ax.tick_params(labelsize=6)
 
 
+rng = np.random.default_rng(0)
 fig, axes = plt.subplots(2, 2, figsize=(9, 8))
-panel(axes[0, 0], raw_xyz, f"pred filtrovaním ({len(raw_xyz)}) – zhora", (0, 1))
-panel(axes[0, 1], filt_xyz, f"po filtrovaní ({len(filt_xyz)}) – zhora", (0, 1))
-panel(axes[1, 0], raw_xyz, "pred filtrovaním – zboku", (0, 2))
-panel(axes[1, 1], filt_xyz, "po filtrovaní – zboku", (0, 2))
+
+panel(axes[0, 0], raw_xyz, raw_rgb, f"pred filtrovaním ({len(raw_xyz)}) – zhora", (0, 1), rng=rng)
+panel(axes[0, 1], filt_xyz, filt_rgb, f"po filtrovaní ({len(filt_xyz)}) – zhora", (0, 1), rng=rng)
+panel(axes[1, 0], raw_xyz, raw_rgb, "pred filtrovaním – zboku", (0, 2), rng=rng)
+panel(axes[1, 1], filt_xyz, filt_rgb, "po filtrovaní – zboku", (0, 2), rng=rng)
+
 fig.tight_layout()
 fig.savefig(FIG / "pointcloud_mask.png", dpi=150)
 plt.close(fig)
-
 print("figures written to", FIG)

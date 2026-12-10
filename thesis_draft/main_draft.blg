@@ -1,19 +1,20 @@
 [0] Config.pm:344> INFO - This is Biber 2.24
 [0] Config.pm:347> INFO - Logfile is 'main_draft.blg'
-[141] biber-MSWIN64:357> INFO - === 
-[257] Biber.pm:434> INFO - Reading 'main_draft.bcf'
-[424] Biber.pm:1017> INFO - Found 19 citekeys in bib section 0
-[447] Biber.pm:4507> INFO - Processing section 0
-[462] Biber.pm:4700> INFO - Looking for bibtex file 'literatura.bib' for section 0
-[580] bibtex.pm:1752> INFO - LaTeX decoding ...
-[597] bibtex.pm:1558> INFO - Found BibTeX data source 'literatura.bib'
-[680] Biber.pm:4700> INFO - Looking for bibtex file 'literatura_additions.bib' for section 0
-[775] bibtex.pm:1752> INFO - LaTeX decoding ...
-[799] bibtex.pm:1558> INFO - Found BibTeX data source 'literatura_additions.bib'
-[882] UCollate.pm:95> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[883] UCollate.pm:95> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
-[884] Biber.pm:4336> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'sk-SK'
-[904] bbl.pm:707> INFO - Writing 'main_draft.bbl' with encoding 'UTF-8'
-[922] bbl.pm:810> INFO - Output to main_draft.bbl
-[923] Biber.pm:133> WARN - Duplicate entry key: 'lowe2004distinctive' in file 'literatura_additions.bib', skipping ...
-[924] Biber.pm:135> INFO - WARNINGS: 1
+[174] biber-MSWIN64:357> INFO - === 
+[273] Biber.pm:434> INFO - Reading 'main_draft.bcf'
+[460] Biber.pm:1017> INFO - Found 22 citekeys in bib section 0
+[484] Biber.pm:4507> INFO - Processing section 0
+[497] Biber.pm:4700> INFO - Looking for bibtex file 'literatura.bib' for section 0
+[599] bibtex.pm:1752> INFO - LaTeX decoding ...
+[617] bibtex.pm:1558> INFO - Found BibTeX data source 'literatura.bib'
+[705] Biber.pm:4700> INFO - Looking for bibtex file 'literatura_additions.bib' for section 0
+[812] bibtex.pm:1752> INFO - LaTeX decoding ...
+[834] bibtex.pm:1558> INFO - Found BibTeX data source 'literatura_additions.bib'
+[930] UCollate.pm:95> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[930] UCollate.pm:95> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
+[931] Biber.pm:4336> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'sk-SK'
+[957] bbl.pm:707> INFO - Writing 'main_draft.bbl' with encoding 'UTF-8'
+[981] bbl.pm:810> INFO - Output to main_draft.bbl
+[982] Biber.pm:133> WARN - Duplicate entry key: 'lowe2004distinctive' in file 'literatura_additions.bib', skipping ...
+[983] Biber.pm:133> WARN - I didn't find a database entry for 'nordstrom2026loma' (section 0)
+[983] Biber.pm:135> INFO - WARNINGS: 2

@@ -1,0 +1,81 @@
+\chapter{Dáta}
+\label{chap:data}
+
+Práca používa oficiálnu vzorku OnePose a dve vlastné sady. Vlastné sady
+vznikli preto, že aplikácia pre iOS, ktorá dáta pre OnePose pôvodne
+vytvára, nefunguje. Slúžia ako objekty na tvorbu 3D modelov
+(kapitola~\ref{chap:modely}) a na odhad polohy
+(kapitola~\ref{chap:odhad}).
+\section{Oficiálna vzorka OnePose}
+
+Oficiálna vzorka obsahuje štyri sekvencie objektov s referenčnými
+polohami. Vyhodnocuje sa na sekvencii \texttt{matchafranzzi-4}
+(562 snímok), na ktorej sa počíta metrika CMD
+(sekcia~\ref{sec:cmd}).
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.7\textwidth]{figures/data_official.png}
+	\caption{Ukážkové snímky z oficiálnej vzorky OnePose.}
+	\label{fig:data-official}
+\end{figure}
+
+\section{Vlastné sady}
+
+\paragraph{Kávová nádoba.} Prvá sada zachytáva kávovú nádobu
+(\emph{coffee jar}). Obsahuje 858 anotovaných snímok s segmentačnou maskou a 426 testovacích snímok.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.45\textwidth]{figures/coffee_jar_color.png}
+	\includegraphics[width=0.49\textwidth]{figures/coffee_jar_mask.png}
+	\caption{Kávová nádoba a zopovedajúca jej maska})
+	\label{fig:coffee_jar}
+\end{figure}
+
+
+
+\paragraph{Kanvička.} Druhá sada, \texttt{my\_object2}, zachytáva
+kanvičku a vznikla pomocou zberača dát s ArUco doskou, ktorý opisuje
+nasledujúca sekcia. Z videa v rozlíšení $3840\times2160$ s 881
+snímkami sa uložilo 759 vzoriek, z ktorých 126 slúži na testovanie.
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.4\textwidth]{figures/mug_aruco_1.png}
+	\includegraphics[width=0.59\textwidth]{figures/mug_pred_0.jpg}
+	\label{fig:arucoboard}
+\end{figure} \newpage
+
+\input{tables/tab_datasets.tex}
+
+\section{Zber dát s ArUco doskou}
+\label{sec:aruco}
+
+\paragraph{Princíp.} ArUco značky \cite{garrido2014aruco} sú štvorcové
+markery s binárnym kódom. Ak sú v obraze nájdené rohy značky a je známa
+geometria dosky, polohu dosky voči kamere možno vypočítať riešením
+úlohy PnP (sekcia~\ref{sec:pnp}) a z nej polohu kamery voči doske.
+Objekt sa umiestni do stredu dosky, takže polohy kamier sú
+vyjadrené v súradniciach spojených s objektom a sú metrické.
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.4\textwidth]{figures/mug_aruco_1.png}
+	\includegraphics[width=0.4\textwidth]{figures/mug_aruco_2.png}
+	\caption{Setup pre pipeline s použitím ArUco board}
+	\label{fig:arucoboard}
+\end{figure}
+
+\paragraph{Kalibrácia kamery.} Odhad polohy z dosky potrebuje vnútorné parametre kamery, preto bolo treba kameru najprv nakalibrovať. Použil sa štandardný postup so šachovnicou \cite{zhang2000flexible}:
+6 snímok šachovnice z rôznych uhlov, z ktorých sa
+vypočítala matica $K$ a koeficienty skreslenia. Kalibrácia prebehla v rozlíšení videa,
+$3840\times2160$.
+
+\paragraph{Zberač.} Základom je projekt OnePoseDatasetCollector,
+ktorý spracúva živý obraz z webkamery. Pre účely práce sa rozšíril o vstup z videosúboru, prechádzanie videa po snímkach, automatický režim ukladania a export vo formáte, ktorý očakáva OnePose: snímky, polohy kamier a 3D ohraničujúci box objektu. Výstup nahrádza dáta z aplikácie pre iOS a prešiel celým pôvodným postupom (kapitola~\ref{chap:odhad}).
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.5\textwidth]{figures/aruco_setup.jpg}
+	\includegraphics[width=0.4\textwidth]{figures/aruco_detect.png}
+	\caption{Setup pre pipeline s použitím ArUco board a web kámery}
+	\label{fig:arucowebcam}
+\end{figure}

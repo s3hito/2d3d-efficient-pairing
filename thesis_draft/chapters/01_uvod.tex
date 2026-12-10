@@ -1,34 +1,53 @@
 
 \chapter{Úvod}
-\label{chap:uvod}
+\addcontentsline{toc}{chapter}{Úvod}
 
-Odhad \emph{6D polohy} objektu je úloha, v ktorej sa zo vstupnej snímky
-určuje poloha a orientácia objektu v priestore. Polohu tvorí šesť
-stupňov voľnosti: tri zložky translácie a tri zložky rotácie. Presná a
-spoľahlivá lokalizácia je predpokladom pre rozšírenú realitu,
-robotickú manipuláciu, autonómne vozidlá alebo priemyselnú kontrolu.
-V praxi sa pritom nekladie dôraz len na presnosť, ale aj na výpočtovú a
-pamäťovú náročnosť, pretože systém má bežať na mobilnom zariadení
-alebo na spotrebiteľskej grafickej karte.
+Odhad \emph{6D polohy} objektu určuje zo snímky polohu a orientáciu
+objektu voči kamere, teda šesť stupňov voľnosti: tri zložky posunu a tri
+zložky rotácie. Používa sa v rozšírenej realite, pri robotickej
+manipulácii a v priemyselnej kontrole. Systém, ktorý má bežať na
+mobilnom zariadení alebo na spotrebiteľskej grafickej karte, musí byť
+okrem presný aj rýchly a nenáročný na pamäť.
 
-Klasické prístupy zvyčajne predpokladajú CAD model alebo veľkú
-trénovaciu množinu snímok daného objektu. Práca sa preto venuje
-prístupu \emph{one-shot}, ktorý si vystačí s krátkou video sekvenciou
-zachytávajúcou objekt z viacerých pohľadov. Z takejto sekvencie sa
-vytvorí riedky 3D model a pri inferencii sa hľadajú korešpondencie
-medzi lokálnymi príznakmi dotazovacej snímky a bodmi tohto modelu. Z
-nich sa pomocou riešiča PnP a robustného odhadu RANSAC vypočíta 6D
-poloha.
+Väčšina klasických metód vyžaduje CAD model objektu alebo veľkú
+množinu trénovacích snímok. Metóda OnePose \cite{sun2022onepose} sa bez
+nich zaobíde: z krátkeho videa objektu vytvorí riedky 3D model a
+polohu objektu na novej snímke určí z korešpondencií medzi lokálnymi
+príznakmi snímky a bodmi tohto modelu. Presnosť aj rýchlosť takého
+postupu závisia od toho, aké príznaky sa používajú a ako sa párujú.
 
-Východiskovým systémom je \emph{OnePose} \cite{sun2022onepose}, ktorý
-uvedený postup realizuje bez CAD modelu. OnePose však vznikol v
-prostredí, ktoré je dnes zastarané, a jeho pipeline je tesne previazaný
-s ekosystémom Apple. Pri zachytávaní dát sa používa aplikácia pre iOS
-a polohy kamier dodáva ARKit. Táto závislosť komplikuje nasadenie na
-iných platformách a obmedzuje prácu na zariadenia s potrebným
-hardvérom. Ďalším obmedzením je spôsob výberu párov snímok a
-spracovanie celého pozadia, ktoré sa do 3D modelu dostáva spolu s
-objektom.
+OnePose používa príznaky SuperPoint \cite{detone2018superpoint}
+a párovanie grafovou neurónovou sieťou so SuperGlue podobným
+mechanizmom pozornosti \cite{sarlin2020superglue}. Pôvodná
+implementácia je napísaná pre Python 3.7 a PyTorch 1.8 a dáta pre ňu
+vytvára aplikácia pre iOS, ktorá polohy kamier získava z Apple ARKit.
+V čase tejto práce servery aplikácie nefungovali, takže pôvodný
+postup nebolo možné zopakovať.
 
-Práca zasahuje do pôvodného systému v štyroch miestach: port do Pythonu 3.12 a súčasného PyTorch, zberač dát s ArUco doskou namiesto aplikácie pre iOS (jej servery boli v čase práce nedostupné), výber párov snímok pomocou DINOv2 a maskovú vetvu so segmentáciou SAM3 a rekonštrukciou pycolmap bez známych pôz. Port je overený na oficiálnej vzorke a zberač vytvoril sadu, ktorá prešla celou pôvodnou vetvou. Výber párov a masková vetva sú prototypy: vetva končí pred anotáciami, a preto sa z nej zatiaľ nedá spustiť inferencia. Dôsledky popisuje kapitola~\ref{chap:diskusia}.
+\paragraph{Cieľ práce.} Hlavným cieľom je zefektívniť párovanie 2D--3D
+v systéme OnePose tak, že sa pôvodné kľúčové body a deskriptory
+nahradia novými, výpočtovo ľahšími.
 
+Aby sa to dalo urobiť a overiť, bolo potrebné najprv sprevádzkovať
+celý OnePose v súčasnom prostredí, vytvoriť vlastné dáta a vytvárať
+3D modely bez ARKit.
+
+\paragraph{Prínosy práce.}
+\begin{itemize}
+	\item Port systému OnePose do Pythonu 3.12 a súčasného PyTorch.
+	Na oficiálnej vzorke dosahuje CMD 0,84 / 0,95 / 0,96 pri prahoch
+	1, 3 a 5 (cm, °) (kapitola~\ref{chap:odhad}).
+	\item Zberač dát s ArUco doskou, ktorý nahrádza aplikáciu pre iOS a
+	vytvára vstup vo formáte OnePose, a z neho vlastná sada s 759
+	vzorkami (kapitola~\ref{chap:data}).
+	\item Postup tvorby 3D modelov bez ARKit: rekonštrukcia v COLMAP-e,
+	segmentačné masky SAM3 a filtrovanie bodov. Na sade 858 snímok
+	odstránilo filtrovanie 41,8~\% bodov (kapitola~\ref{chap:modely}).
+\end{itemize}
+
+
+\paragraph{Štruktúra práce.} Kapitola~\ref{chap:teoria} vysvetľuje
+OnePose krok za krokom a metódy, na ktorých stojí. Kapitola~\ref{chap:data}
+opisuje dáta a zber vlastných dát. Kapitola~\ref{chap:modely} opisuje
+tvorbu 3D modelov a kapitola~\ref{chap:odhad} úpravu OnePose a odhad
+polohy.

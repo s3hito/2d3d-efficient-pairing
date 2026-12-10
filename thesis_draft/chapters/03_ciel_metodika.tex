@@ -1,96 +1,93 @@
 
-\chapter{Rozsah práce a metodika}
-\label{chap:ciel}
+\chapter{Tvorba 3D modelov}
+\label{chap:modely}
 
-Táto práca je správou o rozpracovanom riešení a opisuje, ktoré časti pôvodného systému OnePose sa
-podarilo oživiť, ktoré experimenty sa skúsili a čo z nich zatiaľ
-vyplýva. Viaceré
-časti sú preto prototypmi alebo experimentmi, ktorých výsledok ešte
-nemožno považovať za uzavretý.
+OnePose potrebuje pre každý objekt riedky 3D model. Pôvodný postup ho
+vytvára zo známych polôh kamier z ARKit a oddeľuje objekt od pozadia
+3D boxom. Táto kapitola opisuje postup bez ARKit
+(obrázok~\ref{fig:model-flow}): rekonštrukciu v COLMAP-e, segmentačné
+masky SAM3 a filtrovanie bodov maskami. Postup sa ukazuje na sade
+kávovej nádoby (858 snímok v plnom rozlíšení, kapitola~\ref{chap:data}).
 
-\section{Čo bolo predmetom práce}
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+		box/.style={draw, rounded corners, align=center, font=\scriptsize,
+			minimum height=10mm, text width=27mm},
+		arr/.style={-{Latex[length=2mm]}, thick}]
+		\node[box] (img) {Snímky\\(858)};
+		\node[box, right=8mm of img] (pairs) {Výber párov\\(DINOv2)};
+		\node[box, right=8mm of pairs] (sfm) {COLMAP:\\SIFT, párovanie,\\rekonštrukcia};
+		\node[box, below=10mm of img] (mask) {Masky objektu\\(SAM3)};
+		\node[box, below=10mm of pairs] (filt) {Filtrovanie\\bodov maskami};
+		\node[box, below=10mm of sfm] (model) {3D model\\objektu};
+		\draw[arr] (img) -- (pairs);
+		\draw[arr] (pairs) -- (sfm);
+		\draw[arr] (img) -- (mask);
+		\draw[arr] (mask) -- (filt);
+		\draw[arr] (sfm.south west) -- (filt.north east);
+		\draw[arr] (filt) -- (model);
+	\end{tikzpicture}
+	\caption{Postup tvorby 3D modelu objektu bez ARKit.}
+	\label{fig:model-flow}
+\end{figure}
 
-V ramci práce sa skúšalo, ktoré z nasledujúcich zásahov do pôvodnéj pipeliny
-sú v praxi použiteľné a čo sa pri nich pokazí.
+\section{Rekonštrukcia}
 
-\begin{itemize}
-    \item \textbf{Modernizácia prostredia.} Pôvodný OnePose bol napísaný
-    pre Python 3.7 a PyTorch 1.8. Skúsilo sa ho spustiť v Pythone 3.12
-    a súčasnom PyTorch a overiť, či referenčný beh na oficiálnej vzorke
-    zostane funkčný.
+Páry snímok vybral model DINOv2 (sekcia~\ref{sec:pary}): pre každú
+snímku $k$ najpodobnejších snímok, spolu 4\,331 párov namiesto 367\,653 pri úplnom párovaní. 
+Ako ukazuje obrázok~\ref{fig:pair-gap}, medián rozdielu indexov je 4 a 77,4 \% párov má rozdiel najviac 15. DINOv2 teda vyberá prevažne susedné snímky, ktoré majú malú baseline na trianguláciu.
 
-    \item \textbf{Náhrada vstupu z iOS zariadenia.} Pôvodná aplikácia
-    OnePose pre iOS v čase práce nefungovala, pretože jej servery boli
-    nedostupné. Ako experiment vznikol zberač s ArUco doskou, ktorý mal
-    vygenerovať rovnaký typ vstupu (polohy kamier a 3D box) a umožniť
-    otestovať pôvodnú vetvu bez Apple zariadenia.
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.72\textwidth]{figures/pair_gap_hist.png}
+	\caption{Rozdelenie rozdielov indexov snímok v pároch vybraných
+		DINOv2. Os x je orezná na 200; 77,4 \% párov má rozdiel najviac
+		15.}
+	\label{fig:pair-gap}
+\end{figure}
 
-    \item \textbf{Lacnejší výber párov.} Pôvodná vetva vyberá páry podľa
-    známych polôh kamier. V prostredí bez polôh sa ako experiment
-    vyskúšal výber pomocou globálnych deskriptorov DINOv2. Ponúkala sa
-    aj jednoduchšia možnosť, pevné okno niekoľkých susedných snímok pri
-    sekvenčnom videu; tá sa však zatiaľ nevyhodnotila.
+Príznaky sa extrahovali a párovali predvoleným SIFT. Inkrementálna
+rekonštrukcia v pycolmap 4.1.1 zaregistrovala všetkých 858 snímok a
+vytvorila model so 171\,065 bodmi a 1\,408\,164 pozorovaniami.
 
-    \item \textbf{Objektový model bez známych pôz.} Skúsila sa kombinácia
-    inkrementálneho SfM v knižnici pycolmap a segmentačných masiek SAM3.
-    Masky mali po rekonštrukcii obmedziť 3D body na objekt a nahradiť
-    tak 3D box, ktorý inak dodáva ARKit.
 
-    \item \textbf{Vyhodnotenie.} Pri každom komponente sa sledovalo, či
-    vôbec prebehne, aké artefakty vytvorí a či sa z nich dá zmerať
-    aspoň jedna zmysluplná veličina.
-\end{itemize}
 
-Výsledkom nie je ucelený systém, ale prehľad toho, čo v skúmanom stave
-funguje a kde zostávajú medzery ktoré sú zhrnuté v
-kapitole~\ref{chap:diskusia} a v zozname ďalších krokov.
+\section{Masky objektu}
 
-\section{Dátové sady}
+Masky vytvoril SAM3 \cite{carion2025sam3} s textovým promptom
+„coffee jar“ pre všetkých 858 snímok. Sú to binárne obrazy (0/1) v
+rozlíšení snímok. Objekt pokrýva v priemere 9,9~\% plochy snímky
+(rozsah 0 až 16,3~\%), na jednej snímke je maska prázdna.
 
-Použili sa štyri dátové sady, ktoré sa líšia pôvodom aj dostupnosťou
-referenčných hodnôt (tabuľka~\ref{tab:datasets}).
 
-\begin{itemize}
-    \item \textbf{Oficiálna vzorka OnePose} obsahuje štyri sekvencie;
-    konfigurácia vyhodnocuje jednu z nich, \texttt{matchafranzzi-4} s
-    562 snímkami. Iba táto sada má referenčné polohy, a preto umožňuje
-    výpočet metriky CMD.
-    \item \textbf{\texttt{test\_coffee}} je vlastná sekvencia kávovej
-    nádoby: 858 anotovaných snímok a 426 testovacích snímok. Testovacia
-    časť nemá referenčné polohy, takže slúži na inferenciu, nie na
-    kvantitatívne vyhodnotenie.
-    \item \textbf{\texttt{coffee\_mask}} je podmnožina
-    plnorozlíšených snímok toho istého objektu s maskami SAM3. Nemá
-    polohy ani 3D box, preto sa na nej testuje rekonštrukcia a
-    filtrovanie.
-    \item \textbf{\texttt{my\_object2}} je vlastná sada vytvorená
-    zberačom s ArUco doskou. Objektom je kanvička umiestnená v strede
-    dosky. Sada má 759 vzoriek z 881 video snímok; anotovaná časť má
-    759 snímok a po spracovaní na každú piatu snímku 152 z nich
-    vstúpilo do rekonštrukcie. Testovacia časť má 126 snímok a nemá
-    referenčné polohy. Sada bola spracovaná bežnou vetvou OnePose.
-\end{itemize}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/mask_quality.png}
+	\caption{Príklady snímok a zodpovedajúcich masiek. Horný riadok sú
+		pôvodné snímky, dolný riadok overlaye s maskou. Jedna snímka má
+		prázdnu masku, iná najväčšiu plochu.}
+	\label{fig:mask-quality}
+\end{figure}
 
-\input{tables/tab_datasets.tex}
 
-\section{Metriky}
+\section{Filtrovanie bodov maskami}
 
-Na oficiálnej vzorke sa používa metrika CMD (\emph{cm-degree}) pre
-prahy 1, 3 a 5. Ide o podiel snímok, pri ktorých je chyba translácie
-menšia ako prah v centimetroch a súčasne chyba rotácie menšia ako ten
-istý prah v stupňoch. Keďže ide o jedinú sadu s referenčnými polohami,
-slúži ako kontrola, že modernizovaná pipelina nezdegenerovala.
+Každý 3D bod má stopu, teda zoznam snímok, v ktorých bol pozorovaný, a polohu pozorovania v nich. Bod sa ponechá, ak sa aspoň v jednej snímke premieta do masky; inak sa odstráni.
 
-Pre výber párov sa meria počet párov a podiel vzhľadom na úplné
-párovanie. Pre rekonštrukciu sa zaznamenáva počet registrovaných
-snímok, počet 3D bodov a pozorovaní a dĺžka stôp. Pri maskách sa meria
-podiel pixlov masky z plochy snímky a počet bodov, ktoré prežijú rôzne
-pravidlá filtrovania.
-\section{Hardvér a softvér}
+Masky sa použijú až po rekonštrukcii. Pozadie totiž pomáha pri odhade polôh kamier, takže odstránenie pozadia pred rekonštrukciou by ju zhoršilo. Filtrovanie preto mení iba výsledný model, nie jeho vznik.
 
-Experimenty sa vykonávali na notebooku s grafickou kartou NVIDIA GTX
-1650 s 4 GB pamäte VRAM a so 16 GB operačnej pamäte. Prostredie tvorí
-Ubuntu v rámci WSL2, Python 3.12.13, PyTorch 2.13.0 s CUDA 13.0 a
-knižnice uvedené v tabuľke~\ref{tab:environment}.
+Z 171\,065 bodov filtrovanie odstránilo 71\,515 (41,8~\%) a zostalo
+99\,550 bodov (tabuľka~\ref{tab:model}).
 
-\input{tables/tab_environment.tex}
+
+\input{tables/tab_reconstruction}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.4\textwidth]{figures/coffee_jar_before_masks.png}
+	\includegraphics[width=0.4\textwidth]{figures/coffee_jar_after_masks.png}
+	\caption{Mračno bodov pred a po aplikácii segmentačných masiek}
+	\label{fig:pcmasks}
+\end{figure}
+

@@ -16,75 +16,6 @@ vetva používa SuperPoint a SuperGlue a masková vetva používa pycolmap 4.1.1
 \texttt{vitb14\_reg}. Oficiálna vzorka má referenčné polohy, a preto je jediná sada, na
 ktorej sa v tejto práci počíta CMD.
 
-\section{Predbežné experimenty s maskami}
-\label{sec:predbezne}
-
-Minulé boli vykonané tri experimenty, ktoré mali overiť
-základnú myšlienku: masky možno použiť na obmedzenie rekonštrukcie na
-objekt. Vykonávali sa na inej scéne a s inými parametrami než neskoršia
-masková vetva, preto sa uvádzajú ako motivácia, nie ako dôkaz
-funkčnosti aktuálneho kódu.
-
-Na snímkach budovy sa pomocou textového promptu vygenerovali masky,
-ktoré mali pokryť obrys budovy vrátane listov v popredí
-(obrázok~\ref{fig:building-mask}).
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.45\textwidth]{images/colmap_building_mask_1.png}
-    \includegraphics[width=0.45\textwidth]{images/colmap_building_mask_2.png}
-    \caption{Príklad snímky budovy a zodpovedajúcej masky z prvého
-    predbežného experimentu. Obrázky sú prevzaté z pôvodnej verzie
-    práce.}
-    \label{fig:building-mask}
-\end{figure}
-
-Druhý experiment aplikoval masky na hotovú rekonštrukciu a odstránil
-body, ktoré nepatrili budove
-(obrázok~\ref{fig:building-reconstruction}). Kvalitatívne sa pozadie a
-vegetácia stratili a zostali body budovy. Tento výsledok viedol k
-rozhodnutiu aplikovať masky až po SfM, nie počas neho.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.36\textwidth]{images/colmap_building_reconstruction_mask_1.png}
-    \includegraphics[width=0.3\textwidth]{images/colmap_building_reconstruction_mask_2.png}
-    \caption{Rekonštrukcia bodov po aplikácii masiek v predbežnom
-    experimente s budovou.}
-    \label{fig:building-reconstruction}
-\end{figure}
-
-Tretí experiment testoval kovovú misku s odrazivým povrchom
-(obrázok~\ref{fig:bowl}). Odrazy vytvárajú virtuálne body, ktoré sa pri
-pohybe kamery menia, a COLMAP predpokladá Lambertov povrch. Model preto
-zostal veľmi riedky a obsahoval 257 bodov.
-Kvalitatívny záver zostáva: odrazivé a málo texturované objekty sú pre
-túto rodinu metód problematické bez ohľadu na použité masky.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.45\textwidth]{images/bowl.jpg}
-    \includegraphics[width=0.45\textwidth]{images/bowl_mask.png}
-    \caption{Kovová miska a jej maska v predbežnom experimente s
-    objektom bez výraznej textúry.}
-    \label{fig:bowl}
-\end{figure}
-
-\section{Referenčný beh OnePose}
-
-Na overenie, že modernizované prostredie funguje, sa spustila
-inferencia na oficiálnej vzorke s konfiguráciou
-\texttt{experiment/test\_sample.yaml}. Tá používa referenčné polohy a
-jednu sekvenciu \texttt{matchafranzzi-4} so 562 snímkami. Výsledok je v
-tabuľke~\ref{tab:cmd}.
-
-\input{tables/tab_cmd.tex} \newpage
-
-Pri tolerancii 1 cm a 1 stupňa je správne lokalizovaných 84,0 \%
-snímok, pri 3 cm a 3 stupňoch 94,8 \% a pri 5 cm a 5 stupňoch 96,4 \%.
-Je to zdravý výsledok a zároveň kontrola, že port nepoškodil
-inferenciu.
-
 \section{Vlastná sekvencia \texttt{test\_coffee}}
 
 Pre \texttt{test\_coffee} sa spustilo parsovanie a SfM so známymi
@@ -95,55 +26,13 @@ demonštračná inferencia bez referenčných polôh
 \section{Masková vetva \texttt{coffee\_mask}}
 \label{sec:coffeemask}
 
-\subsection{Výber párov a rekonštrukcia}
 
-Na 858 plnorozlíšených snímkach sa vybralo 4\,331 párov pomocou
-DINOv2; úplné párovanie by vyžadovalo 367\,653 párov, teda 1,18 \%.
-Počet párov je síce nízky, ale ich charakter je dôležitejší. Ako
-ukazuje obrázok~\ref{fig:pair-gap}, medián rozdielu indexov je 4 a
-77,4 \% párov má rozdiel najviac 15. DINOv2 teda vyberá prevažne
-susedné snímky, ktoré majú malú baseline na trianguláciu.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.72\textwidth]{figures/pair_gap_hist.png}
-    \caption{Rozdelenie rozdielov indexov snímok v pároch vybraných
-    DINOv2. Os x je orezná na 200; 77,4 \% párov má rozdiel najviac
-    15.}
-    \label{fig:pair-gap}
-\end{figure}
 
 Rekonštrukcia pycolmap zaregistrovala všetkých 858 snímok. Pred
 filtrovaním mal model 171\,065 bodov a 1\,408\,164 pozorovaní; po
 filtrovaní 99\,550 bodov a 824\,678 pozorovaní. Prehľad je v
 tabuľke~\ref{tab:reconstruction}.
 
-\input{tables/tab_reconstruction.tex}
-\begin{figure}[htbp]
-	\centering
-	\includegraphics[width=0.7\textwidth]{figures/coffee_jar_after_masks.png}
-	\caption{Vysledný poincloud pre objekt \texttt{coffee\_mask}}
-	\label{fig:resulting_pointcloud}
-\end{figure}
-
-
-\subsection{Kvalita masiek}
-
-Masky pokrývajú v priemere 9,90 \% plochy snímky, medián je 10,11 \%,
-maximum 16,25 \% a minimum 0,00 \%. Vizuálna kontrola ukázala, že
-masky sedia na nádobu a nezahŕňajú stôl
-(obrázok~\ref{fig:mask-quality}). Jedna snímka má prázdnu masku, čo je
-zlyhanie SAM3; pri pravidle „aspoň raz“ to nevadí, pri prísnejšom
-pravidle by mohla spôsobiť nesprávne vyradenie bodov.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.72\textwidth]{figures/mask_quality.png}
-    \caption{Príklady snímok a zodpovedajúcich masiek. Horný riadok sú
-    pôvodné snímky, dolný riadok overlaye s maskou. Jedna snímka má
-    prázdnu masku, iná najväčšiu plochu.}
-    \label{fig:mask-quality}
-\end{figure}
 
 
 \subsection{Filtrovanie bodov}
@@ -176,13 +65,7 @@ filtrovaní. Rozdiel je viditeľný: zmizli body pozadia a stola, ktoré sa
 nikdy nepremietli do masky. Filter teda na tejto sade nie je
 bezúčinný. Zmerané však bolo iba to, koľko bodov odstráni.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.6\textwidth]{figures/pointcloud_mask.png}
-    \caption{Mračno bodov \texttt{coffee\_mask} pred filtrom (171\,065
-    bodov) a po ňom (99\,550 bodov).}
-    \label{fig:pointcloud}
-\end{figure}
+
 \section{Vlastná sada \texttt{my\_object2}}
 
 Zberač vytvoril 759 vzoriek z 881 video snímok. Objektom je kanvička v
@@ -193,15 +76,6 @@ rekonštrukcii sa použila každá piata anotovaná snímka (152 z 759)
 podľa nastavenia \texttt{down\_ratio}; model má 1\,102 3D bodov a po
 filtrovaní 3D boxom a dĺžkou stôp zostalo 112 bodov. Tie údaje môžu naznačovať, že väčšina zrekonšturovaných bodov nepátrila k objektu. Obrázok~\ref{fig:mug-pred}
 ukazuje dve snímky, na ktorých inferencia umiestnila 3D box na kanvičku.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.48\textwidth]{figures/mug_pred_0.jpg}
-    \includegraphics[width=0.48\textwidth]{figures/mug_pred_60.jpg}
-    \caption{Vizualizácie inferencie na testovacej sekvencii
-    \texttt{mug}. Modrý box je odhadnutá 3D poloha kanvičky.}
-    \label{fig:mug-pred}
-\end{figure}
 
 \section{Zhrnutie experimentov}
 

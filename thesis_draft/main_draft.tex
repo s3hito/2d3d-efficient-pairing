@@ -21,7 +21,8 @@
 \usetikzlibrary{arrows.meta,positioning}
 
 \usepackage[hidelinks]{hyperref}
-
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \renewcommand{\topfraction}{0.85}       
 \renewcommand{\bottomfraction}{0.7}    
 \renewcommand{\textfraction}{0.15}      
@@ -100,10 +101,11 @@ This work addresses the modernization of the OnePose system—which estimates th
 
 \input{chapters/01_uvod.tex}
 \input{chapters/02_sucasny_stav.tex}
+\input{chapters/02_1_data.tex}
 \input{chapters/03_ciel_metodika.tex}
-\input{chapters/04_navrh_implementacia.tex}
-\input{chapters/05_experimenty_vysledky.tex}
-\input{chapters/06_diskusia.tex}
+\input{chapters/04_1_odhad_polohy.tex}
+%\input{chapters/05_experimenty_vysledky.tex}
+%\input{chapters/06_diskusia.tex}
 \input{chapters/07_zaver.tex}
 
 \appendix

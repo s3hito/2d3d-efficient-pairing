@@ -1,0 +1,94 @@
+
+\chapter{Odhad polohy objektu}
+\label{chap:odhad}
+
+Kapitola opisuje úpravu systému OnePose pre súčasné prostredie a jeho
+vyhodnotenie na oficiálnej vzorke a na vlastných dátach.
+
+\section{Úprava OnePose pre súčasné prostredie}
+
+Pôvodný repozitár OnePose je napísaný pre Python 3.7 a PyTorch 1.8.
+Jeho závislosti sa v súčasnom prostredí nedajú nainštalovať, preto
+bolo prvým krokom upraviť kód tak, aby bežal v Pythone 3.12 s PyTorch
+2.13 a CUDA 13.0.
+
+Úpravy sú troch druhov:
+\begin{itemize}
+	\item rozhrania knižníc, ktoré sa v novších verziách zmenili alebo
+	zanikli (Matplotlib, PyTorch, NumPy),
+	\item načítanie starších checkpointov, ktoré novšie PyTorch
+	predvolene odmieta,
+	\item konflikt OpenCV s grafickým prostredím, vyriešený balíkom bez GUI.
+\end{itemize}
+Upraviť sa musel aj podprojekt DeepLM, CUDA rozšírenie pre zväzkovú
+úpravu, ktoré sa s novými verziami CMake a PyTorch nedalo skompilovať.
+Úpravy neovplyvnili princíp metódy.
+
+Pôvodný postup sa s týmto systémom nedal porovnať ani na vlastných
+dátach, pretože aplikácia pre iOS, ktorá pre OnePose vytvára dáta,
+nefunguje. Na vyhodnotenie preto slúži oficiálna vzorka, ktorá dáta v
+potrebnom tvare obsahuje.
+
+
+\section{Vyhodnotenie na oficiálnej vzorke}
+\label{sec:cmd}
+
+Presnosť sa meria metrikou CMD. Pre prah $(d\,\text{cm}, d^\circ)$
+udáva podiel snímok, pri ktorých je chyba posunu menšia než $d$~cm a
+chyba rotácie menšia než $d$ stupňov. Vyhodnotenie prebehlo na
+sekvencii \texttt{matchafranzzi-4} s 562 snímkami.
+
+Pri tolerancii 1 cm a 1° je správne lokalizovaných 84,0~\% snímok, pri
+3 cm a 3° 94,8~\% a pri 5 cm a 5° 96,4~\% (obrázok~\ref{fig:cmd}).
+Tento výsledok slúži ako referencia: nové príznaky sa budú hodnotiť
+rovnakým postupom na tej istej sekvencii.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[
+			ybar, width=0.62\textwidth, height=5.5cm,
+			ymin=0, ymax=1.05,
+			symbolic x coords={CMD 1,CMD 3,CMD 5}, xtick=data,
+			ylabel={podiel snímok}, bar width=20pt, enlarge x limits=0.25,
+			nodes near coords,
+			nodes near coords style={font=\small}]
+			\addplot coordinates {(CMD 1,0.84) (CMD 3,0.95) (CMD 5,0.96)};
+		\end{axis}
+	\end{tikzpicture}
+	\caption{CMD na sekvencii \texttt{matchafranzzi-4} (562 snímok).}
+	\label{fig:cmd}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+
+	\includegraphics[width=0.4\textwidth]{figures/matcha_vis1.png}
+	\includegraphics[width=0.4\textwidth]{figures/matcha_vis2.png}
+	\caption{Odhadnutá poloha (premietnutý 3D box) na snímkach z
+		oficiálnej vzorky.}
+	\label{fig:pose-official}
+\end{figure}
+
+\section{Vlastné dáta}
+
+Sada \texttt{my\_object2} prešla celým postupom: spracovanie dát zo
+zberača, rekonštrukcia so známymi polohami z ArUco dosky z každej
+piatej snímky (152 zo 759), vytvorenie anotácií a inferencia na 126
+testovacích snímkach. Model obsahuje 1\,102 3D bodov a po filtrovaní
+3D boxom a dĺžkou stôp 112 bodov. Pre vlastné sady nie sú referenčné
+polohy, preto sa vyhodnocujú kvalitatívne
+(obrázok~\ref{fig:mug-pred}).
+
+Pre sadu \texttt{test\_coffee} inferencia vytvorila vizualizácie
+odhadnutej polohy pre testovaciu sekvenciu.
+
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.48\textwidth]{figures/mug_pred_0.jpg}
+	\includegraphics[width=0.48\textwidth]{figures/mug_pred_60.jpg}
+	\caption{Vizualizácie inferencie na testovacej sekvencii
+		\texttt{my\_object2}. Modrý box je odhadnutá 3D poloha kanvičky.}
+	\label{fig:mug-pred}
+\end{figure}

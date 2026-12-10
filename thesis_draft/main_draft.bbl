@@ -99,8 +99,8 @@
       \strng{authornamehash}{55f17ce764e022975b8fe7426a5d50ea}
       \strng{authorfullhash}{55f17ce764e022975b8fe7426a5d50ea}
       \strng{authorfullhashraw}{55f17ce764e022975b8fe7426a5d50ea}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Neurocomputing}
@@ -130,8 +130,8 @@
       \strng{authornamehash}{83f4643381c1cc2c483b4210498fedb0}
       \strng{authorfullhash}{83f4643381c1cc2c483b4210498fedb0}
       \strng{authorfullhashraw}{83f4643381c1cc2c483b4210498fedb0}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{International journal of computer vision}
@@ -168,8 +168,8 @@
       \strng{authornamehash}{b0216e5459fc7e1708239ae074f4b1bd}
       \strng{authorfullhash}{b0216e5459fc7e1708239ae074f4b1bd}
       \strng{authorfullhashraw}{b0216e5459fc7e1708239ae074f4b1bd}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE conference on computer vision and pattern recognition workshops}
@@ -177,6 +177,48 @@
       \field{year}{2018}
       \field{pages}{224\bibrangedash 236}
       \range{pages}{13}
+    \endentry
+    \entry{sarlin2020superglue}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=7b552aaf82f71bccf2e8f76e3f71febe}{%
+           family={Sarlin},
+           familyi={S\bibinitperiod},
+           given={Paul-Edouard},
+           giveni={P\bibinithyphendelim E\bibinitperiod}}}%
+        {{hash=5aa08f41f83b353992ab976ddbd72b29}{%
+           family={DeTone},
+           familyi={D\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=0a9625c8c40a30f7f81cb003657ffa5d}{%
+           family={Malisiewicz},
+           familyi={M\bibinitperiod},
+           given={Tomasz},
+           giveni={T\bibinitperiod}}}%
+        {{hash=aa04c4d6213a1e867b1650e298cb2668}{%
+           family={Rabinovich},
+           familyi={R\bibinitperiod},
+           given={Andrew},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{020f26032947d921c63aaf028e9892d0}
+      \strng{fullhash}{d0969b4a95d802f62d988e13c1233aab}
+      \strng{fullhashraw}{d0969b4a95d802f62d988e13c1233aab}
+      \strng{bibnamehash}{020f26032947d921c63aaf028e9892d0}
+      \strng{authorbibnamehash}{020f26032947d921c63aaf028e9892d0}
+      \strng{authornamehash}{020f26032947d921c63aaf028e9892d0}
+      \strng{authorfullhash}{d0969b4a95d802f62d988e13c1233aab}
+      \strng{authorfullhashraw}{d0969b4a95d802f62d988e13c1233aab}
+      \field{extraname}{1}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE/CVF conference on computer vision and pattern recognition}
+      \field{title}{Superglue: Learning feature matching with graph neural networks}
+      \field{year}{2020}
+      \field{pages}{4938\bibrangedash 4947}
+      \range{pages}{10}
     \endentry
     \entry{lindenberger2023lightglue}{inproceedings}{}{}
       \name{author}{3}{}{%
@@ -204,8 +246,8 @@
       \strng{authornamehash}{c40f01563a315b9f05b33fb94c653fd5}
       \strng{authorfullhash}{c40f01563a315b9f05b33fb94c653fd5}
       \strng{authorfullhashraw}{c40f01563a315b9f05b33fb94c653fd5}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE/CVF international conference on computer vision}
@@ -250,8 +292,8 @@
       \strng{authornamehash}{5d5ad9f41225daf728168b23015ba028}
       \strng{authorfullhash}{ef648a986b61e3106771316e808a9389}
       \strng{authorfullhashraw}{ef648a986b61e3106771316e808a9389}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}
@@ -322,7 +364,7 @@
       \strng{authornamehash}{020f26032947d921c63aaf028e9892d0}
       \strng{authorfullhash}{286cb57c46bdf5e785e7e627e71ae333}
       \strng{authorfullhashraw}{286cb57c46bdf5e785e7e627e71ae333}
-      \field{extraname}{1}
+      \field{extraname}{2}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -336,118 +378,6 @@
       \verb{url}
       \verb https://arxiv.org/abs/1812.03506
       \endverb
-    \endentry
-    \entry{sarlin2020superglue}{inproceedings}{}{}
-      \name{author}{4}{}{%
-        {{hash=7b552aaf82f71bccf2e8f76e3f71febe}{%
-           family={Sarlin},
-           familyi={S\bibinitperiod},
-           given={Paul-Edouard},
-           giveni={P\bibinithyphendelim E\bibinitperiod}}}%
-        {{hash=5aa08f41f83b353992ab976ddbd72b29}{%
-           family={DeTone},
-           familyi={D\bibinitperiod},
-           given={Daniel},
-           giveni={D\bibinitperiod}}}%
-        {{hash=0a9625c8c40a30f7f81cb003657ffa5d}{%
-           family={Malisiewicz},
-           familyi={M\bibinitperiod},
-           given={Tomasz},
-           giveni={T\bibinitperiod}}}%
-        {{hash=aa04c4d6213a1e867b1650e298cb2668}{%
-           family={Rabinovich},
-           familyi={R\bibinitperiod},
-           given={Andrew},
-           giveni={A\bibinitperiod}}}%
-      }
-      \strng{namehash}{020f26032947d921c63aaf028e9892d0}
-      \strng{fullhash}{d0969b4a95d802f62d988e13c1233aab}
-      \strng{fullhashraw}{d0969b4a95d802f62d988e13c1233aab}
-      \strng{bibnamehash}{020f26032947d921c63aaf028e9892d0}
-      \strng{authorbibnamehash}{020f26032947d921c63aaf028e9892d0}
-      \strng{authornamehash}{020f26032947d921c63aaf028e9892d0}
-      \strng{authorfullhash}{d0969b4a95d802f62d988e13c1233aab}
-      \strng{authorfullhashraw}{d0969b4a95d802f62d988e13c1233aab}
-      \field{extraname}{2}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Proceedings of the IEEE/CVF conference on computer vision and pattern recognition}
-      \field{title}{Superglue: Learning feature matching with graph neural networks}
-      \field{year}{2020}
-      \field{pages}{4938\bibrangedash 4947}
-      \range{pages}{10}
-    \endentry
-    \entry{zhou2020graph}{article}{}{}
-      \name{author}{9}{}{%
-        {{hash=873b7b14d7a3c7290a8ad393066ee9a3}{%
-           family={Zhou},
-           familyi={Z\bibinitperiod},
-           given={Jie},
-           giveni={J\bibinitperiod}}}%
-        {{hash=85909d8a0dae0f58235434d6a4c3a425}{%
-           family={Cui},
-           familyi={C\bibinitperiod},
-           given={Ganqu},
-           giveni={G\bibinitperiod}}}%
-        {{hash=dbc192d3823d1022eb9ca28a4f81d27a}{%
-           family={Hu},
-           familyi={H\bibinitperiod},
-           given={Shengding},
-           giveni={S\bibinitperiod}}}%
-        {{hash=27c7fad66da172aaa64e08e3539ff172}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Zhengyan},
-           giveni={Z\bibinitperiod}}}%
-        {{hash=29ccf7aa9391a3e9e13ba3b57f4c48eb}{%
-           family={Yang},
-           familyi={Y\bibinitperiod},
-           given={Cheng},
-           giveni={C\bibinitperiod}}}%
-        {{hash=5b9a54b9d83697231299711961622ab8}{%
-           family={Liu},
-           familyi={L\bibinitperiod},
-           given={Zhiyuan},
-           giveni={Z\bibinitperiod}}}%
-        {{hash=b089f6bd0b31a94e61b42f89d966b1e1}{%
-           family={Wang},
-           familyi={W\bibinitperiod},
-           given={Lifeng},
-           giveni={L\bibinitperiod}}}%
-        {{hash=d35819f1b7580b5294fc7d3dc3d24550}{%
-           family={Li},
-           familyi={L\bibinitperiod},
-           given={Changcheng},
-           giveni={C\bibinitperiod}}}%
-        {{hash=faa6f5041a22004ca0dd547c03476790}{%
-           family={Sun},
-           familyi={S\bibinitperiod},
-           given={Maosong},
-           giveni={M\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {Elsevier}%
-      }
-      \strng{namehash}{52ac8b06238656e0c352b6e46f10dece}
-      \strng{fullhash}{26b43ae59077cc1dba8f7bd57dea2b48}
-      \strng{fullhashraw}{26b43ae59077cc1dba8f7bd57dea2b48}
-      \strng{bibnamehash}{52ac8b06238656e0c352b6e46f10dece}
-      \strng{authorbibnamehash}{52ac8b06238656e0c352b6e46f10dece}
-      \strng{authornamehash}{52ac8b06238656e0c352b6e46f10dece}
-      \strng{authorfullhash}{26b43ae59077cc1dba8f7bd57dea2b48}
-      \strng{authorfullhashraw}{26b43ae59077cc1dba8f7bd57dea2b48}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{AI open}
-      \field{title}{Graph neural networks: A review of methods and applications}
-      \field{volume}{1}
-      \field{year}{2020}
-      \field{pages}{57\bibrangedash 81}
-      \range{pages}{25}
     \endentry
     \entry{oquab2023dinov2}{misc}{}{}
       \true{moreauthor}
@@ -509,6 +439,224 @@
       \verb{url}
       \verb https://arxiv.org/abs/2304.07193
       \endverb
+    \endentry
+    \entry{zhang2000flexible}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=bdc0f902bd5651d491e1d2e1f9b442fc}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Zhengyou},
+           giveni={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{fullhash}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{fullhashraw}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{bibnamehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{authorbibnamehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{authornamehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{authorfullhash}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \strng{authorfullhashraw}{bdc0f902bd5651d491e1d2e1f9b442fc}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
+      \field{number}{11}
+      \field{title}{A Flexible New Technique for Camera Calibration}
+      \field{volume}{22}
+      \field{year}{2000}
+      \field{pages}{1330\bibrangedash 1334}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1109/34.888718
+      \endverb
+    \endentry
+    \entry{gao2003p3p}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=2ea0c2ae93bd601b06e2bcb85873c61b}{%
+           family={Gao},
+           familyi={G\bibinitperiod},
+           given={Xiao-Shan},
+           giveni={X\bibinithyphendelim S\bibinitperiod}}}%
+        {{hash=325360a02b8300137031eeb7169a2355}{%
+           family={Hou},
+           familyi={H\bibinitperiod},
+           given={Xiao-Rong},
+           giveni={X\bibinithyphendelim R\bibinitperiod}}}%
+        {{hash=ead7a06f0e98297582c099680df186cc}{%
+           family={Tang},
+           familyi={T\bibinitperiod},
+           given={Jianliang},
+           giveni={J\bibinitperiod}}}%
+        {{hash=274cc4e181bedc1dcda4503c31caeb15}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Hang-Fei},
+           giveni={H\bibinithyphendelim F\bibinitperiod}}}%
+      }
+      \strng{namehash}{eb8f6fcfe2d615857a295d9eaa38dceb}
+      \strng{fullhash}{eb54fc2e4db4f28c53254259d76e781c}
+      \strng{fullhashraw}{eb54fc2e4db4f28c53254259d76e781c}
+      \strng{bibnamehash}{eb8f6fcfe2d615857a295d9eaa38dceb}
+      \strng{authorbibnamehash}{eb8f6fcfe2d615857a295d9eaa38dceb}
+      \strng{authornamehash}{eb8f6fcfe2d615857a295d9eaa38dceb}
+      \strng{authorfullhash}{eb54fc2e4db4f28c53254259d76e781c}
+      \strng{authorfullhashraw}{eb54fc2e4db4f28c53254259d76e781c}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Pattern Analysis an Machine Intelligence}
+      \field{number}{8}
+      \field{title}{Complete Solution Classification for the Perspective-Three-Point Problem}
+      \field{volume}{25}
+      \field{year}{2003}
+      \field{pages}{930\bibrangedash 943}
+      \range{pages}{14}
+    \endentry
+    \entry{lepetit2009ep}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=7187819964d2d08695068a3f668e2ed1}{%
+           family={Lepetit},
+           familyi={L\bibinitperiod},
+           given={Vincent},
+           giveni={V\bibinitperiod}}}%
+        {{hash=7ed44f3258cf3a4902d1da8f7b547651}{%
+           family={Moreno-Noguer},
+           familyi={M\bibinithyphendelim N\bibinitperiod},
+           given={Francesc},
+           giveni={F\bibinitperiod}}}%
+        {{hash=c5304d4d3b616054451f1a8db2a3974f}{%
+           family={Fua},
+           familyi={F\bibinitperiod},
+           given={Pascal},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{bb9455529fc7550eb3834423674e055e}
+      \strng{fullhash}{bb9455529fc7550eb3834423674e055e}
+      \strng{fullhashraw}{bb9455529fc7550eb3834423674e055e}
+      \strng{bibnamehash}{bb9455529fc7550eb3834423674e055e}
+      \strng{authorbibnamehash}{bb9455529fc7550eb3834423674e055e}
+      \strng{authornamehash}{bb9455529fc7550eb3834423674e055e}
+      \strng{authorfullhash}{bb9455529fc7550eb3834423674e055e}
+      \strng{authorfullhashraw}{bb9455529fc7550eb3834423674e055e}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International journal of computer vision}
+      \field{number}{2}
+      \field{title}{EP n P: An accurate O (n) solution to the P n P problem}
+      \field{volume}{81}
+      \field{year}{2009}
+      \field{pages}{155\bibrangedash 166}
+      \range{pages}{12}
+    \endentry
+    \entry{fischler1981random}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=53af7a5ea8715d6c3922933be034062f}{%
+           family={Fischler},
+           familyi={F\bibinitperiod},
+           given={Martin\bibnamedelima A.},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=40bae40d0cc01a890e3631288dd8ffa2}{%
+           family={Bolles},
+           familyi={B\bibinitperiod},
+           given={Robert\bibnamedelima C.},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \strng{namehash}{fd6cd035a6e3f6ec978ad866925826c7}
+      \strng{fullhash}{fd6cd035a6e3f6ec978ad866925826c7}
+      \strng{fullhashraw}{fd6cd035a6e3f6ec978ad866925826c7}
+      \strng{bibnamehash}{fd6cd035a6e3f6ec978ad866925826c7}
+      \strng{authorbibnamehash}{fd6cd035a6e3f6ec978ad866925826c7}
+      \strng{authornamehash}{fd6cd035a6e3f6ec978ad866925826c7}
+      \strng{authorfullhash}{fd6cd035a6e3f6ec978ad866925826c7}
+      \strng{authorfullhashraw}{fd6cd035a6e3f6ec978ad866925826c7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Communications of the ACM}
+      \field{number}{6}
+      \field{title}{Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography}
+      \field{volume}{24}
+      \field{year}{1981}
+      \field{pages}{381\bibrangedash 395}
+      \range{pages}{15}
+    \endentry
+    \entry{zhou2020graph}{article}{}{}
+      \name{author}{9}{}{%
+        {{hash=873b7b14d7a3c7290a8ad393066ee9a3}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Jie},
+           giveni={J\bibinitperiod}}}%
+        {{hash=85909d8a0dae0f58235434d6a4c3a425}{%
+           family={Cui},
+           familyi={C\bibinitperiod},
+           given={Ganqu},
+           giveni={G\bibinitperiod}}}%
+        {{hash=dbc192d3823d1022eb9ca28a4f81d27a}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Shengding},
+           giveni={S\bibinitperiod}}}%
+        {{hash=27c7fad66da172aaa64e08e3539ff172}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Zhengyan},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=29ccf7aa9391a3e9e13ba3b57f4c48eb}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Cheng},
+           giveni={C\bibinitperiod}}}%
+        {{hash=5b9a54b9d83697231299711961622ab8}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Zhiyuan},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=b089f6bd0b31a94e61b42f89d966b1e1}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Lifeng},
+           giveni={L\bibinitperiod}}}%
+        {{hash=d35819f1b7580b5294fc7d3dc3d24550}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Changcheng},
+           giveni={C\bibinitperiod}}}%
+        {{hash=faa6f5041a22004ca0dd547c03476790}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Maosong},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{52ac8b06238656e0c352b6e46f10dece}
+      \strng{fullhash}{26b43ae59077cc1dba8f7bd57dea2b48}
+      \strng{fullhashraw}{26b43ae59077cc1dba8f7bd57dea2b48}
+      \strng{bibnamehash}{52ac8b06238656e0c352b6e46f10dece}
+      \strng{authorbibnamehash}{52ac8b06238656e0c352b6e46f10dece}
+      \strng{authornamehash}{52ac8b06238656e0c352b6e46f10dece}
+      \strng{authorfullhash}{26b43ae59077cc1dba8f7bd57dea2b48}
+      \strng{authorfullhashraw}{26b43ae59077cc1dba8f7bd57dea2b48}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AI open}
+      \field{title}{Graph neural networks: A review of methods and applications}
+      \field{volume}{1}
+      \field{year}{2020}
+      \field{pages}{57\bibrangedash 81}
+      \range{pages}{25}
     \endentry
     \entry{carion2025sam3}{article}{}{}
       \true{moreauthor}
@@ -573,44 +721,13 @@
       \strng{authornamehash}{4963c2a11ef1b07108a62832acac80e9}
       \strng{authorfullhash}{3c9cf8358fc70652c358815c4315afb9}
       \strng{authorfullhashraw}{3c9cf8358fc70652c358815c4315afb9}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{arXiv preprint arXiv:2511.16719}
       \field{title}{Sam 3: Segment anything with concepts}
       \field{year}{2025}
-    \endentry
-    \entry{zhang2000flexible}{article}{}{}
-      \name{author}{1}{}{%
-        {{hash=bdc0f902bd5651d491e1d2e1f9b442fc}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Zhengyou},
-           giveni={Z\bibinitperiod}}}%
-      }
-      \strng{namehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{fullhash}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{fullhashraw}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{bibnamehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{authorbibnamehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{authornamehash}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{authorfullhash}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \strng{authorfullhashraw}{bdc0f902bd5651d491e1d2e1f9b442fc}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
-      \field{number}{11}
-      \field{title}{A Flexible New Technique for Camera Calibration}
-      \field{volume}{22}
-      \field{year}{2000}
-      \field{pages}{1330\bibrangedash 1334}
-      \range{pages}{5}
-      \verb{doi}
-      \verb 10.1109/34.888718
-      \endverb
     \endentry
     \entry{garrido2014aruco}{article}{}{}
       \name{author}{4}{}{%
@@ -643,8 +760,8 @@
       \strng{authornamehash}{a0957b64bab4f989b66c12008954b0b0}
       \strng{authorfullhash}{6b32e1bf9c7e7852ddf0c09f63d04590}
       \strng{authorfullhashraw}{6b32e1bf9c7e7852ddf0c09f63d04590}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Pattern Recognition}
@@ -657,47 +774,6 @@
       \verb{doi}
       \verb 10.1016/j.patcog.2014.01.005
       \endverb
-    \endentry
-    \entry{lepetit2009ep}{article}{}{}
-      \name{author}{3}{}{%
-        {{hash=7187819964d2d08695068a3f668e2ed1}{%
-           family={Lepetit},
-           familyi={L\bibinitperiod},
-           given={Vincent},
-           giveni={V\bibinitperiod}}}%
-        {{hash=7ed44f3258cf3a4902d1da8f7b547651}{%
-           family={Moreno-Noguer},
-           familyi={M\bibinithyphendelim N\bibinitperiod},
-           given={Francesc},
-           giveni={F\bibinitperiod}}}%
-        {{hash=c5304d4d3b616054451f1a8db2a3974f}{%
-           family={Fua},
-           familyi={F\bibinitperiod},
-           given={Pascal},
-           giveni={P\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {Springer}%
-      }
-      \strng{namehash}{bb9455529fc7550eb3834423674e055e}
-      \strng{fullhash}{bb9455529fc7550eb3834423674e055e}
-      \strng{fullhashraw}{bb9455529fc7550eb3834423674e055e}
-      \strng{bibnamehash}{bb9455529fc7550eb3834423674e055e}
-      \strng{authorbibnamehash}{bb9455529fc7550eb3834423674e055e}
-      \strng{authornamehash}{bb9455529fc7550eb3834423674e055e}
-      \strng{authorfullhash}{bb9455529fc7550eb3834423674e055e}
-      \strng{authorfullhashraw}{bb9455529fc7550eb3834423674e055e}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{International journal of computer vision}
-      \field{number}{2}
-      \field{title}{EP n P: An accurate O (n) solution to the P n P problem}
-      \field{volume}{81}
-      \field{year}{2009}
-      \field{pages}{155\bibrangedash 166}
-      \range{pages}{12}
     \endentry
     \entry{liu2026robust}{article}{}{}
       \name{author}{6}{}{%
@@ -740,8 +816,8 @@
       \strng{authornamehash}{4b0d72873dd5a943cd2fda9a83ebef11}
       \strng{authorfullhash}{8a41115fc495c463ad7631e3f4ff3d74}
       \strng{authorfullhashraw}{8a41115fc495c463ad7631e3f4ff3d74}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{arXiv preprint arXiv:2604.22118}
@@ -787,8 +863,8 @@
       \strng{authornamehash}{742ef39b4886d430087e17193624819b}
       \strng{authorfullhash}{9801366ace1828d51e1d3b420bf3e1cf}
       \strng{authorfullhashraw}{9801366ace1828d51e1d3b420bf3e1cf}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -811,8 +887,8 @@
       \strng{authornamehash}{8b36e9207c24c76e6719268e49201d94}
       \strng{authorfullhash}{8b36e9207c24c76e6719268e49201d94}
       \strng{authorfullhashraw}{8b36e9207c24c76e6719268e49201d94}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{note}{Accessed: 2026-04-14}
@@ -839,8 +915,8 @@
       \strng{authornamehash}{5c38a2f5fe774f4cb886fcfa11a1acc4}
       \strng{authorfullhash}{5c38a2f5fe774f4cb886fcfa11a1acc4}
       \strng{authorfullhashraw}{5c38a2f5fe774f4cb886fcfa11a1acc4}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{note}{Použité s modelom DeepSeek V4.1 Flash pri audite kódu.}
@@ -854,6 +930,7 @@
       \endverb
     \endentry
   \enddatalist
+  \missing{nordstrom2026loma}
 \endrefsection
 \endinput
 

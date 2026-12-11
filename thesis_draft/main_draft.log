@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.7)  11 DEC 2026 00:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.7)  11 DEC 2026 09:03
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1456,8 +1456,14 @@ LaTeX Warning: There were undefined references.
 
 LaTeX Warning: There were multiply-defined labels.
 
-Package rerunfilecheck Info: File `main_draft.out' has not changed.
-(rerunfilecheck)             Checksum: 4F3C6341EDDA506294E3DF04751D4BCE;4769.
+
+Package rerunfilecheck Warning: File `main_draft.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main_draft.out':
+(rerunfilecheck)             Before: 4F3C6341EDDA506294E3DF04751D4BCE;4769
+(rerunfilecheck)             After:  230719246B37D0A75D7FC9032057B5E8;4685.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                main_draft
@@ -1470,7 +1476,7 @@ Package logreq Info: Writing requests to 'main_draft.run.xml'.
 Here is how much of TeX's memory you used:
  42432 strings out of 467230
  969885 string characters out of 5401300
- 1873098 words of memory out of 5000000
+ 1873100 words of memory out of 5000000
  71194 multiletter control sequences out of 15000+600000
  648264 words of font info for 86 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1500,9 +1506,9 @@ nts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/hiro/AppData/Local/Programs/Mi
 KTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/hiro/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/hiro/AppData/Lo
 cal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on main_draft.pdf (32 pages, 22451579 bytes).
+Output written on main_draft.pdf (32 pages, 22451135 bytes).
 PDF statistics:
- 1205 PDF objects out of 1440 (max. 8388607)
+ 1204 PDF objects out of 1440 (max. 8388607)
  132 named destinations out of 1000 (max. 500000)
  366 words of extra memory for PDF output out of 10000 (max. 10000000)
 

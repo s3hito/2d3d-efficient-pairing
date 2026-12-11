@@ -39,8 +39,8 @@ Výsledný systém má byť nasaditeľný v reálnom čase aj na bežnom hardvé
 | Mar 2026 | Integrácia SAM3, generovanie masiek textovými promptmi | ✅ Splnené |
 | Apr 2026 | Experimenty: COLMAP s maskami a bez nich; objekt s odrazovým povrchom (kovová miska) | ✅ Splnené |
 | Máj 2026 | Prvá verzia textu práce v LaTeX-u | ✅ Splnené |
-| Apr-Júl 2026 | Port OnePose do súčasného prostredia (Python 3.12, PyTorch 2.13, CUDA 13.0, DeepLM) | ✅ Splnené |
-| Júl 2026 | Vyhodnotenie OnePose na oficiálnej vzorke (CMD) | ✅ Splnené |
+| Aug 2026 | Port OnePose do súčasného prostredia (Python 3.12, PyTorch 2.13, CUDA 13.0, DeepLM) | ✅ Splnené |
+| Aug 2026 | Vyhodnotenie OnePose na oficiálnej vzorke (CMD) | ✅ Splnené |
 | Aug-Sep 2026 | Zberač dát s ArUco doskou, kalibrácia kamery, vlastná sada `my_object2` | ✅ Splnené |
 | Sep-Nov 2026 | Tvorba 3D modelov bez ARKit: DINOv2 výber párov, COLMAP, masky SAM3 pre 858 snímok, filtrovanie bodov | ✅ Splnené |
 | Nov-Dec 2026 | Preštruktúrovanie a prepisovanie textu práce | 🔄 Prebieha |
@@ -49,6 +49,8 @@ Výsledný systém má byť nasaditeľný v reálnom čase aj na bežnom hardvé
 | Feb-Mar 2027 | Tréning párovacej siete na vlastných dátach | 🔄 Plánované |
 | Mar-Apr 2027 | Kvantitatívna evaluácia (presnosť, spoľahlivosť, rýchlosť) | 🔄 Plánované |
 | Apr-Máj 2027 | Finalizácia diplomovej práce a odovzdanie | 🔄 Plánované |
+
+![](vis.gif)
 
 ## Kľúčové články
 
